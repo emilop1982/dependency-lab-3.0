@@ -1,0 +1,123 @@
+DIR_BASE: /Users/emiliano/Desktop/SDI-Lopez-2025
+DIR_SETUP: /Users/emiliano/Desktop/SDI-Lopez-2025/00_setup
+DIR_DATA: /Users/emiliano/Desktop/SDI-Lopez-2025/01_data
+DIR_SCRIPTS: /Users/emiliano/Desktop/SDI-Lopez-2025/02_scripts
+DIR_OUTPUTS: /Users/emiliano/Desktop/SDI-Lopez-2025/03_outputs
+DIR_DOCS: /Users/emiliano/Desktop/SDI-Lopez-2025/04_documentation
+DIR_TESTS: /Users/emiliano/Desktop/SDI-Lopez-2025/05_tests
+DIR_DATA_RAW: /Users/emiliano/Desktop/SDI-Lopez-2025/01_data/raw
+DIR_DATA_PROCESSED: /Users/emiliano/Desktop/SDI-Lopez-2025/01_data/processed
+DIR_DATA_METADATA: /Users/emiliano/Desktop/SDI-Lopez-2025/01_data/metadata
+DIR_OUTPUTS_DATA: /Users/emiliano/Desktop/SDI-Lopez-2025/03_outputs/data
+DIR_OUTPUTS_REPORTS: /Users/emiliano/Desktop/SDI-Lopez-2025/03_outputs/reports
+DIR_OUTPUTS_PLOTS: /Users/emiliano/Desktop/SDI-Lopez-2025/03_outputs/plots
+DIR_OUTPUTS_VALIDATION: /Users/emiliano/Desktop/SDI-Lopez-2025/03_outputs/validation
+FILE_MACRODATABASE: MACRODATABASE_V4_con_EWN.csv
+FILE_COUNTRY_MAPPING: COMPATIBILIDAD_42_PAISES_3DIGITOS_FINAL.csv
+FILE_PRODUCT_CODES: product_codes_HS92_V202501.csv
+ANALYSIS:
+  year_start: 1995.0
+  year_end: 2023.0
+  n_countries: 42.0
+  n_dimensions: 6.0
+  normalization_method: percentile_5_95
+  weighting_method: gdp_inverse
+  aggregation_method: pca_first_component
+HS92_CAPITAL_GOODS:
+  chapters:
+  - '84'
+  - '85'
+  - '86'
+  - '87'
+  - '88'
+  - '89'
+  - '90'
+  description: Machinery, electrical equipment, vehicles, precision instruments
+DIMENSIONS:
+  CD:
+    name: Commercial Dependency
+    components: 5.0
+    variables:
+    - share_primary
+    - share_high_tech
+    - vax_in
+    - dfd_fva
+    - capital_imports
+  FD:
+    name: Financial Dependency
+    components: 4.0
+    variables:
+    - fdi_liabilities
+    - portfolio_liabilities
+    - debt_liabilities
+    - exchange_volatility
+  PD:
+    name: Productive Dependency
+    components: 4.0
+    variables:
+    - unit_labor_costs
+    - productivity
+    - wage_share
+    - investment_rate
+  TD:
+    name: Technological Dependency
+    components: 2.0
+    variables:
+    - sectoral_bias
+    - gvc_backward
+  ND:
+    name: Network Dependency
+    components: 2.0
+    variables:
+    - degree_asymmetry
+    - betweenness_centrality
+  DD:
+    name: Distributive Dependency
+    components: 3.0
+    variables:
+    - surplus_rate
+    - wage_compression
+    - value_capture
+VALIDATION:
+  sdi_range:
+  - 0.0
+  - 1.0
+  usa_max_sdi: 0.4
+  china_sdi_range:
+  - 0.3
+  - 0.6
+  periphery_min_sdi: 0.5
+KEY_COUNTRIES:
+  core:
+  - United States
+  - Germany
+  - Japan
+  - United Kingdom
+  - France
+  semi_periphery:
+  - China
+  - South Korea
+  - Brazil
+  - Russia
+  - India
+  periphery:
+  - Argentina
+  - Chile
+  - Colombia
+  - Mexico
+  - South Africa
+VIZ:
+  theme: minimal
+  color_palette:
+  - '#8B0000'
+  - '#DC143C'
+  - '#FF6347'
+  - '#32CD32'
+  - '#228B22'
+  - '#006400'
+  resolution_dpi: 300.0
+  format:
+  - png
+  - pdf
+  - svg
+  font_family: sans

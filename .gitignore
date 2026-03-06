@@ -1,0 +1,45 @@
+# Build artifacts
+backend/**/bin/
+backend/**/obj/
+frontend/node_modules/
+
+# Environment files
+**/.env
+**/appsettings.json
+!**/appsettings.json.example
+
+# Data files
+data/input/MACRODATABASE_V9*.csv
+*.csv
+!**/example.csv
+
+# R
+.Rhistory
+.RData
+.Rproj.user
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+*.egg-info/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Large files (symlinked)
+data/input/baci/
+literature_service/papers/
+literature_service/chroma_db/
