@@ -1,0 +1,4 @@
+Setup completado: Fri Mar  6 16:14:58 CST 2026
+Espacio utilizado: 6.1M
+Directorio fuente: /Users/emiliano/Desktop/research_automation_agents
+Directorio destino: /Users/emiliano/Desktop/Dependency_Lab_3.0
