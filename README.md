@@ -135,6 +135,47 @@ Dependency_Lab_3.0/
 
 ---
 
+## 🌐 API REST & Dashboard Interactivo
+
+### Iniciar el Sistema
+
+**Backend API (puerto 6001):**
+```bash
+cd backend/ResearchAutomation.API
+dotnet run
+```
+
+**Frontend Dashboard (puerto 8082):**
+```bash
+cd frontend/public
+python3 -m http.server 8082
+```
+
+### Acceder al Dashboard
+- **Dashboard Principal:** http://localhost:8082/dashboard-with-sro.html
+- **API Swagger:** http://localhost:6001/swagger
+- **API Base:** http://localhost:6001/api
+
+### Endpoints Principales
+
+**SRO (Social Reproduction Outcomes):**
+```
+GET  /api/sro/countries           → Lista de países disponibles
+GET  /api/sro/indices?year=2023   → Índices normalizados SRO
+GET  /api/sro/data?year=2023      → Datos completos por dimensiones
+POST /api/sro/data                → Consultas con filtros avanzados
+```
+
+**SDI (Structural Dependency Index):**
+```
+GET  /api/sdi/components          → Componentes del SDI v2.0
+POST /api/sdi/temporal            → Análisis temporal
+```
+
+**Otros índices disponibles:** SMC, CH, Network Analysis, Econometric Models
+
+---
+
 ## 🚀 Quick Start
 
 ### 1. Requisitos
