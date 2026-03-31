@@ -3688,10 +3688,10 @@
                                 <i class="fas fa-layer-group"></i> Dimension
                             </label>
                             <select id="sroTimelineDimension" onchange="updateSROTimelineVariables()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
-                                <option value="L1">L1 - Material Foundations</option>
-                                <option value="L2">L2 - Transformation Capacity</option>
-                                <option value="L3">L3 - Human Capital</option>
-                                <option value="L4">L4 - Social Cohesion</option>
+                                <option value="L1">D1 - Material Foundations</option>
+                                <option value="L2">D2 - Transformation Capacity</option>
+                                <option value="L3">D3 - Human Capital</option>
+                                <option value="L4">D4 - Social Cohesion</option>
                                 <option value="Sup">Supplementary Indicators</option>
                             </select>
                         </div>
@@ -3737,10 +3737,10 @@
                             <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">Dimension</label>
                             <select id="sroCompareDimension" onchange="loadSROComparison()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
                                 <option value="all">All Dimensions</option>
-                                <option value="L1">L1 - Material Foundations</option>
-                                <option value="L2">L2 - Transformation Capacity</option>
-                                <option value="L3">L3 - Human Capital</option>
-                                <option value="L4">L4 - Social Cohesion</option>
+                                <option value="L1">D1 - Material Foundations</option>
+                                <option value="L2">D2 - Transformation Capacity</option>
+                                <option value="L3">D3 - Human Capital</option>
+                                <option value="L4">D4 - Social Cohesion</option>
                                 <option value="Sup">Supplementary</option>
                             </select>
                         </div>
@@ -3752,6 +3752,52 @@
                     </div>
                 </div>
                 <div id="sroComparisonChart" style="width: 100%; min-height: 500px;"></div>
+            </div>
+
+            <!-- Data Completeness Analysis -->
+            <div class="panel-section" style="margin-bottom: 2rem;">
+                <h3 style="color: #10b981; font-size: 1.3rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-table"></i> Data Completeness Matrix
+                </h3>
+                <p style="color: #cbd5e1; margin-bottom: 1.5rem; line-height: 1.6;">
+                    This heatmap shows data availability across variables, countries, and time periods. Darker colors indicate better data coverage.
+                </p>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
+                                <i class="fas fa-layer-group"></i> Dimension
+                            </label>
+                            <select id="sroHeatmapDimension" onchange="loadSROCompletenessHeatmap()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                                <option value="L1">D1 - Material Foundations</option>
+                                <option value="L2">D2 - Transformation Capacity</option>
+                                <option value="L3">D3 - Human Capital</option>
+                                <option value="L4">D4 - Social Cohesion</option>
+                                <option value="Sup">Supplementary</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
+                                <i class="fas fa-calendar-alt"></i> Start Year
+                            </label>
+                            <input type="number" id="sroHeatmapStartYear" value="2000" min="1960" max="2024" onchange="loadSROCompletenessHeatmap()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
+                                <i class="fas fa-calendar-check"></i> End Year
+                            </label>
+                            <input type="number" id="sroHeatmapEndYear" value="2024" min="1960" max="2024" onchange="loadSROCompletenessHeatmap()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sroCompletenessHeatmap" style="width: 100%; min-height: 600px;">
+                    <div style="text-align: center; padding: 3rem; color: #64748b;">
+                        <i class="fas fa-table" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>Click "Load Heatmap" to view data completeness</p>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -15256,26 +15302,48 @@ function showSRODimension(dimension) {
 }
 
 // Update timeline variables based on selected dimension
-function updateSROTimelineVariables() {
-    // TODO: Populate variables dropdown based on selected dimension
+async function updateSROTimelineVariables() {
     const dimension = document.getElementById('sroTimelineDimension').value;
     const select = document.getElementById('sroTimelineVariables');
 
-    // Placeholder - would fetch from actual data
-    select.innerHTML = `
-        <option value="var1">Variable 1</option>
-        <option value="var2">Variable 2</option>
-        <option value="var3">Variable 3</option>
-    `;
+    select.innerHTML = '<option value="">Loading variables...</option>';
+
+    try {
+        // Fetch data to get available variables for this dimension
+        const response = await fetch(`http://localhost:6001/api/sro/data?year=2023&countries=VNM`);
+        if (!response.ok) throw new Error('Failed to fetch data');
+
+        const data = await response.json();
+        const countryData = data.Countries[0];
+
+        // Get variables for selected dimension
+        const dimensionData = countryData[dimension] || {};
+        const variables = Object.keys(dimensionData).sort();
+
+        if (variables.length === 0) {
+            select.innerHTML = '<option value="">No variables available</option>';
+            return;
+        }
+
+        // Populate dropdown with actual variables
+        select.innerHTML = variables.map(variable => {
+            // Clean up variable name for display
+            const displayName = variable.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1').trim();
+            return `<option value="${variable}">${displayName}</option>`;
+        }).join('');
+
+    } catch (error) {
+        console.error('Error loading variables:', error);
+        select.innerHTML = '<option value="">Error loading variables</option>';
+    }
 }
 
 // Load SRO timeline
 async function loadSROTimeline() {
-    // TODO: Fetch and render time series data
     const dimension = document.getElementById('sroTimelineDimension').value;
-    const variables = Array.from(document.getElementById('sroTimelineVariables').selectedOptions).map(o => o.value);
+    const selectedKeys = Array.from(document.getElementById('sroTimelineVariables').selectedOptions).map(o => o.value);
 
-    if (variables.length === 0) {
+    if (selectedKeys.length === 0) {
         document.getElementById('sroTimelineChart').innerHTML = `
             <div style="text-align: center; padding: 3rem; color: #64748b;">
                 <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
@@ -15285,19 +15353,139 @@ async function loadSROTimeline() {
         return;
     }
 
-    // Placeholder chart
+    // Show loading
     document.getElementById('sroTimelineChart').innerHTML = `
         <div style="text-align: center; padding: 3rem; color: #10b981;">
             <i class="fas fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 1rem;"></i>
             <p>Loading time series data...</p>
         </div>
     `;
+
+    try {
+        // Fetch time series data for all years for all countries
+        const traces = [];
+        const countries = ['VNM', 'IDN', 'MYS'];
+
+        for (const key of selectedKeys.slice(0, 5)) { // Limit to 5 variables
+            // Parse the variable key (format: Category_Variable_Sheet)
+            const parts = key.split('_');
+            const variable = parts[1] || parts[0]; // Get Variable part or use full key
+
+            for (const iso3 of countries) {
+                try {
+                    // Fetch historical data for this country
+                    const response = await fetch(`http://localhost:6001/api/sro/data?countries=${iso3}`);
+                    if (!response.ok) continue;
+
+                    const data = await response.json();
+
+                    // Extract time series for this variable
+                    const timeSeries = [];
+                    data.Countries.forEach(countryYear => {
+                        const value = countryYear[dimension]?.[key];
+                        if (value != null) {
+                            timeSeries.push({
+                                year: countryYear.Year,
+                                value: value
+                            });
+                        }
+                    });
+
+                    if (timeSeries.length > 0) {
+                        // Sort by year
+                        timeSeries.sort((a, b) => a.year - b.year);
+
+                        const country = SRO_COUNTRIES[iso3];
+                        const displayName = key.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1').trim();
+
+                        traces.push({
+                            x: timeSeries.map(d => d.year),
+                            y: timeSeries.map(d => d.value),
+                            name: `${country.flag} ${country.name} - ${displayName}`,
+                            type: 'scatter',
+                            mode: 'lines+markers',
+                            line: {
+                                color: country.color,
+                                width: 2
+                            },
+                            marker: {
+                                size: 4,
+                                color: country.color
+                            },
+                            hovertemplate: `<b>${country.name}</b><br>${displayName}<br>Year: %{x}<br>Value: %{y:.2f}<extra></extra>`
+                        });
+                    }
+                } catch (err) {
+                    console.warn(`Could not load data for ${iso3}, ${key}:`, err);
+                }
+            }
+        }
+
+        if (traces.length === 0) {
+            document.getElementById('sroTimelineChart').innerHTML = `
+                <div style="text-align: center; padding: 3rem; color: #f59e0b;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>No time series data available for selected variables</p>
+                </div>
+            `;
+            return;
+        }
+
+        const layout = {
+            title: {
+                text: 'Social Reproduction Outcomes - Time Series Analysis',
+                font: { color: '#10b981', size: 18 }
+            },
+            paper_bgcolor: 'rgba(0,0,0,0.2)',
+            plot_bgcolor: 'rgba(0,0,0,0.1)',
+            font: { color: '#cbd5e1' },
+            xaxis: {
+                title: 'Year',
+                gridcolor: 'rgba(255,255,255,0.1)',
+                color: '#cbd5e1'
+            },
+            yaxis: {
+                title: 'Value',
+                gridcolor: 'rgba(255,255,255,0.1)',
+                color: '#cbd5e1'
+            },
+            hovermode: 'closest',
+            showlegend: true,
+            legend: {
+                orientation: 'v',
+                x: 1.05,
+                y: 1,
+                bgcolor: 'rgba(0,0,0,0.5)',
+                bordercolor: 'rgba(16, 185, 129, 0.3)',
+                borderwidth: 1
+            },
+            margin: { t: 60, b: 60, l: 60, r: 200 }
+        };
+
+        const config = {
+            responsive: true,
+            displayModeBar: true,
+            displaylogo: false,
+            modeBarButtonsToRemove: ['lasso2d', 'select2d']
+        };
+
+        Plotly.newPlot('sroTimelineChart', traces, layout, config);
+
+    } catch (error) {
+        console.error('Error loading time series:', error);
+        document.getElementById('sroTimelineChart').innerHTML = `
+            <div style="text-align: center; padding: 3rem; color: #ef4444;">
+                <i class="fas fa-exclamation-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <p>Error loading time series data</p>
+                <p style="font-size: 0.875rem; margin-top: 0.5rem;">${error.message}</p>
+            </div>
+        `;
+    }
 }
 
 // Load SRO comparison
 async function loadSROComparison() {
-    // TODO: Fetch and render comparison data for all 3 countries
-    const year = document.getElementById('sroCompareYear').value;
+    const year = document.getElementById('sroCompareYear').value || 2023;
     const dimension = document.getElementById('sroCompareDimension').value;
 
     document.getElementById('sroComparisonChart').innerHTML = `
@@ -15306,6 +15494,345 @@ async function loadSROComparison() {
             <p>Loading comparison data for ${year}...</p>
         </div>
     `;
+
+    try {
+        if (dimension === 'all') {
+            // Show indices comparison for all dimensions
+            const response = await fetch(`http://localhost:6001/api/sro/indices?year=${year}`);
+            if (!response.ok) throw new Error('Failed to fetch indices');
+
+            const data = await response.json();
+            const traces = [];
+
+            // Create a trace for each country
+            for (const iso3 of ['VNM', 'IDN', 'MYS']) {
+                const countryData = data.Countries.find(c => c.ISO3 === iso3);
+                if (!countryData) continue;
+
+                const country = SRO_COUNTRIES[iso3];
+                traces.push({
+                    x: ['D1: Material<br>Foundations', 'D2: Transformation<br>Capacity', 'D3: Human<br>Capital', 'D4: Social<br>Cohesion', 'Supplementary'],
+                    y: [
+                        countryData.L1_index || 0,
+                        countryData.L2_index || 0,
+                        countryData.L3_index || 0,
+                        countryData.L4_index || 0,
+                        countryData.Sup_index || 0
+                    ],
+                    name: `${country.flag} ${country.name}`,
+                    type: 'bar',
+                    marker: {
+                        color: country.color,
+                        line: {
+                            color: country.color,
+                            width: 1.5
+                        }
+                    },
+                    hovertemplate: `<b>${country.name}</b><br>%{x}<br>Index: %{y:.3f}<extra></extra>`
+                });
+            }
+
+            const layout = {
+                title: {
+                    text: `SRO Dimension Indices Comparison (${year})`,
+                    font: { color: '#10b981', size: 18 }
+                },
+                barmode: 'group',
+                paper_bgcolor: 'rgba(0,0,0,0.2)',
+                plot_bgcolor: 'rgba(0,0,0,0.1)',
+                font: { color: '#cbd5e1' },
+                xaxis: {
+                    title: 'Dimensions',
+                    gridcolor: 'rgba(255,255,255,0.1)',
+                    color: '#cbd5e1'
+                },
+                yaxis: {
+                    title: 'Index Value (0-1)',
+                    gridcolor: 'rgba(255,255,255,0.1)',
+                    color: '#cbd5e1',
+                    range: [0, 1]
+                },
+                showlegend: true,
+                legend: {
+                    orientation: 'h',
+                    y: -0.2,
+                    x: 0.5,
+                    xanchor: 'center',
+                    bgcolor: 'rgba(0,0,0,0.5)',
+                    bordercolor: 'rgba(16, 185, 129, 0.3)',
+                    borderwidth: 1
+                },
+                margin: { t: 60, b: 100, l: 60, r: 40 }
+            };
+
+            const config = {
+                responsive: true,
+                displayModeBar: true,
+                displaylogo: false
+            };
+
+            Plotly.newPlot('sroComparisonChart', traces, layout, config);
+
+        } else {
+            // Show detailed variable comparison for selected dimension
+            const response = await fetch(`http://localhost:6001/api/sro/data?year=${year}`);
+            if (!response.ok) throw new Error('Failed to fetch data');
+
+            const data = await response.json();
+
+            // Get all variables for this dimension from all countries
+            const variableMap = new Map();
+            data.Countries.forEach(country => {
+                const dimensionData = country[dimension] || {};
+                Object.keys(dimensionData).forEach(key => {
+                    if (!variableMap.has(key)) {
+                        variableMap.set(key, {
+                            VNM: null,
+                            IDN: null,
+                            MYS: null
+                        });
+                    }
+                    variableMap.get(key)[country.ISO3] = dimensionData[key];
+                });
+            });
+
+            // Create traces for each country
+            const traces = [];
+            const variableNames = Array.from(variableMap.keys()).slice(0, 15); // Limit to 15 variables
+
+            for (const iso3 of ['VNM', 'IDN', 'MYS']) {
+                const country = SRO_COUNTRIES[iso3];
+                const values = variableNames.map(key => variableMap.get(key)[iso3] || 0);
+
+                traces.push({
+                    x: variableNames.map(v => v.replace(/_/g, ' ').substring(0, 30)),
+                    y: values,
+                    name: `${country.flag} ${country.name}`,
+                    type: 'bar',
+                    marker: {
+                        color: country.color
+                    },
+                    hovertemplate: `<b>${country.name}</b><br>%{x}<br>Value: %{y:.2f}<extra></extra>`
+                });
+            }
+
+            const dimName = SRO_DIMENSIONS[dimension]?.name || dimension;
+            const layout = {
+                title: {
+                    text: `${dimName} - Variable Comparison (${year})`,
+                    font: { color: '#10b981', size: 18 }
+                },
+                barmode: 'group',
+                paper_bgcolor: 'rgba(0,0,0,0.2)',
+                plot_bgcolor: 'rgba(0,0,0,0.1)',
+                font: { color: '#cbd5e1', size: 10 },
+                xaxis: {
+                    title: 'Variables',
+                    gridcolor: 'rgba(255,255,255,0.1)',
+                    color: '#cbd5e1',
+                    tickangle: -45
+                },
+                yaxis: {
+                    title: 'Value',
+                    gridcolor: 'rgba(255,255,255,0.1)',
+                    color: '#cbd5e1'
+                },
+                showlegend: true,
+                legend: {
+                    orientation: 'h',
+                    y: -0.35,
+                    x: 0.5,
+                    xanchor: 'center',
+                    bgcolor: 'rgba(0,0,0,0.5)',
+                    bordercolor: 'rgba(16, 185, 129, 0.3)',
+                    borderwidth: 1
+                },
+                margin: { t: 60, b: 150, l: 60, r: 40 }
+            };
+
+            const config = {
+                responsive: true,
+                displayModeBar: true,
+                displaylogo: false
+            };
+
+            Plotly.newPlot('sroComparisonChart', traces, layout, config);
+        }
+
+    } catch (error) {
+        console.error('Error loading comparison:', error);
+        document.getElementById('sroComparisonChart').innerHTML = `
+            <div style="text-align: center; padding: 3rem; color: #ef4444;">
+                <i class="fas fa-exclamation-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <p>Error loading comparison data</p>
+                <p style="font-size: 0.875rem; margin-top: 0.5rem;">${error.message}</p>
+            </div>
+        `;
+    }
+}
+
+// Load SRO data completeness heatmap
+async function loadSROCompletenessHeatmap() {
+    const dimension = document.getElementById('sroHeatmapDimension').value;
+    const startYear = parseInt(document.getElementById('sroHeatmapStartYear').value) || 2000;
+    const endYear = parseInt(document.getElementById('sroHeatmapEndYear').value) || 2024;
+
+    document.getElementById('sroCompletenessHeatmap').innerHTML = `
+        <div style="text-align: center; padding: 3rem; color: #10b981;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <p>Analyzing data completeness from ${startYear} to ${endYear}...</p>
+        </div>
+    `;
+
+    try {
+        const countries = ['VNM', 'IDN', 'MYS'];
+        const completenessData = new Map(); // variable -> { country -> years with data }
+
+        // Fetch data for each country to analyze completeness
+        for (const iso3 of countries) {
+            const response = await fetch(`http://localhost:6001/api/sro/data?countries=${iso3}`);
+            if (!response.ok) continue;
+
+            const data = await response.json();
+
+            // Process each year's data
+            data.Countries.forEach(countryYear => {
+                if (countryYear.Year < startYear || countryYear.Year > endYear) return;
+
+                const dimensionData = countryYear[dimension] || {};
+
+                Object.keys(dimensionData).forEach(variableKey => {
+                    if (!completenessData.has(variableKey)) {
+                        completenessData.set(variableKey, {
+                            VNM: new Set(),
+                            IDN: new Set(),
+                            MYS: new Set()
+                        });
+                    }
+
+                    const value = dimensionData[variableKey];
+                    if (value != null && !isNaN(value)) {
+                        completenessData.get(variableKey)[iso3].add(countryYear.Year);
+                    }
+                });
+            });
+        }
+
+        if (completenessData.size === 0) {
+            document.getElementById('sroCompletenessHeatmap').innerHTML = `
+                <div style="text-align: center; padding: 3rem; color: #f59e0b;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>No data available for this dimension in the selected time period</p>
+                </div>
+            `;
+            return;
+        }
+
+        // Calculate completeness percentages and prepare heatmap data
+        const variables = Array.from(completenessData.keys()).slice(0, 25); // Limit to 25 variables for readability
+        const totalYears = endYear - startYear + 1;
+        const zData = [];
+        const yLabels = [];
+
+        variables.forEach(variable => {
+            const data = completenessData.get(variable);
+            const row = [];
+
+            for (const iso3 of countries) {
+                const yearsWithData = data[iso3].size;
+                const completeness = (yearsWithData / totalYears) * 100;
+                row.push(completeness);
+            }
+
+            zData.push(row);
+            // Clean up variable name for display
+            const displayName = variable.replace(/_/g, ' ').substring(0, 40);
+            yLabels.push(displayName);
+        });
+
+        const trace = {
+            type: 'heatmap',
+            z: zData,
+            x: countries.map(iso3 => `${SRO_COUNTRIES[iso3].flag} ${SRO_COUNTRIES[iso3].name}`),
+            y: yLabels,
+            colorscale: [
+                [0, '#1e293b'],      // 0%: Dark slate
+                [0.25, '#ef4444'],   // 25%: Red
+                [0.5, '#f59e0b'],    // 50%: Orange
+                [0.75, '#10b981'],   // 75%: Green
+                [1, '#059669']       // 100%: Dark green
+            ],
+            colorbar: {
+                title: {
+                    text: 'Data<br>Coverage (%)',
+                    side: 'right'
+                },
+                ticksuffix: '%',
+                thickness: 20,
+                len: 0.9
+            },
+            hovertemplate: '<b>%{x}</b><br>%{y}<br>Coverage: %{z:.1f}%<extra></extra>',
+            showscale: true
+        };
+
+        const dimName = SRO_DIMENSIONS[dimension]?.name || dimension;
+        const layout = {
+            title: {
+                text: `${dimName} - Data Completeness (${startYear}-${endYear})`,
+                font: { color: '#10b981', size: 18 }
+            },
+            paper_bgcolor: 'rgba(0,0,0,0.2)',
+            plot_bgcolor: 'rgba(0,0,0,0.1)',
+            font: { color: '#cbd5e1', size: 11 },
+            xaxis: {
+                title: 'Countries',
+                side: 'top',
+                tickangle: 0,
+                color: '#cbd5e1'
+            },
+            yaxis: {
+                title: 'Variables',
+                color: '#cbd5e1',
+                automargin: true
+            },
+            margin: { t: 100, b: 60, l: 250, r: 100 },
+            height: Math.max(600, variables.length * 25)
+        };
+
+        const config = {
+            responsive: true,
+            displayModeBar: true,
+            displaylogo: false,
+            modeBarButtonsToRemove: ['lasso2d', 'select2d']
+        };
+
+        Plotly.newPlot('sroCompletenessHeatmap', [trace], layout, config);
+
+        // Add summary statistics
+        const avgCompleteness = zData.flat().reduce((a, b) => a + b, 0) / (zData.length * countries.length);
+        const summaryDiv = document.createElement('div');
+        summaryDiv.style.cssText = 'margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; border-radius: 4px;';
+        summaryDiv.innerHTML = `
+            <p style="margin: 0; color: #cbd5e1; font-size: 0.9rem;">
+                <strong style="color: #10b981;">Average Data Completeness:</strong> ${avgCompleteness.toFixed(1)}%
+                <span style="margin-left: 1rem;">|</span>
+                <strong style="color: #10b981; margin-left: 1rem;">Variables Analyzed:</strong> ${variables.length}
+                <span style="margin-left: 1rem;">|</span>
+                <strong style="color: #10b981; margin-left: 1rem;">Period:</strong> ${totalYears} years (${startYear}-${endYear})
+            </p>
+        `;
+        document.getElementById('sroCompletenessHeatmap').appendChild(summaryDiv);
+
+    } catch (error) {
+        console.error('Error loading completeness heatmap:', error);
+        document.getElementById('sroCompletenessHeatmap').innerHTML = `
+            <div style="text-align: center; padding: 3rem; color: #ef4444;">
+                <i class="fas fa-exclamation-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <p>Error loading data completeness heatmap</p>
+                <p style="font-size: 0.875rem; margin-top: 0.5rem;">${error.message}</p>
+            </div>
+        `;
+    }
 }
 
 // Initialize SRO tab when activated
