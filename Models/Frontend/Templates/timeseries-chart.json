@@ -1,0 +1,47 @@
+{
+  "chartType": "TimeSeries",
+  "library": "Plotly",
+  "title": "Time Series Analysis",
+  "xAxisLabel": "Year",
+  "yAxisLabel": "Value",
+  "responsive": true,
+  "data": {
+    "series": [
+      {
+        "name": "Variable 1",
+        "values": [],
+        "color": "#667eea"
+      }
+    ],
+    "categories": []
+  },
+  "styling": {
+    "theme": "default",
+    "colorPalette": [
+      "#667eea",
+      "#764ba2",
+      "#f093fb",
+      "#4facfe",
+      "#43e97b"
+    ],
+    "fontFamily": "Inter, system-ui, sans-serif",
+    "backgroundColor": "transparent",
+    "gridLines": true,
+    "legend": {
+      "show": true,
+      "position": "top",
+      "orientation": "horizontal"
+    }
+  },
+  "interactivity": {
+    "tooltip": true,
+    "zoom": true,
+    "pan": true,
+    "hover": true,
+    "animations": true
+  },
+  "exportOptions": {
+    "enabled": true,
+    "formats": ["png", "svg", "pdf"]
+  }
+}

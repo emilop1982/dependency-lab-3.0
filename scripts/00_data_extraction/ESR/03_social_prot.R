@@ -31,7 +31,7 @@ cat("📥 Downloading social protection coverage data...\n")
 
 # WDI proxy: per_si_allsi.cov_pop (Social insurance coverage % population)
 # Note: ILO data may need manual collection
-tryCatch({
+data_cleaned <- tryCatch({
   raw_data <- wb_data(
     indicator = "per_si_allsi.cov_pop",
     country = COUNTRIES_42,
@@ -39,7 +39,7 @@ tryCatch({
     end_date = 2023
   )
 
-  data_cleaned <- raw_data %>%
+  result <- raw_data %>%
     rename(
       iso3 = iso3c,
       year = date,
@@ -49,12 +49,13 @@ tryCatch({
     arrange(iso3, year)
 
   cat("✅ Data downloaded\n")
+  result
 }, error = function(e) {
   cat("⚠️  World Bank indicator not available\n")
   cat("💡 Creating template for manual ILO data entry\n")
 
-  data_cleaned <- expand.grid(iso3 = COUNTRIES_42, year = 1996:2023) %>%
-    mutate(social_prot_coverage = NA_real_)
+  expand.grid(iso3 = COUNTRIES_42, year = 1996:2023, stringsAsFactors = FALSE) %>%
+    mutate(country = iso3, social_prot_coverage = NA_real_)
 })
 
 coverage <- data_cleaned %>%

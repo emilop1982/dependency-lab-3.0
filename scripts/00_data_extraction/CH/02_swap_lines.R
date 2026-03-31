@@ -18,7 +18,7 @@ cat("╚════════════════════════
 library(dplyr)
 library(readr)
 library(tidyr)
-library(tribble)
+library(tibble)
 
 # Configuration
 OUTPUT_DIR <- "../../data/input/CH/"

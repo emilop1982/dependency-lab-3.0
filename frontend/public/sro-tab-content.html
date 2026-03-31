@@ -1,0 +1,603 @@
+<!-- SRO (Structural Research Observatory) Tab Content -->
+<!-- To be inserted into dashboard-with-ai-reports.html -->
+
+<!-- 1. ADD THIS BUTTON TO NAVIGATION (after SMC button, around line 702) -->
+<!--
+<button class="nav-tab" onclick="switchTab('sro-analysis')">
+    <i class="fas fa-microscope"></i> SRO Observatory
+</button>
+-->
+
+<!-- 2. TAB CONTENT (insert after smc-analysis-tab div ends) -->
+<div id="sro-analysis-tab" class="tab-content">
+    <div class="glass-card">
+        <div class="card-header">
+            <div class="card-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <i class="fas fa-microscope"></i>
+            </div>
+            <div>
+                <h2 class="card-title">Structural Research Observatory (SRO)</h2>
+                <p class="card-description">Multidimensional analysis of structural conditions (1960-2024)</p>
+            </div>
+        </div>
+
+        <!-- Methodology Description -->
+        <div class="alert" style="background-color: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 1.5rem; margin-bottom: 2rem;">
+            <h3 style="margin: 0 0 1rem 0; color: #10b981; font-size: 1.1rem;">
+                <i class="fas fa-info-circle"></i> About the SRO
+            </h3>
+            <p style="margin: 0 0 0.5rem 0; font-size: 0.95rem; line-height: 1.6;">
+                The <strong>Structural Research Observatory (SRO)</strong> provides comprehensive data on structural conditions across five key dimensions:
+            </p>
+            <ul style="margin: 0.5rem 0 0 1.5rem; font-size: 0.95rem; line-height: 1.6;">
+                <li><strong>L1 - Material Foundations:</strong> Health systems, food sovereignty, water & sanitation</li>
+                <li><strong>L2 - Transformation Capacity:</strong> Energy infrastructure, transport systems, digital connectivity</li>
+                <li><strong>L3 - Human Capital:</strong> Education, innovation, demographic structure</li>
+                <li><strong>L4 - Social Cohesion:</strong> Inequality, labor markets, urbanization</li>
+                <li><strong>Supplementary Indicators:</strong> Environmental sustainability, gender equality, migration</li>
+            </ul>
+            <p style="margin: 1rem 0 0 0; font-size: 0.9rem; font-style: italic; color: #64748b;">
+                Currently available for 3 countries: Vietnam, Indonesia, and Malaysia (1960-2024).
+            </p>
+        </div>
+
+        <!-- Interactive World Map Section -->
+        <div class="map-container" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem; color: #10b981;">
+                <i class="fas fa-map"></i> Select Country from Map
+            </h3>
+            <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #cbd5e1;">
+                Click on a country to view its SRO profile. Available: <span style="color: #10b981; font-weight: 600;">Vietnam, Indonesia, Malaysia</span>
+            </p>
+            <div id="sroMap" style="width: 100%; height: 500px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(16, 185, 129, 0.3);"></div>
+        </div>
+
+        <!-- Selected Country Profile (initially hidden) -->
+        <div id="sroCountryProfile" style="display: none;">
+            <!-- Country Header -->
+            <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(16, 185, 129, 0.3);">
+                <h2 style="margin: 0 0 0.5rem 0; color: #10b981; font-size: 2rem;">
+                    <span id="sroCountryFlag" style="font-size: 2.5rem; margin-right: 1rem;"></span>
+                    <span id="sroCountryName">Country Name</span>
+                </h2>
+                <p style="margin: 0; font-size: 1rem; color: #cbd5e1;">
+                    SRO Profile • <span id="sroDataYear">2023</span> • <span id="sroTotalVariables">0</span> indicators
+                </p>
+            </div>
+
+            <!-- Dimensions Overview: Radar Chart + Summary Cards -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <!-- Radar Chart -->
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 1rem; color: #10b981;">
+                        <i class="fas fa-chart-radar"></i> Dimensions Overview
+                    </h3>
+                    <div id="sroRadarChart" style="width: 100%; height: 500px;"></div>
+                </div>
+
+                <!-- Summary Stats Cards -->
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #10b981;">
+                        <i class="fas fa-layer-group"></i> Key Metrics by Dimension
+                    </h3>
+                    <div id="sroDimensionCards" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <!-- Cards will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Dimension Analysis -->
+            <div class="map-container" style="margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: #10b981;">
+                    <i class="fas fa-layer-group"></i> Detailed Dimension Analysis
+                </h3>
+
+                <!-- Dimension Selector -->
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                    <button class="sro-dimension-btn active" onclick="showSRODimension('L1')" data-dimension="L1" style="flex: 1; min-width: 150px; padding: 0.75rem; background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-heart"></i> Material Foundations
+                    </button>
+                    <button class="sro-dimension-btn" onclick="showSRODimension('L2')" data-dimension="L2" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-bolt"></i> Transformation
+                    </button>
+                    <button class="sro-dimension-btn" onclick="showSRODimension('L3')" data-dimension="L3" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-graduation-cap"></i> Human Capital
+                    </button>
+                    <button class="sro-dimension-btn" onclick="showSRODimension('L4')" data-dimension="L4" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-users"></i> Social Cohesion
+                    </button>
+                    <button class="sro-dimension-btn" onclick="showSRODimension('Sup')" data-dimension="Sup" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-plus-circle"></i> Supplementary
+                    </button>
+                </div>
+
+                <!-- Dimension Detail Container -->
+                <div id="sroDimensionDetail">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Variable Time Series -->
+            <div class="map-container">
+                <h3 style="margin-bottom: 1rem; color: #10b981;">
+                    <i class="fas fa-chart-line"></i> Variable Dynamics (1960-2024)
+                </h3>
+
+                <!-- Filters -->
+                <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.05) 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(16, 185, 129, 0.2);">
+                    <div style="display: grid; grid-template-columns: 2fr 3fr; gap: 1rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
+                                <i class="fas fa-layer-group"></i> Dimension
+                            </label>
+                            <select id="sroTimelineDimension" onchange="updateSROTimelineVariables()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                                <option value="L1">L1 - Material Foundations</option>
+                                <option value="L2">L2 - Transformation Capacity</option>
+                                <option value="L3">L3 - Human Capital</option>
+                                <option value="L4">L4 - Social Cohesion</option>
+                                <option value="Sup">Supplementary Indicators</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
+                                <i class="fas fa-chart-line"></i> Variables (select multiple)
+                            </label>
+                            <select id="sroTimelineVariables" multiple onchange="loadSROTimeline()" style="width: 100%; min-height: 100px; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                    </div>
+                    <p style="margin: 0.75rem 0 0 0; font-size: 0.85rem; color: #64748b; font-style: italic;">
+                        <i class="fas fa-info-circle"></i> Hold Ctrl/Cmd to select multiple variables for comparison
+                    </p>
+                </div>
+
+                <!-- Timeline Chart -->
+                <div id="sroTimelineChart" style="width: 100%; min-height: 500px;">
+                    <div style="text-align: center; padding: 3rem; color: #64748b;">
+                        <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>Select variables above to view time series data</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compare Countries (Multi-country view) -->
+            <div class="map-container" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: #10b981;">
+                    <i class="fas fa-balance-scale"></i> Compare Countries
+                </h3>
+                <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.05) 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(16, 185, 129, 0.2);">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">Year</label>
+                            <select id="sroCompareYear" onchange="loadSROComparison()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                                <option value="2023">2023</option>
+                                <option value="2020">2020</option>
+                                <option value="2015">2015</option>
+                                <option value="2010">2010</option>
+                                <option value="2005">2005</option>
+                                <option value="2000">2000</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">Dimension</label>
+                            <select id="sroCompareDimension" onchange="loadSROComparison()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                                <option value="all">All Dimensions</option>
+                                <option value="L1">L1 - Material Foundations</option>
+                                <option value="L2">L2 - Transformation Capacity</option>
+                                <option value="L3">L3 - Human Capital</option>
+                                <option value="L4">L4 - Social Cohesion</option>
+                                <option value="Sup">Supplementary</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; align-items: flex-end;">
+                            <button onclick="loadSROComparison()" class="btn-primary" style="width: 100%; padding: 0.75rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                <i class="fas fa-sync"></i> Compare
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="sroComparisonChart" style="width: 100%; min-height: 500px;"></div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="sroLoading" style="display: none; text-align: center; padding: 3rem;">
+            <div style="display: inline-block; width: 50px; height: 50px; border: 4px solid rgba(16, 185, 129, 0.3); border-top-color: #10b981; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+            <p style="margin-top: 1rem; color: #10b981; font-weight: 600;">Loading SRO data...</p>
+        </div>
+    </div>
+</div>
+
+<!-- 3. JAVASCRIPT FUNCTIONS (add to <script> section at end of file) -->
+<script>
+// ============================================================================
+// SRO (Structural Research Observatory) JavaScript Functions
+// ============================================================================
+
+// Global variables for SRO
+let currentSROCountry = null;
+let sroData = null;
+let sroTimeSeriesData = {};
+
+// Country metadata
+const SRO_COUNTRIES = {
+    'VNM': { name: 'Vietnam', flag: '🇻🇳', lat: 14.0583, lng: 108.2772 },
+    'IDN': { name: 'Indonesia', flag: '🇮🇩', lat: -0.7893, lng: 113.9213 },
+    'MYS': { name: 'Malaysia', flag: '🇲🇾', lat: 4.2105, lng: 101.9758 }
+};
+
+// Dimension metadata
+const SRO_DIMENSIONS = {
+    'L1': {
+        name: 'Material Foundations',
+        color: '#ec4899',
+        icon: 'heart',
+        description: 'Health systems, food sovereignty, water & sanitation'
+    },
+    'L2': {
+        name: 'Transformation Capacity',
+        color: '#f59e0b',
+        icon: 'bolt',
+        description: 'Energy infrastructure, transport systems, digital connectivity'
+    },
+    'L3': {
+        name: 'Human Capital',
+        color: '#3b82f6',
+        icon: 'graduation-cap',
+        description: 'Education, innovation, demographic structure'
+    },
+    'L4': {
+        name: 'Social Cohesion',
+        color: '#8b5cf6',
+        icon: 'users',
+        description: 'Inequality, labor markets, urbanization'
+    },
+    'Sup': {
+        name: 'Supplementary Indicators',
+        color: '#10b981',
+        icon: 'plus-circle',
+        description: 'Environmental sustainability, gender equality, migration'
+    }
+};
+
+// Initialize SRO Map
+async function initializeSROMap() {
+    const mapDiv = document.getElementById('sroMap');
+    if (!mapDiv) return;
+
+    // Create Plotly choropleth map
+    const data = [{
+        type: 'choropleth',
+        locationmode: 'ISO-3',
+        locations: ['VNM', 'IDN', 'MYS'],
+        z: [1, 1, 1], // All same value, just for highlighting
+        text: ['Vietnam', 'Indonesia', 'Malaysia'],
+        hovertemplate: '<b>%{text}</b><br>Click to view SRO profile<extra></extra>',
+        colorscale: [[0, '#10b981'], [1, '#059669']],
+        showscale: false,
+        marker: {
+            line: {
+                color: '#10b981',
+                width: 2
+            }
+        }
+    }];
+
+    const layout = {
+        geo: {
+            projection: {
+                type: 'natural earth'
+            },
+            showframe: false,
+            showcoastlines: true,
+            coastlinecolor: 'rgba(255,255,255,0.2)',
+            showland: true,
+            landcolor: 'rgba(30, 41, 59, 0.5)',
+            showcountries: true,
+            countrycolor: 'rgba(255,255,255,0.1)',
+            bgcolor: 'rgba(0,0,0,0)',
+            center: {
+                lon: 110,
+                lat: 5
+            },
+            projection: {
+                scale: 2.5
+            }
+        },
+        margin: { t: 0, b: 0, l: 0, r: 0 },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        height: 500
+    };
+
+    const config = {
+        responsive: true,
+        displayModeBar: false
+    };
+
+    Plotly.newPlot('sroMap', data, layout, config);
+
+    // Add click event
+    mapDiv.on('plotly_click', function(data) {
+        const point = data.points[0];
+        const iso3 = point.location;
+        if (SRO_COUNTRIES[iso3]) {
+            selectSROCountry(iso3);
+        }
+    });
+}
+
+// Select country and load SRO data
+async function selectSROCountry(iso3) {
+    currentSROCountry = iso3;
+    const country = SRO_COUNTRIES[iso3];
+
+    // Show loading
+    document.getElementById('sroLoading').style.display = 'block';
+    document.getElementById('sroCountryProfile').style.display = 'none';
+
+    try {
+        // Fetch SRO data from API
+        const response = await fetch(`http://localhost:5000/api/sro/data?year=2023&countries=${iso3}`);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        sroData = data;
+
+        // Update country header
+        document.getElementById('sroCountryFlag').textContent = country.flag;
+        document.getElementById('sroCountryName').textContent = country.name;
+        document.getElementById('sroDataYear').textContent = data.year;
+        document.getElementById('sroTotalVariables').textContent = data.summary.totalVariables;
+
+        // Render visualizations
+        renderSRORadarChart(data);
+        renderSRODimensionCards(data);
+        showSRODimension('L1'); // Show first dimension by default
+        updateSROTimelineVariables();
+
+        // Hide loading, show profile
+        document.getElementById('sroLoading').style.display = 'none';
+        document.getElementById('sroCountryProfile').style.display = 'block';
+
+        // Smooth scroll to profile
+        document.getElementById('sroCountryProfile').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    } catch (error) {
+        console.error('Error loading SRO data:', error);
+        document.getElementById('sroLoading').style.display = 'none';
+        alert(`Error loading SRO data for ${country.name}. Please ensure the API is running.`);
+    }
+}
+
+// Render Radar Chart
+function renderSRORadarChart(data) {
+    if (!data || !data.countries || data.countries.length === 0) return;
+
+    const countryData = data.countries[0];
+
+    // Calculate aggregate scores per dimension (example: count of non-null values)
+    const dimensions = ['L1', 'L2', 'L3', 'L4', 'Sup'];
+    const scores = dimensions.map(dim => {
+        const dimData = countryData[dim];
+        if (!dimData) return 0;
+        const values = Object.values(dimData).filter(v => v !== null && v !== undefined);
+        return values.length; // Simple metric: number of available indicators
+    });
+
+    const radarData = [{
+        type: 'scatterpolar',
+        r: scores,
+        theta: dimensions.map(d => SRO_DIMENSIONS[d].name),
+        fill: 'toself',
+        fillcolor: 'rgba(16, 185, 129, 0.3)',
+        line: {
+            color: '#10b981',
+            width: 3
+        },
+        marker: {
+            color: '#10b981',
+            size: 8
+        },
+        hovertemplate: '<b>%{theta}</b><br>Indicators: %{r}<extra></extra>'
+    }];
+
+    const layout = {
+        polar: {
+            radialaxis: {
+                visible: true,
+                range: [0, Math.max(...scores) * 1.2],
+                gridcolor: 'rgba(255,255,255,0.1)',
+                tickcolor: '#64748b'
+            },
+            angularaxis: {
+                gridcolor: 'rgba(255,255,255,0.1)'
+            },
+            bgcolor: 'rgba(0,0,0,0)'
+        },
+        showlegend: false,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 40, b: 40, l: 60, r: 60 },
+        font: {
+            color: '#cbd5e1',
+            size: 12
+        }
+    };
+
+    const config = { responsive: true, displayModeBar: false };
+    Plotly.newPlot('sroRadarChart', radarData, layout, config);
+}
+
+// Render Dimension Cards
+function renderSRODimensionCards(data) {
+    if (!data || !data.countries || data.countries.length === 0) return;
+
+    const countryData = data.countries[0];
+    const container = document.getElementById('sroDimensionCards');
+    container.innerHTML = '';
+
+    const dimensions = ['L1', 'L2', 'L3', 'L4', 'Sup'];
+
+    dimensions.forEach(dim => {
+        const dimMeta = SRO_DIMENSIONS[dim];
+        const dimData = countryData[dim] || {};
+        const indicators = Object.keys(dimData).length;
+        const availableValues = Object.values(dimData).filter(v => v !== null).length;
+        const coverage = indicators > 0 ? Math.round((availableValues / indicators) * 100) : 0;
+
+        const card = document.createElement('div');
+        card.style.cssText = `
+            background: linear-gradient(135deg, ${dimMeta.color}15 0%, ${dimMeta.color}05 100%);
+            border-left: 4px solid ${dimMeta.color};
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid ${dimMeta.color}30;
+        `;
+
+        card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <h4 style="margin: 0; color: ${dimMeta.color}; font-size: 1rem;">
+                    <i class="fas fa-${dimMeta.icon}"></i> ${dimMeta.name}
+                </h4>
+                <span style="color: #10b981; font-weight: 700; font-size: 1.25rem;">${coverage}%</span>
+            </div>
+            <p style="margin: 0; font-size: 0.85rem; color: #94a3b8;">${dimMeta.description}</p>
+            <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #64748b;">
+                ${indicators} indicators • ${availableValues} available
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+// Show specific dimension detail
+function showSRODimension(dimension) {
+    // Update button styles
+    document.querySelectorAll('.sro-dimension-btn').forEach(btn => {
+        if (btn.getAttribute('data-dimension') === dimension) {
+            btn.classList.add('active');
+            const dimMeta = SRO_DIMENSIONS[dimension];
+            btn.style.background = `linear-gradient(135deg, ${dimMeta.color} 0%, ${dimMeta.color}dd 100%)`;
+            btn.style.color = 'white';
+            btn.style.border = 'none';
+        } else {
+            btn.classList.remove('active');
+            btn.style.background = 'rgba(16, 185, 129, 0.2)';
+            btn.style.color = '#10b981';
+            btn.style.border = '2px solid #10b981';
+        }
+    });
+
+    // TODO: Render dimension detail (top variables, mini charts, etc.)
+    const container = document.getElementById('sroDimensionDetail');
+    const dimMeta = SRO_DIMENSIONS[dimension];
+
+    container.innerHTML = `
+        <div style="background: linear-gradient(135deg, ${dimMeta.color}15 0%, ${dimMeta.color}05 100%); border: 1px solid ${dimMeta.color}30; border-radius: 12px; padding: 2rem;">
+            <h4 style="color: ${dimMeta.color}; margin-bottom: 1rem;">
+                <i class="fas fa-${dimMeta.icon}"></i> ${dimMeta.name}
+            </h4>
+            <p style="color: #cbd5e1; margin-bottom: 1.5rem;">${dimMeta.description}</p>
+            <p style="color: #64748b; font-style: italic;">
+                <i class="fas fa-chart-bar"></i> Detailed indicators and charts will be displayed here.
+            </p>
+        </div>
+    `;
+}
+
+// Update timeline variables based on selected dimension
+function updateSROTimelineVariables() {
+    // TODO: Populate variables dropdown based on selected dimension
+    const dimension = document.getElementById('sroTimelineDimension').value;
+    const select = document.getElementById('sroTimelineVariables');
+
+    // Placeholder - would fetch from actual data
+    select.innerHTML = `
+        <option value="var1">Variable 1</option>
+        <option value="var2">Variable 2</option>
+        <option value="var3">Variable 3</option>
+    `;
+}
+
+// Load SRO timeline
+async function loadSROTimeline() {
+    // TODO: Fetch and render time series data
+    const dimension = document.getElementById('sroTimelineDimension').value;
+    const variables = Array.from(document.getElementById('sroTimelineVariables').selectedOptions).map(o => o.value);
+
+    if (variables.length === 0) {
+        document.getElementById('sroTimelineChart').innerHTML = `
+            <div style="text-align: center; padding: 3rem; color: #64748b;">
+                <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                <p>Select variables above to view time series data</p>
+            </div>
+        `;
+        return;
+    }
+
+    // Placeholder chart
+    document.getElementById('sroTimelineChart').innerHTML = `
+        <div style="text-align: center; padding: 3rem; color: #10b981;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <p>Loading time series data...</p>
+        </div>
+    `;
+}
+
+// Load SRO comparison
+async function loadSROComparison() {
+    // TODO: Fetch and render comparison data for all 3 countries
+    const year = document.getElementById('sroCompareYear').value;
+    const dimension = document.getElementById('sroCompareDimension').value;
+
+    document.getElementById('sroComparisonChart').innerHTML = `
+        <div style="text-align: center; padding: 3rem; color: #10b981;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <p>Loading comparison data for ${year}...</p>
+        </div>
+    `;
+}
+
+// Initialize SRO tab when activated
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize map when tab is first opened
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.target.id === 'sro-analysis-tab' &&
+                mutation.target.classList.contains('active')) {
+                initializeSROMap();
+                observer.disconnect();
+            }
+        });
+    });
+
+    const sroTab = document.getElementById('sro-analysis-tab');
+    if (sroTab) {
+        observer.observe(sroTab, { attributes: true, attributeFilter: ['class'] });
+    }
+});
+
+</script>
+
+<!-- 4. ADD THIS CSS TO <style> SECTION -->
+<style>
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.sro-dimension-btn {
+    transition: all 0.3s ease;
+}
+
+.sro-dimension-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+</style>

@@ -51,31 +51,31 @@ indicators <- c(
   "NY.GDP.MKTP.CD"       # GDP
 )
 
-tryCatch({
-  raw_data <- wb_data(
+raw_data <- tryCatch({
+  wb_data(
     indicator = indicators,
     country = COUNTRIES_42,
     start_date = 1996,
     end_date = 2023
   )
-
-  cat("✅ Data downloaded successfully\n")
 }, error = function(e) {
-  cat("❌ Error downloading data:", e$message, "\n")
-  cat("💡 Fallback: Creating template for manual data entry\n")
-
-  # Create empty template
-  raw_data <- expand.grid(
-    iso3c = COUNTRIES_42,
-    date = 1996:2023,
-    stringsAsFactors = FALSE
-  ) %>%
-    mutate(
-      DT.DOD.DECT.CD = NA_real_,
-      GC.DOD.TOTL.GD.ZS = NA_real_,
-      NY.GDP.MKTP.CD = NA_real_
-    )
+  cat("❌ ERROR downloading data from World Bank:\n")
+  cat("   ", e$message, "\n\n")
+  cat("⚠️  ESTE SCRIPT REQUIERE DATOS REALES\n")
+  cat("   Opciones:\n")
+  cat("   1. Verificar conexión a internet\n")
+  cat("   2. Reintentar la descarga\n")
+  cat("   3. Descargar manualmente desde World Bank API\n")
+  cat("   4. Usar archivo CSV pre-descargado si está disponible\n\n")
+  stop("Cannot proceed without real data. Script stopped.")
 })
+
+if (is.null(raw_data) || nrow(raw_data) == 0) {
+  stop("❌ No data downloaded. Cannot continue with empty dataset.")
+}
+
+cat("✅ Data downloaded successfully\n")
+cat(sprintf("   Downloaded %d observations\n", nrow(raw_data)))
 
 # ===================================================================
 # STEP 2: CLEAN AND CALCULATE RATIO

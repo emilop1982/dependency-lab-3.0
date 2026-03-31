@@ -1,0 +1,166 @@
+{
+  "title": "Econometric Research Report",
+  "subtitle": "Analysis of Economic Variables and Their Relationships",
+  "authors": [
+    "Research Team"
+  ],
+  "date": "2024-01-01T00:00:00",
+  "sections": [
+    {
+      "title": "1. Introduction",
+      "level": 1,
+      "order": 1,
+      "content": [
+        {
+          "type": "Text",
+          "title": "Background",
+          "data": "This report presents a comprehensive econometric analysis...",
+          "order": 1
+        },
+        {
+          "type": "Text",
+          "title": "Research Questions",
+          "data": "The main research questions addressed in this study are...",
+          "order": 2
+        }
+      ],
+      "collapsible": false,
+      "visible": true
+    },
+    {
+      "title": "2. Data and Methodology",
+      "level": 1,
+      "order": 2,
+      "content": [
+        {
+          "type": "Text",
+          "title": "Data Description",
+          "data": "The dataset contains...",
+          "order": 1
+        },
+        {
+          "type": "Table",
+          "title": "Descriptive Statistics",
+          "order": 2
+        },
+        {
+          "type": "Text",
+          "title": "Econometric Methodology",
+          "data": "We employ the following econometric techniques...",
+          "order": 3
+        }
+      ],
+      "collapsible": false,
+      "visible": true
+    },
+    {
+      "title": "3. Results",
+      "level": 1,
+      "order": 3,
+      "content": [
+        {
+          "type": "Chart",
+          "title": "Time Series Trends",
+          "order": 1
+        },
+        {
+          "type": "Table",
+          "title": "Regression Results",
+          "order": 2
+        },
+        {
+          "type": "Text",
+          "title": "Interpretation",
+          "data": "The results indicate that...",
+          "order": 3
+        }
+      ],
+      "collapsible": false,
+      "visible": true
+    },
+    {
+      "title": "4. Robustness Checks",
+      "level": 1,
+      "order": 4,
+      "content": [
+        {
+          "type": "Text",
+          "title": "Diagnostic Tests",
+          "data": "We performed several diagnostic tests...",
+          "order": 1
+        },
+        {
+          "type": "Chart",
+          "title": "Residuals Analysis",
+          "order": 2
+        }
+      ],
+      "collapsible": false,
+      "visible": true
+    },
+    {
+      "title": "5. Conclusions",
+      "level": 1,
+      "order": 5,
+      "content": [
+        {
+          "type": "Text",
+          "title": "Summary of Findings",
+          "data": "In summary, this research has shown...",
+          "order": 1
+        },
+        {
+          "type": "Text",
+          "title": "Policy Implications",
+          "data": "These findings suggest several policy implications...",
+          "order": 2
+        }
+      ],
+      "collapsible": false,
+      "visible": true
+    }
+  ],
+  "styling": {
+    "template": "professional",
+    "theme": {
+      "primaryColor": "#667eea",
+      "secondaryColor": "#764ba2",
+      "accentColor": "#f093fb",
+      "backgroundColor": "#ffffff",
+      "textColor": "#212529",
+      "borderColor": "#dee2e6"
+    },
+    "layout": {
+      "pageSize": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "top": 20,
+        "right": 20,
+        "bottom": 20,
+        "left": 20
+      },
+      "columnCount": 1,
+      "headerHeight": 80,
+      "footerHeight": 60
+    },
+    "typography": {
+      "fontFamily": "Inter, system-ui, sans-serif",
+      "baseFontSize": 16,
+      "headingFont": "Inter, system-ui, sans-serif",
+      "codeFont": "Fira Code, monospace",
+      "lineHeight": 1.6
+    }
+  },
+  "export": {
+    "formats": ["html", "pdf"],
+    "includeTableOfContents": true,
+    "includeExecutiveSummary": true,
+    "includeAppendix": false
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "organization": "Research Institution",
+    "confidentiality": "Public",
+    "tags": ["econometrics", "research", "analysis"]
+  }
+}

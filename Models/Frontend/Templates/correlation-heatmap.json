@@ -1,0 +1,52 @@
+{
+  "chartType": "Heatmap",
+  "library": "Plotly",
+  "title": "Correlation Matrix",
+  "xAxisLabel": "Variables",
+  "yAxisLabel": "Variables",
+  "width": 800,
+  "height": 800,
+  "responsive": true,
+  "data": {
+    "series": [
+      {
+        "name": "Correlations",
+        "values": [],
+        "type": "heatmap"
+      }
+    ]
+  },
+  "styling": {
+    "theme": "default",
+    "colorPalette": [
+      "#0d47a1",
+      "#1976d2",
+      "#42a5f5",
+      "#90caf9",
+      "#ffffff",
+      "#ffab91",
+      "#ff7043",
+      "#f4511e",
+      "#d32f2f"
+    ],
+    "fontFamily": "Inter, system-ui, sans-serif",
+    "backgroundColor": "white",
+    "gridLines": false,
+    "legend": {
+      "show": true,
+      "position": "right",
+      "orientation": "vertical"
+    }
+  },
+  "interactivity": {
+    "tooltip": true,
+    "zoom": false,
+    "pan": false,
+    "hover": true,
+    "animations": false
+  },
+  "exportOptions": {
+    "enabled": true,
+    "formats": ["png", "svg"]
+  }
+}

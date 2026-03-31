@@ -1,0 +1,1894 @@
+[
+  {
+    "country_iso3": "AFG",
+    "country_name": "afg",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461178+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 54,
+      "clean_cooking": 8,
+      "renewable_energy": 12,
+      "energy_efficiency": 19,
+      "overall_score": 23
+    }
+  },
+  {
+    "country_iso3": "AGO",
+    "country_name": "ago",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461185+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 77,
+      "clean_cooking": 29,
+      "renewable_energy": 28,
+      "energy_efficiency": 10,
+      "overall_score": 36
+    }
+  },
+  {
+    "country_iso3": "BGD",
+    "country_name": "bgd",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461190+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 78,
+      "clean_cooking": 49,
+      "renewable_energy": 26,
+      "energy_efficiency": 57,
+      "overall_score": 52
+    }
+  },
+  {
+    "country_iso3": "BEN",
+    "country_name": "ben",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461191+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 65,
+      "clean_cooking": 23,
+      "renewable_energy": 15,
+      "energy_efficiency": 18,
+      "overall_score": 30
+    }
+  },
+  {
+    "country_iso3": "BFA",
+    "country_name": "bfa",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461192+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 79,
+      "clean_cooking": 18,
+      "renewable_energy": 25,
+      "energy_efficiency": 22,
+      "overall_score": 36
+    }
+  },
+  {
+    "country_iso3": "BDI",
+    "country_name": "bdi",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461194+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 37,
+      "clean_cooking": 37,
+      "renewable_energy": 10,
+      "energy_efficiency": 1,
+      "overall_score": 21
+    }
+  },
+  {
+    "country_iso3": "KHM",
+    "country_name": "khm",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461195+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 78,
+      "clean_cooking": 10,
+      "renewable_energy": 16,
+      "energy_efficiency": 47,
+      "overall_score": 38
+    }
+  },
+  {
+    "country_iso3": "CMR",
+    "country_name": "cmr",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461196+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 61,
+      "clean_cooking": 38,
+      "renewable_energy": 13,
+      "energy_efficiency": 16,
+      "overall_score": 32
+    }
+  },
+  {
+    "country_iso3": "CAF",
+    "country_name": "caf",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461197+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 35,
+      "clean_cooking": 18,
+      "renewable_energy": 8,
+      "energy_efficiency": 10,
+      "overall_score": 18
+    }
+  },
+  {
+    "country_iso3": "TCD",
+    "country_name": "tcd",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461199+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 55,
+      "clean_cooking": 34,
+      "renewable_energy": 32,
+      "energy_efficiency": 39,
+      "overall_score": 40
+    }
+  },
+  {
+    "country_iso3": "COD",
+    "country_name": "cod",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461200+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 54,
+      "clean_cooking": 36,
+      "renewable_energy": 16,
+      "energy_efficiency": 14,
+      "overall_score": 30
+    }
+  },
+  {
+    "country_iso3": "COG",
+    "country_name": "cog",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461201+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 26,
+      "clean_cooking": 12,
+      "renewable_energy": 3,
+      "energy_efficiency": 2,
+      "overall_score": 11
+    }
+  },
+  {
+    "country_iso3": "CIV",
+    "country_name": "civ",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461203+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 76,
+      "clean_cooking": 27,
+      "renewable_energy": 28,
+      "energy_efficiency": 56,
+      "overall_score": 47
+    }
+  },
+  {
+    "country_iso3": "ERI",
+    "country_name": "eri",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461208+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 27,
+      "clean_cooking": 15,
+      "renewable_energy": 7,
+      "energy_efficiency": 3,
+      "overall_score": 13
+    }
+  },
+  {
+    "country_iso3": "ETH",
+    "country_name": "eth",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461209+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 72,
+      "clean_cooking": 62,
+      "renewable_energy": 33,
+      "energy_efficiency": 29,
+      "overall_score": 49
+    }
+  },
+  {
+    "country_iso3": "GHA",
+    "country_name": "gha",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461210+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 75,
+      "clean_cooking": 68,
+      "renewable_energy": 30,
+      "energy_efficiency": 46,
+      "overall_score": 55
+    }
+  },
+  {
+    "country_iso3": "GTM",
+    "country_name": "gtm",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461211+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 65,
+      "clean_cooking": 20,
+      "renewable_energy": 22,
+      "energy_efficiency": 14,
+      "overall_score": 30
+    }
+  },
+  {
+    "country_iso3": "GIN",
+    "country_name": "gin",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461212+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 43,
+      "clean_cooking": 0,
+      "renewable_energy": 9,
+      "energy_efficiency": 26,
+      "overall_score": 26
+    }
+  },
+  {
+    "country_iso3": "HTI",
+    "country_name": "hti",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461213+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 71,
+      "clean_cooking": 35,
+      "renewable_energy": 5,
+      "energy_efficiency": 7,
+      "overall_score": 30
+    }
+  },
+  {
+    "country_iso3": "HND",
+    "country_name": "hnd",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461214+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 45,
+      "clean_cooking": 23,
+      "renewable_energy": 22,
+      "energy_efficiency": 15,
+      "overall_score": 26
+    }
+  },
+  {
+    "country_iso3": "IND",
+    "country_name": "ind",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461215+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 70,
+      "clean_cooking": 80,
+      "renewable_energy": 67,
+      "energy_efficiency": 80,
+      "overall_score": 74
+    }
+  },
+  {
+    "country_iso3": "IDN",
+    "country_name": "idn",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461216+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 73,
+      "clean_cooking": 68,
+      "renewable_energy": 46,
+      "energy_efficiency": 49,
+      "overall_score": 59
+    }
+  },
+  {
+    "country_iso3": "KEN",
+    "country_name": "ken",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461217+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 89,
+      "clean_cooking": 80,
+      "renewable_energy": 42,
+      "energy_efficiency": 73,
+      "overall_score": 71
+    }
+  },
+  {
+    "country_iso3": "LAO",
+    "country_name": "lao",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461218+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 42,
+      "clean_cooking": 60,
+      "renewable_energy": 23,
+      "energy_efficiency": 15,
+      "overall_score": 35
+    }
+  },
+  {
+    "country_iso3": "LBR",
+    "country_name": "lbr",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461219+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 60,
+      "clean_cooking": 31,
+      "renewable_energy": 14,
+      "energy_efficiency": 4,
+      "overall_score": 27
+    }
+  },
+  {
+    "country_iso3": "MDG",
+    "country_name": "mdg",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461220+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 63,
+      "clean_cooking": 3,
+      "renewable_energy": 9,
+      "energy_efficiency": 5,
+      "overall_score": 20
+    }
+  },
+  {
+    "country_iso3": "MWI",
+    "country_name": "mwi",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461221+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 80,
+      "clean_cooking": 75,
+      "renewable_energy": 38,
+      "energy_efficiency": 24,
+      "overall_score": 54
+    }
+  },
+  {
+    "country_iso3": "MDV",
+    "country_name": "mdv",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461222+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 65,
+      "clean_cooking": 9,
+      "renewable_energy": 18,
+      "energy_efficiency": 14,
+      "overall_score": 26
+    }
+  },
+  {
+    "country_iso3": "MLI",
+    "country_name": "mli",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461223+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 71,
+      "clean_cooking": 38,
+      "renewable_energy": 24,
+      "energy_efficiency": 33,
+      "overall_score": 42
+    }
+  },
+  {
+    "country_iso3": "MRT",
+    "country_name": "mrt",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461224+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 40,
+      "clean_cooking": 32,
+      "renewable_energy": 14,
+      "energy_efficiency": 14,
+      "overall_score": 25
+    }
+  },
+  {
+    "country_iso3": "MNG",
+    "country_name": "mng",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461225+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 43,
+      "clean_cooking": 35,
+      "renewable_energy": 9,
+      "energy_efficiency": 32,
+      "overall_score": 30
+    }
+  },
+  {
+    "country_iso3": "MOZ",
+    "country_name": "moz",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461226+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 67,
+      "clean_cooking": 39,
+      "renewable_energy": 33,
+      "energy_efficiency": 8,
+      "overall_score": 37
+    }
+  },
+  {
+    "country_iso3": "MMR",
+    "country_name": "mmr",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461227+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 72,
+      "clean_cooking": 23,
+      "renewable_energy": 14,
+      "energy_efficiency": 24,
+      "overall_score": 33
+    }
+  },
+  {
+    "country_iso3": "NPL",
+    "country_name": "npl",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461228+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 66,
+      "clean_cooking": 67,
+      "renewable_energy": 20,
+      "energy_efficiency": 33,
+      "overall_score": 46
+    }
+  },
+  {
+    "country_iso3": "NIC",
+    "country_name": "nic",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461229+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 54,
+      "clean_cooking": 18,
+      "renewable_energy": 35,
+      "energy_efficiency": 34,
+      "overall_score": 35
+    }
+  },
+  {
+    "country_iso3": "NER",
+    "country_name": "ner",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461230+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 60,
+      "clean_cooking": 38,
+      "renewable_energy": 16,
+      "energy_efficiency": 34,
+      "overall_score": 37
+    }
+  },
+  {
+    "country_iso3": "NGA",
+    "country_name": "nga",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461231+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 90,
+      "clean_cooking": 53,
+      "renewable_energy": 32,
+      "energy_efficiency": 36,
+      "overall_score": 53
+    }
+  },
+  {
+    "country_iso3": "PAK",
+    "country_name": "pak",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461232+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 69,
+      "clean_cooking": 12,
+      "renewable_energy": 23,
+      "energy_efficiency": 47,
+      "overall_score": 38
+    }
+  },
+  {
+    "country_iso3": "PNG",
+    "country_name": "png",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461233+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 52,
+      "clean_cooking": 0,
+      "renewable_energy": 24,
+      "energy_efficiency": 25,
+      "overall_score": 34
+    }
+  },
+  {
+    "country_iso3": "PHL",
+    "country_name": "phl",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461234+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 79,
+      "clean_cooking": 31,
+      "renewable_energy": 39,
+      "energy_efficiency": 70,
+      "overall_score": 55
+    }
+  },
+  {
+    "country_iso3": "RWA",
+    "country_name": "rwa",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461235+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 90,
+      "clean_cooking": 70,
+      "renewable_energy": 47,
+      "energy_efficiency": 53,
+      "overall_score": 65
+    }
+  },
+  {
+    "country_iso3": "SEN",
+    "country_name": "sen",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461237+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 69,
+      "clean_cooking": 46,
+      "renewable_energy": 27,
+      "energy_efficiency": 61,
+      "overall_score": 51
+    }
+  },
+  {
+    "country_iso3": "SLE",
+    "country_name": "sle",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461237+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 48,
+      "clean_cooking": 15,
+      "renewable_energy": 13,
+      "energy_efficiency": 19,
+      "overall_score": 24
+    }
+  },
+  {
+    "country_iso3": "SLB",
+    "country_name": "slb",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461238+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 30,
+      "clean_cooking": 3,
+      "renewable_energy": 11,
+      "energy_efficiency": 17,
+      "overall_score": 15
+    }
+  },
+  {
+    "country_iso3": "SOM",
+    "country_name": "som",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461239+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 41,
+      "clean_cooking": 18,
+      "renewable_energy": 3,
+      "energy_efficiency": 5,
+      "overall_score": 17
+    }
+  },
+  {
+    "country_iso3": "ZAF",
+    "country_name": "zaf",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461240+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 64,
+      "clean_cooking": 20,
+      "renewable_energy": 54,
+      "energy_efficiency": 66,
+      "overall_score": 51
+    }
+  },
+  {
+    "country_iso3": "SSD",
+    "country_name": "ssd",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461241+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 26,
+      "clean_cooking": 6,
+      "renewable_energy": 3,
+      "energy_efficiency": 5,
+      "overall_score": 10
+    }
+  },
+  {
+    "country_iso3": "LKA",
+    "country_name": "lka",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461242+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 82,
+      "clean_cooking": 13,
+      "renewable_energy": 41,
+      "energy_efficiency": 60,
+      "overall_score": 49
+    }
+  },
+  {
+    "country_iso3": "SDN",
+    "country_name": "sdn",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461243+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 68,
+      "clean_cooking": 24,
+      "renewable_energy": 10,
+      "energy_efficiency": 24,
+      "overall_score": 32
+    }
+  },
+  {
+    "country_iso3": "TZA",
+    "country_name": "tza",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461244+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 89,
+      "clean_cooking": 55,
+      "renewable_energy": 22,
+      "energy_efficiency": 9,
+      "overall_score": 44
+    }
+  },
+  {
+    "country_iso3": "TGO",
+    "country_name": "tgo",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461245+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 79,
+      "clean_cooking": 16,
+      "renewable_energy": 30,
+      "energy_efficiency": 30,
+      "overall_score": 39
+    }
+  },
+  {
+    "country_iso3": "UGA",
+    "country_name": "uga",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461246+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 84,
+      "clean_cooking": 54,
+      "renewable_energy": 27,
+      "energy_efficiency": 21,
+      "overall_score": 46
+    }
+  },
+  {
+    "country_iso3": "YEM",
+    "country_name": "yem",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461247+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 9,
+      "clean_cooking": 1,
+      "renewable_energy": 16,
+      "energy_efficiency": 4,
+      "overall_score": 8
+    }
+  },
+  {
+    "country_iso3": "ZMB",
+    "country_name": "zmb",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461248+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 76,
+      "clean_cooking": 35,
+      "renewable_energy": 22,
+      "energy_efficiency": 29,
+      "overall_score": 40
+    }
+  },
+  {
+    "country_iso3": "ZWE",
+    "country_name": "zwe",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461249+00:00",
+    "year": 2024,
+    "pillars": {
+      "electricity_access": 46,
+      "clean_cooking": 29,
+      "renewable_energy": 32,
+      "energy_efficiency": 24,
+      "overall_score": 33
+    }
+  },
+  {
+    "country_iso3": "CHN",
+    "country_name": "chn",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461251+00:00",
+    "year": 2024,
+    "pillars": {
+      "clean_cooking": 56,
+      "renewable_energy": 58,
+      "energy_efficiency": 68,
+      "overall_score": 61
+    }
+  },
+  {
+    "country_iso3": "ALB",
+    "country_name": "alb",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461252+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 51,
+      "energy_efficiency": 46,
+      "overall_score": 48
+    }
+  },
+  {
+    "country_iso3": "DZA",
+    "country_name": "dza",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461253+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 19,
+      "energy_efficiency": 58,
+      "overall_score": 38
+    }
+  },
+  {
+    "country_iso3": "ARG",
+    "country_name": "arg",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461254+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 49,
+      "energy_efficiency": 38,
+      "overall_score": 44
+    }
+  },
+  {
+    "country_iso3": "ARM",
+    "country_name": "arm",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461256+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 36,
+      "energy_efficiency": 48,
+      "overall_score": 42
+    }
+  },
+  {
+    "country_iso3": "AUS",
+    "country_name": "aus",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461257+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 67,
+      "energy_efficiency": 70,
+      "overall_score": 68
+    }
+  },
+  {
+    "country_iso3": "AUT",
+    "country_name": "aut",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461258+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 82,
+      "energy_efficiency": 80,
+      "overall_score": 81
+    }
+  },
+  {
+    "country_iso3": "AZE",
+    "country_name": "aze",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461259+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 11,
+      "energy_efficiency": 19,
+      "overall_score": 15
+    }
+  },
+  {
+    "country_iso3": "BHR",
+    "country_name": "bhr",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461260+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 16,
+      "energy_efficiency": 36,
+      "overall_score": 26
+    }
+  },
+  {
+    "country_iso3": "BLR",
+    "country_name": "blr",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461261+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 22,
+      "energy_efficiency": 50,
+      "overall_score": 36
+    }
+  },
+  {
+    "country_iso3": "BEL",
+    "country_name": "bel",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461262+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 80,
+      "energy_efficiency": 84,
+      "overall_score": 82
+    }
+  },
+  {
+    "country_iso3": "BOL",
+    "country_name": "bol",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461263+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 22,
+      "energy_efficiency": 23,
+      "overall_score": 22
+    }
+  },
+  {
+    "country_iso3": "BIH",
+    "country_name": "bih",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461264+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 35,
+      "energy_efficiency": 56,
+      "overall_score": 46
+    }
+  },
+  {
+    "country_iso3": "BRA",
+    "country_name": "bra",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461265+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 65,
+      "energy_efficiency": 71,
+      "overall_score": 68
+    }
+  },
+  {
+    "country_iso3": "BGR",
+    "country_name": "bgr",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461266+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 65,
+      "energy_efficiency": 61,
+      "overall_score": 63
+    }
+  },
+  {
+    "country_iso3": "CAN",
+    "country_name": "can",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461267+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 66,
+      "energy_efficiency": 81,
+      "overall_score": 74
+    }
+  },
+  {
+    "country_iso3": "CHL",
+    "country_name": "chl",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461268+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 67,
+      "energy_efficiency": 61,
+      "overall_score": 64
+    }
+  },
+  {
+    "country_iso3": "COL",
+    "country_name": "col",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461269+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 48,
+      "energy_efficiency": 47,
+      "overall_score": 48
+    }
+  },
+  {
+    "country_iso3": "CRI",
+    "country_name": "cri",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461270+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 52,
+      "energy_efficiency": 59,
+      "overall_score": 56
+    }
+  },
+  {
+    "country_iso3": "HRV",
+    "country_name": "hrv",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461271+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 59,
+      "energy_efficiency": 66,
+      "overall_score": 62
+    }
+  },
+  {
+    "country_iso3": "CZE",
+    "country_name": "cze",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461272+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 77,
+      "energy_efficiency": 76,
+      "overall_score": 76
+    }
+  },
+  {
+    "country_iso3": "DNK",
+    "country_name": "dnk",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461273+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 89,
+      "energy_efficiency": 83,
+      "overall_score": 86
+    }
+  },
+  {
+    "country_iso3": "DOM",
+    "country_name": "dom",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461274+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 31,
+      "energy_efficiency": 30,
+      "overall_score": 30
+    }
+  },
+  {
+    "country_iso3": "ECU",
+    "country_name": "ecu",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461275+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 40,
+      "energy_efficiency": 61,
+      "overall_score": 50
+    }
+  },
+  {
+    "country_iso3": "SLV",
+    "country_name": "slv",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461276+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 27,
+      "energy_efficiency": 38,
+      "overall_score": 32
+    }
+  },
+  {
+    "country_iso3": "FIN",
+    "country_name": "fin",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461277+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 80,
+      "energy_efficiency": 73,
+      "overall_score": 76
+    }
+  },
+  {
+    "country_iso3": "FRA",
+    "country_name": "fra",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461279+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 88,
+      "energy_efficiency": 70,
+      "overall_score": 79
+    }
+  },
+  {
+    "country_iso3": "GEO",
+    "country_name": "geo",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461280+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 47,
+      "energy_efficiency": 23,
+      "overall_score": 35
+    }
+  },
+  {
+    "country_iso3": "DEU",
+    "country_name": "deu",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461289+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 85,
+      "energy_efficiency": 88,
+      "overall_score": 86
+    }
+  },
+  {
+    "country_iso3": "GRC",
+    "country_name": "grc",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461292+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 76,
+      "energy_efficiency": 60,
+      "overall_score": 68
+    }
+  },
+  {
+    "country_iso3": "HUN",
+    "country_name": "hun",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461293+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 72,
+      "energy_efficiency": 86,
+      "overall_score": 79
+    }
+  },
+  {
+    "country_iso3": "IRL",
+    "country_name": "irl",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461294+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 84,
+      "energy_efficiency": 78,
+      "overall_score": 81
+    }
+  },
+  {
+    "country_iso3": "ISR",
+    "country_name": "isr",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461296+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 35,
+      "energy_efficiency": 59,
+      "overall_score": 47
+    }
+  },
+  {
+    "country_iso3": "ITA",
+    "country_name": "ita",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461297+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 84,
+      "energy_efficiency": 85,
+      "overall_score": 84
+    }
+  },
+  {
+    "country_iso3": "JAM",
+    "country_name": "jam",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461298+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 32,
+      "energy_efficiency": 49,
+      "overall_score": 40
+    }
+  },
+  {
+    "country_iso3": "JPN",
+    "country_name": "jpn",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461299+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 63,
+      "energy_efficiency": 85,
+      "overall_score": 74
+    }
+  },
+  {
+    "country_iso3": "JOR",
+    "country_name": "jor",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461300+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 37,
+      "energy_efficiency": 71,
+      "overall_score": 54
+    }
+  },
+  {
+    "country_iso3": "KAZ",
+    "country_name": "kaz",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461302+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 24,
+      "energy_efficiency": 32,
+      "overall_score": 28
+    }
+  },
+  {
+    "country_iso3": "KOR",
+    "country_name": "kor",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461307+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 61,
+      "energy_efficiency": 95,
+      "overall_score": 78
+    }
+  },
+  {
+    "country_iso3": "XKX",
+    "country_name": "xkx",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461309+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 36,
+      "energy_efficiency": 50,
+      "overall_score": 43
+    }
+  },
+  {
+    "country_iso3": "KWT",
+    "country_name": "kwt",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461310+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 11,
+      "energy_efficiency": 34,
+      "overall_score": 22
+    }
+  },
+  {
+    "country_iso3": "KGZ",
+    "country_name": "kgz",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461311+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 17,
+      "energy_efficiency": 18,
+      "overall_score": 18
+    }
+  },
+  {
+    "country_iso3": "LBN",
+    "country_name": "lbn",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461312+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 33,
+      "energy_efficiency": 34,
+      "overall_score": 34
+    }
+  },
+  {
+    "country_iso3": "MKD",
+    "country_name": "mkd",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461313+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 39,
+      "energy_efficiency": 51,
+      "overall_score": 45
+    }
+  },
+  {
+    "country_iso3": "MYS",
+    "country_name": "mys",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461314+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 27,
+      "energy_efficiency": 65,
+      "overall_score": 46
+    }
+  },
+  {
+    "country_iso3": "MEX",
+    "country_name": "mex",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461315+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 74,
+      "energy_efficiency": 61,
+      "overall_score": 68
+    }
+  },
+  {
+    "country_iso3": "MDA",
+    "country_name": "mda",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461317+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 24,
+      "energy_efficiency": 57,
+      "overall_score": 40
+    }
+  },
+  {
+    "country_iso3": "MNE",
+    "country_name": "mne",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461318+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 42,
+      "energy_efficiency": 55,
+      "overall_score": 48
+    }
+  },
+  {
+    "country_iso3": "MAR",
+    "country_name": "mar",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461319+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 41,
+      "energy_efficiency": 54,
+      "overall_score": 48
+    }
+  },
+  {
+    "country_iso3": "NLD",
+    "country_name": "nld",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461320+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 82,
+      "energy_efficiency": 78,
+      "overall_score": 80
+    }
+  },
+  {
+    "country_iso3": "NZL",
+    "country_name": "nzl",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461324+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 59,
+      "energy_efficiency": 63,
+      "overall_score": 61
+    }
+  },
+  {
+    "country_iso3": "NOR",
+    "country_name": "nor",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461325+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 69,
+      "energy_efficiency": 77,
+      "overall_score": 73
+    }
+  },
+  {
+    "country_iso3": "OMN",
+    "country_name": "omn",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461326+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 35,
+      "energy_efficiency": 22,
+      "overall_score": 28
+    }
+  },
+  {
+    "country_iso3": "PAN",
+    "country_name": "pan",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461327+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 29,
+      "energy_efficiency": 57,
+      "overall_score": 43
+    }
+  },
+  {
+    "country_iso3": "PRY",
+    "country_name": "pry",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461329+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 30,
+      "energy_efficiency": 25,
+      "overall_score": 28
+    }
+  },
+  {
+    "country_iso3": "PER",
+    "country_name": "per",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461330+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 26,
+      "energy_efficiency": 23,
+      "overall_score": 24
+    }
+  },
+  {
+    "country_iso3": "POL",
+    "country_name": "pol",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461331+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 62,
+      "energy_efficiency": 46,
+      "overall_score": 54
+    }
+  },
+  {
+    "country_iso3": "PRT",
+    "country_name": "prt",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461332+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 79,
+      "energy_efficiency": 79,
+      "overall_score": 79
+    }
+  },
+  {
+    "country_iso3": "QAT",
+    "country_name": "qat",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461333+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 24,
+      "energy_efficiency": 59,
+      "overall_score": 42
+    }
+  },
+  {
+    "country_iso3": "ROU",
+    "country_name": "rou",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461334+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 65,
+      "energy_efficiency": 77,
+      "overall_score": 71
+    }
+  },
+  {
+    "country_iso3": "RUS",
+    "country_name": "rus",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461335+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 29,
+      "energy_efficiency": 46,
+      "overall_score": 38
+    }
+  },
+  {
+    "country_iso3": "SAU",
+    "country_name": "sau",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461336+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 23,
+      "energy_efficiency": 69,
+      "overall_score": 46
+    }
+  },
+  {
+    "country_iso3": "SRB",
+    "country_name": "srb",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461337+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 50,
+      "energy_efficiency": 60,
+      "overall_score": 55
+    }
+  },
+  {
+    "country_iso3": "SGP",
+    "country_name": "sgp",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461341+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 45,
+      "energy_efficiency": 80,
+      "overall_score": 62
+    }
+  },
+  {
+    "country_iso3": "SVK",
+    "country_name": "svk",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461343+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 73,
+      "energy_efficiency": 82,
+      "overall_score": 78
+    }
+  },
+  {
+    "country_iso3": "ESP",
+    "country_name": "esp",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461344+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 83,
+      "energy_efficiency": 79,
+      "overall_score": 81
+    }
+  },
+  {
+    "country_iso3": "SWE",
+    "country_name": "swe",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461345+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 83,
+      "energy_efficiency": 75,
+      "overall_score": 79
+    }
+  },
+  {
+    "country_iso3": "CHE",
+    "country_name": "che",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461346+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 76,
+      "energy_efficiency": 76,
+      "overall_score": 76
+    }
+  },
+  {
+    "country_iso3": "TJK",
+    "country_name": "tjk",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461347+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 16,
+      "energy_efficiency": 32,
+      "overall_score": 24
+    }
+  },
+  {
+    "country_iso3": "THA",
+    "country_name": "tha",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461348+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 49,
+      "energy_efficiency": 69,
+      "overall_score": 59
+    }
+  },
+  {
+    "country_iso3": "TUN",
+    "country_name": "tun",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461350+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 43,
+      "energy_efficiency": 62,
+      "overall_score": 52
+    }
+  },
+  {
+    "country_iso3": "TUR",
+    "country_name": "tur",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461351+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 54,
+      "energy_efficiency": 50,
+      "overall_score": 52
+    }
+  },
+  {
+    "country_iso3": "TKM",
+    "country_name": "tkm",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461352+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 3,
+      "energy_efficiency": 13,
+      "overall_score": 8
+    }
+  },
+  {
+    "country_iso3": "UKR",
+    "country_name": "ukr",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461353+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 52,
+      "energy_efficiency": 42,
+      "overall_score": 47
+    }
+  },
+  {
+    "country_iso3": "ARE",
+    "country_name": "are",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461354+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 53,
+      "energy_efficiency": 70,
+      "overall_score": 62
+    }
+  },
+  {
+    "country_iso3": "GBR",
+    "country_name": "gbr",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461356+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 78,
+      "energy_efficiency": 83,
+      "overall_score": 80
+    }
+  },
+  {
+    "country_iso3": "USA",
+    "country_name": "usa",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461357+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 76,
+      "energy_efficiency": 81,
+      "overall_score": 78
+    }
+  },
+  {
+    "country_iso3": "URY",
+    "country_name": "ury",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461358+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 53,
+      "energy_efficiency": 61,
+      "overall_score": 57
+    }
+  },
+  {
+    "country_iso3": "UZB",
+    "country_name": "uzb",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461359+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 16,
+      "energy_efficiency": 51,
+      "overall_score": 34
+    }
+  },
+  {
+    "country_iso3": "VEN",
+    "country_name": "ven",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461361+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 10,
+      "energy_efficiency": 18,
+      "overall_score": 14
+    }
+  },
+  {
+    "country_iso3": "VNM",
+    "country_name": "vnm",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461362+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 39,
+      "energy_efficiency": 64,
+      "overall_score": 52
+    }
+  },
+  {
+    "country_iso3": "PSE",
+    "country_name": "pse",
+    "source": "rise_excel",
+    "source_url": "https://rise.esmap.org/downloads",
+    "scraped_at": "2026-03-30T07:58:43.461363+00:00",
+    "year": 2024,
+    "pillars": {
+      "renewable_energy": 13,
+      "energy_efficiency": 35,
+      "overall_score": 24
+    }
+  }
+]

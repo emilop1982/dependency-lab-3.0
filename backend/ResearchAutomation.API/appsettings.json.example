@@ -1,0 +1,29 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft": "Warning",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  },
+  "Claude": {
+    "ApiKey": "YOUR-CLAUDE-API-KEY-HERE",
+    "Model": "claude-3-5-sonnet-20241022",
+    "MaxTokens": 8000,
+    "Temperature": 0.7
+  },
+  "DataSources": {
+    "Primary": "../../Data/input/MACRODATABASE_V5_FULL.csv",
+    "Legacy": "../../Data/input/MACRODATABASE_V4_con_EWN_LEGACY.csv",
+    "BackupDirectory": "../../Data/backups/",
+    "TempDirectory": "../../Data/temp/",
+    "SDI_Components": true,
+    "SDI_Components_Available": ["CD", "FD", "PD", "TD", "ND", "DD", "SDI"],
+    "AvailableYears": "1995-2023",
+    "Countries": 42,
+    "TotalVariables": 116,
+    "DatabaseVersion": "5.0",
+    "MigrationDate": "2025-11-12"
+  },
+  "AllowedHosts": "*"
+}

@@ -1,0 +1,35 @@
+# RAG Literature Service - Dependencies
+# Core FastAPI
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.6.0
+python-multipart==0.0.6
+
+# Document Processing
+PyPDF2==3.0.1
+pdfplumber==0.10.3
+python-docx==1.1.0
+markdown==3.5.2
+
+# Vector Embeddings
+sentence-transformers==2.3.1
+openai==1.12.0
+
+# Vector Database
+faiss-cpu==1.7.4
+chromadb==0.4.22
+
+# Text Processing
+nltk==3.8.1
+spacy==3.7.2
+tiktoken==0.5.2
+
+# Utilities
+numpy==1.26.3
+pandas==2.1.4
+tqdm==4.66.1
+python-dotenv==1.0.0
+
+# Optional: Advanced PDF parsing
+pypdf==4.0.1
+pdfminer.six==20221105

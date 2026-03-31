@@ -30,7 +30,7 @@ COUNTRIES_42 <- c(
 cat("📥 Downloading UHC service coverage index...\n")
 
 # WDI: SH.UHC.SRVS.CV.XD - UHC service coverage index
-tryCatch({
+data_cleaned <- tryCatch({
   raw_data <- wb_data(
     indicator = "SH.UHC.SRVS.CV.XD",
     country = COUNTRIES_42,
@@ -38,7 +38,7 @@ tryCatch({
     end_date = 2023
   )
 
-  data_cleaned <- raw_data %>%
+  result <- raw_data %>%
     rename(
       iso3 = iso3c,
       year = date,
@@ -48,10 +48,12 @@ tryCatch({
     arrange(iso3, year)
 
   cat("✅ Data downloaded\n")
+  result
 }, error = function(e) {
   cat("❌ Error:", e$message, "\n")
-  data_cleaned <- expand.grid(iso3 = COUNTRIES_42, year = 1996:2023) %>%
-    mutate(uhc_index = NA_real_)
+  cat("💡 Creating template - indicator not available\n")
+  expand.grid(iso3 = COUNTRIES_42, year = 1996:2023, stringsAsFactors = FALSE) %>%
+    mutate(country = iso3, uhc_index = NA_real_)
 })
 
 # Normalize to [0, 1]

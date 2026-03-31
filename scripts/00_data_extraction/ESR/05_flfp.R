@@ -30,7 +30,7 @@ COUNTRIES_42 <- c(
 cat("📥 Downloading female labor force participation data...\n")
 
 # WDI: SL.TLF.CACT.FE.ZS - Labor force participation rate, female (% ages 15+)
-tryCatch({
+data_cleaned <- tryCatch({
   raw_data <- wb_data(
     indicator = "SL.TLF.CACT.FE.ZS",
     country = COUNTRIES_42,
@@ -38,7 +38,7 @@ tryCatch({
     end_date = 2023
   )
 
-  data_cleaned <- raw_data %>%
+  result <- raw_data %>%
     rename(
       iso3 = iso3c,
       year = date,
@@ -48,10 +48,12 @@ tryCatch({
     arrange(iso3, year)
 
   cat("✅ Data downloaded\n")
+  result
 }, error = function(e) {
   cat("❌ Error:", e$message, "\n")
-  data_cleaned <- expand.grid(iso3 = COUNTRIES_42, year = 1996:2023) %>%
-    mutate(flfp_rate = NA_real_)
+  cat("💡 Creating template - requires manual data entry\n")
+  expand.grid(iso3 = COUNTRIES_42, year = 1996:2023, stringsAsFactors = FALSE) %>%
+    mutate(country = iso3, flfp_rate = NA_real_)
 })
 
 coverage <- data_cleaned %>%

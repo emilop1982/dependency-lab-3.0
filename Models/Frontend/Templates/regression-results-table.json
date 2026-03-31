@@ -1,0 +1,84 @@
+{
+  "title": "Regression Results",
+  "description": "Econometric model estimation results",
+  "columns": [
+    {
+      "key": "variable",
+      "label": "Variable",
+      "dataType": "Text",
+      "align": "left",
+      "sortable": true,
+      "filterable": true
+    },
+    {
+      "key": "coefficient",
+      "label": "Coefficient",
+      "dataType": "Decimal",
+      "format": "0.0000",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "std_error",
+      "label": "Std. Error",
+      "dataType": "Decimal",
+      "format": "0.0000",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "t_statistic",
+      "label": "t-statistic",
+      "dataType": "Decimal",
+      "format": "0.00",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "p_value",
+      "label": "p-value",
+      "dataType": "Decimal",
+      "format": "0.0000",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "significance",
+      "label": "Sig.",
+      "dataType": "Text",
+      "align": "center",
+      "sortable": false
+    }
+  ],
+  "data": [],
+  "styling": {
+    "theme": "bootstrap5",
+    "striped": true,
+    "bordered": true,
+    "hover": true,
+    "compact": false,
+    "responsive": true,
+    "headerBackground": "#667eea",
+    "headerTextColor": "#ffffff"
+  },
+  "features": {
+    "search": true,
+    "sort": true,
+    "filter": false,
+    "columnResize": false,
+    "columnReorder": false,
+    "rowSelection": false,
+    "fixedHeader": true,
+    "fixedColumns": 1
+  },
+  "export": {
+    "enabled": true,
+    "formats": ["csv", "excel", "pdf"]
+  },
+  "pagination": {
+    "enabled": false,
+    "pageSize": 25,
+    "pageSizeOptions": [10, 25, 50],
+    "showTotal": true
+  }
+}

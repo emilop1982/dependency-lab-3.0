@@ -1,0 +1,17 @@
+/Users/emiliano/Desktop/Dependency_Lab_3.0/bin/Release/net8.0/xunit.runner.visualstudio.dotnetcore.testadapter.dll
+/Users/emiliano/Desktop/Dependency_Lab_3.0/bin/Release/net8.0/xunit.runner.reporters.netcoreapp10.dll
+/Users/emiliano/Desktop/Dependency_Lab_3.0/bin/Release/net8.0/xunit.runner.utility.netcoreapp10.dll
+/Users/emiliano/Desktop/Dependency_Lab_3.0/bin/Release/net8.0/ResearchAutomation.Agents.deps.json
+/Users/emiliano/Desktop/Dependency_Lab_3.0/bin/Release/net8.0/ResearchAutomation.Agents.runtimeconfig.json
+/Users/emiliano/Desktop/Dependency_Lab_3.0/bin/Release/net8.0/ResearchAutomation.Agents.dll
+/Users/emiliano/Desktop/Dependency_Lab_3.0/bin/Release/net8.0/ResearchAutomation.Agents.pdb
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/ResearchAutomation.Agents.csproj.AssemblyReference.cache
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/ResearchAutomation.Agents.GeneratedMSBuildEditorConfig.editorconfig
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/ResearchAutomation.Agents.AssemblyInfoInputs.cache
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/ResearchAutomation.Agents.AssemblyInfo.cs
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/ResearchAutomation.Agents.csproj.CoreCompileInputs.cache
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/ResearchAutomation.Agents.dll
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/refint/ResearchAutomation.Agents.dll
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/ResearchAutomation.Agents.pdb
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/ResearchAutomation.Agents.genruntimeconfig.cache
+/Users/emiliano/Desktop/Dependency_Lab_3.0/obj/Release/net8.0/ref/ResearchAutomation.Agents.dll

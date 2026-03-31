@@ -30,7 +30,7 @@ COUNTRIES_42 <- c(
 cat("📥 Downloading maternal mortality data...\n")
 
 # WDI: SH.STA.MMRT - Maternal mortality ratio (per 100,000 live births)
-tryCatch({
+data_cleaned <- tryCatch({
   raw_data <- wb_data(
     indicator = "SH.STA.MMRT",
     country = COUNTRIES_42,
@@ -38,7 +38,7 @@ tryCatch({
     end_date = 2023
   )
 
-  data_cleaned <- raw_data %>%
+  result <- raw_data %>%
     rename(
       iso3 = iso3c,
       year = date,
@@ -48,10 +48,12 @@ tryCatch({
     arrange(iso3, year)
 
   cat("✅ Data downloaded\n")
+  result
 }, error = function(e) {
   cat("❌ Error:", e$message, "\n")
-  data_cleaned <- expand.grid(iso3 = COUNTRIES_42, year = 1996:2023) %>%
-    mutate(mmr = NA_real_)
+  cat("💡 Creating template\n")
+  expand.grid(iso3 = COUNTRIES_42, year = 1996:2023, stringsAsFactors = FALSE) %>%
+    mutate(country = iso3, mmr = NA_real_)
 })
 
 # Invert (lower MMR = better)

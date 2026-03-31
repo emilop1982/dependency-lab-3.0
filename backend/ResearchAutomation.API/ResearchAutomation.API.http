@@ -1,0 +1,6 @@
+@ResearchAutomation.API_HostAddress = http://localhost:5083
+
+GET {{ResearchAutomation.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

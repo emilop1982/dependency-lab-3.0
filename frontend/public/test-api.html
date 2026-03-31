@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Connection Test</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #00ff00;
+        }
+        .test {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #333;
+            background: #0f0f1e;
+        }
+        .success { color: #00ff00; }
+        .error { color: #ff0000; }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        pre {
+            background: #000;
+            padding: 10px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>API Connection Tests - Dependency Lab 3.0</h1>
+
+    <div class="test">
+        <h2>Test 1: Backend Health Check</h2>
+        <button onclick="testBackendHealth()">Test Backend</button>
+        <div id="healthResult"></div>
+    </div>
+
+    <div class="test">
+        <h2>Test 2: SDI Total (Descriptive/sdi)</h2>
+        <button onclick="testSDITotal()">Test SDI Total</button>
+        <div id="sdiResult"></div>
+    </div>
+
+    <div class="test">
+        <h2>Test 3: SDI Components (SDI/components)</h2>
+        <button onclick="testSDIComponents()">Test SDI Components</button>
+        <div id="componentsResult"></div>
+    </div>
+
+    <div class="test">
+        <h2>Test 4: SMC Data (SMC/data)</h2>
+        <button onclick="testSMC()">Test SMC</button>
+        <div id="smcResult"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:6001/api';
+
+        async function testBackendHealth() {
+            const result = document.getElementById('healthResult');
+            result.innerHTML = '<p>Testing...</p>';
+
+            try {
+                const response = await fetch('http://localhost:6001');
+                result.innerHTML = `<p class="success">✓ Backend is running on port 6001</p>`;
+            } catch (error) {
+                result.innerHTML = `<p class="error">✗ Backend not responding: ${error.message}</p>`;
+            }
+        }
+
+        async function testSDITotal() {
+            const result = document.getElementById('sdiResult');
+            result.innerHTML = '<p>Testing...</p>';
+
+            try {
+                const response = await fetch(`${API_URL}/Descriptive/sdi`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        year: 2023,
+                        region: 'all'
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                result.innerHTML = `
+                    <p class="success">✓ SDI Total endpoint working!</p>
+                    <p>Countries: ${data.CountriesCount || 0}</p>
+                    <p>Average SDI: ${data.AverageSDI?.toFixed(4) || 'N/A'}</p>
+                    <p>Max SDI: ${data.MaxSDI?.toFixed(4) || 'N/A'}</p>
+                    <p>Min SDI: ${data.MinSDI?.toFixed(4) || 'N/A'}</p>
+                    <details>
+                        <summary>Full Response</summary>
+                        <pre>${JSON.stringify(data, null, 2).substring(0, 1000)}...</pre>
+                    </details>
+                `;
+            } catch (error) {
+                result.innerHTML = `<p class="error">✗ Error: ${error.message}</p>`;
+            }
+        }
+
+        async function testSDIComponents() {
+            const result = document.getElementById('componentsResult');
+            result.innerHTML = '<p>Testing...</p>';
+
+            try {
+                const response = await fetch(`${API_URL}/SDI/components`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        year: 2020,
+                        region: 'all',
+                        includeSDI: true
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                const firstCountry = data.Countries?.[0];
+
+                result.innerHTML = `
+                    <p class="success">✓ SDI Components endpoint working!</p>
+                    <p>Year: ${data.Year || 'N/A'}</p>
+                    <p>Countries: ${data.CountriesCount || 0}</p>
+                    <p>Available Components: ${data.AvailableComponents?.length || 0}</p>
+                    ${firstCountry ? `
+                        <p><strong>Sample Country: ${firstCountry.CountryName || firstCountry.ISO3}</strong></p>
+                        <p>CD: ${firstCountry.CD?.toFixed(4) || 'N/A'}</p>
+                        <p>FD: ${firstCountry.FD?.toFixed(4) || 'N/A'}</p>
+                        <p>PD: ${firstCountry.PD?.toFixed(4) || 'N/A'}</p>
+                        <p>TD: ${firstCountry.TD?.toFixed(4) || 'N/A'}</p>
+                        <p>ND: ${firstCountry.ND?.toFixed(4) || 'N/A'}</p>
+                        <p>DD: ${firstCountry.DD?.toFixed(4) || 'N/A'}</p>
+                        <p>SDI v2.0: ${firstCountry.SDI_v2_0?.toFixed(4) || 'N/A'}</p>
+                        <p>CD_Share_Primary_norm: ${firstCountry.CD_Share_Primary_norm?.toFixed(4) || 'N/A'}</p>
+                    ` : ''}
+                    <details>
+                        <summary>Available Components</summary>
+                        <pre>${JSON.stringify(data.AvailableComponents, null, 2)}</pre>
+                    </details>
+                    <details>
+                        <summary>First Country Full Data</summary>
+                        <pre>${JSON.stringify(firstCountry, null, 2)}</pre>
+                    </details>
+                `;
+            } catch (error) {
+                result.innerHTML = `<p class="error">✗ Error: ${error.message}</p>`;
+            }
+        }
+
+        async function testSMC() {
+            const result = document.getElementById('smcResult');
+            result.innerHTML = '<p>Testing...</p>';
+
+            try {
+                const response = await fetch(`${API_URL}/SMC/data`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        year: 2020,
+                        region: 'all'
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                result.innerHTML = `
+                    <p class="success">✓ SMC endpoint working!</p>
+                    <p>Year: ${data.Year || 'N/A'}</p>
+                    <p>Countries: ${data.CountriesCount || 0}</p>
+                    <p>Available Components: ${data.AvailableComponents?.length || 0}</p>
+                    <details>
+                        <summary>Full Response</summary>
+                        <pre>${JSON.stringify(data, null, 2).substring(0, 1000)}...</pre>
+                    </details>
+                `;
+            } catch (error) {
+                result.innerHTML = `<p class="error">✗ Error: ${error.message}</p>`;
+            }
+        }
+
+        // Auto-run tests on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                testBackendHealth();
+                setTimeout(() => testSDITotal(), 500);
+                setTimeout(() => testSDIComponents(), 1000);
+                setTimeout(() => testSMC(), 1500);
+            }, 500);
+        });
+    </script>
+</body>
+</html>

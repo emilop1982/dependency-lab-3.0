@@ -15,6 +15,8 @@ cat("╚════════════════════════
 
 library(dplyr)
 library(readr)
+library(tidyr)
+library(tibble)
 
 OUTPUT_DIR <- "../../data/input/SMC/"
 dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
