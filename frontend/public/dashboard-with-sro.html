@@ -3586,15 +3586,28 @@
                 The <strong>Social Reproduction Outcomes (SRO)</strong> provides comprehensive data on social reproduction conditions across five key dimensions:
             </p>
             <ul style="margin: 0.5rem 0 0 1.5rem; font-size: 0.95rem; line-height: 1.6;">
-                <li><strong>L1 - Material Foundations:</strong> Health systems, food sovereignty, water & sanitation</li>
-                <li><strong>L2 - Transformation Capacity:</strong> Energy infrastructure, transport systems, digital connectivity</li>
-                <li><strong>L3 - Human Capital:</strong> Education, innovation, demographic structure</li>
-                <li><strong>L4 - Social Cohesion:</strong> Inequality, labor markets, urbanization</li>
+                <li><strong>D1 - Material Foundations:</strong> Health systems, food sovereignty, water & sanitation</li>
+                <li><strong>D2 - Transformation Capacity:</strong> Energy infrastructure, transport systems, digital connectivity</li>
+                <li><strong>D3 - Human Capital:</strong> Education, innovation, demographic structure</li>
+                <li><strong>D4 - Social Cohesion:</strong> Inequality, labor markets, urbanization</li>
                 <li><strong>Supplementary Indicators:</strong> Environmental sustainability, gender equality, migration</li>
             </ul>
             <p style="margin: 1rem 0 0 0; font-size: 0.9rem; font-style: italic; color: #64748b;">
                 Currently available for 3 countries: Vietnam, Indonesia, and Malaysia (1960-2024).
             </p>
+            <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; border-radius: 4px;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #3b82f6; font-size: 1rem;">
+                    <i class="fas fa-calculator"></i> How the SRO Index is Calculated
+                </h4>
+                <p style="margin: 0; font-size: 0.9rem; line-height: 1.6; color: #cbd5e1;">
+                    The SRO composite index aggregates normalized indicators (0-1 scale) across four core dimensions (D1-D4) using min-max normalization.
+                    Each dimension measures structural conditions essential for social reproduction: material needs (D1), productive capacity (D2),
+                    human development (D3), and social equity (D4). Higher values indicate better outcomes for social reproduction.
+                </p>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem; color: #64748b;">
+                    <strong>Methodology:</strong> See <code style="background: rgba(255,255,255,0.1); padding: 0.2rem 0.4rem; border-radius: 3px;">docs/SRO_INDEX_METHODOLOGY.md</code>
+                </p>
+            </div>
         </div>
 
         <div class="map-container" style="margin-bottom: 2rem;">
@@ -14922,25 +14935,29 @@ const SRO_COUNTRIES = {
 // Each dimension measures structural conditions for human flourishing
 const SRO_DIMENSIONS = {
     'L1': {
-        name: 'Material Foundations',
+        name: 'D1 - Material Foundations',
+        shortName: 'D1',
         color: '#ec4899',
         icon: 'heart',
         description: 'Health systems, food sovereignty, water & sanitation'
     },
     'L2': {
-        name: 'Transformation Capacity',
+        name: 'D2 - Transformation Capacity',
+        shortName: 'D2',
         color: '#f59e0b',
         icon: 'bolt',
         description: 'Energy infrastructure, transport systems, digital connectivity'
     },
     'L3': {
-        name: 'Human Capital',
+        name: 'D3 - Human Capital',
+        shortName: 'D3',
         color: '#3b82f6',
         icon: 'graduation-cap',
         description: 'Education, innovation, demographic structure'
     },
     'L4': {
-        name: 'Social Cohesion',
+        name: 'D4 - Social Cohesion',
+        shortName: 'D4',
         color: '#8b5cf6',
         icon: 'users',
         description: 'Inequality, labor markets, urbanization'
@@ -14952,23 +14969,26 @@ async function initializeSROMap() {
     const mapDiv = document.getElementById('sroMap');
     if (!mapDiv) return;
 
-    // Create Plotly choropleth map
-    const data = [{
-        type: 'choropleth',
-        locationmode: 'ISO-3',
-        locations: ['VNM', 'IDN', 'MYS'],
-        z: [1, 1, 1], // All same value, just for highlighting
-        text: ['Vietnam', 'Indonesia', 'Malaysia'],
-        hovertemplate: '<b>%{text}</b><br>Click to view SRO profile<extra></extra>',
-        colorscale: [[0, '#10b981'], [1, '#059669']],
-        showscale: false,
-        marker: {
-            line: {
-                color: '#10b981',
-                width: 2
+    // Create separate trace for each country with its own color
+    const data = Object.keys(SRO_COUNTRIES).map(iso3 => {
+        const country = SRO_COUNTRIES[iso3];
+        return {
+            type: 'choropleth',
+            locationmode: 'ISO-3',
+            locations: [iso3],
+            z: [1],
+            text: [country.name],
+            hovertemplate: `<b>${country.flag} ${country.name}</b><br>Click to view SRO profile<extra></extra>`,
+            colorscale: [[0, country.color], [1, country.color]],
+            showscale: false,
+            marker: {
+                line: {
+                    color: country.color,
+                    width: 2
+                }
             }
-        }
-    }];
+        };
+    });
 
     const layout = {
         geo: {
