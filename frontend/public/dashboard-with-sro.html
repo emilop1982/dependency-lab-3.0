@@ -15168,62 +15168,186 @@ async function selectSROCountry(iso3) {
     }
 }
 
-// Render Radar Chart
-function renderSRORadarChart(countryData, dimensionIndices) {
+// Render Enhanced Radar Chart with all countries
+async function renderSRORadarChart(countryData, dimensionIndices) {
     if (!countryData || !dimensionIndices) return;
 
-    // Use pre-calculated normalized indices from API (0-1 scale, calculated via R script)
-    // See: scripts/01_calculate_SRO_indices.R and docs/SRO_INDEX_METHODOLOGY.md
-    const dimensions = ['L1', 'L2', 'L3', 'L4'];  // 4 core dimensions
-    const scores = dimensions.map(dim => (dimensionIndices[dim] || 0) * 100); // Convert to 0-100 for display
+    try {
+        // Fetch indices for all countries to show comparison
+        const response = await fetch('http://localhost:6001/api/sro/indices?year=2023');
+        if (!response.ok) throw new Error('Failed to fetch indices');
 
-    // Get country-specific color
+        const data = await response.json();
+        const allCountriesIndices = {};
+        data.Countries.forEach(c => {
+            allCountriesIndices[c.ISO3] = {
+                L1: c.L1_index,
+                L2: c.L2_index,
+                L3: c.L3_index,
+                L4: c.L4_index,
+                Sup: c.Sup_index,
+                SRO: c.SRO_composite
+            };
+        });
+
+        // Include all 5 dimensions for comprehensive view
+        const dimensions = ['L1', 'L2', 'L3', 'L4', 'Sup'];
+        const radarData = [];
+
+        // Create a trace for each country
+        for (const iso3 of ['VNM', 'IDN', 'MYS']) {
+            const country = SRO_COUNTRIES[iso3];
+            const indices = allCountriesIndices[iso3];
+
+            if (!indices) continue;
+
+            const scores = dimensions.map(dim => (indices[dim] || 0) * 100); // Convert to 0-100 scale
+
+            // Highlight the selected country with stronger visuals
+            const isSelected = iso3 === countryData.ISO3;
+            const lineWidth = isSelected ? 4 : 2;
+            const markerSize = isSelected ? 10 : 6;
+            const opacity = isSelected ? '60' : '30';
+
+            radarData.push({
+                type: 'scatterpolar',
+                r: scores,
+                theta: dimensions.map(d => SRO_DIMENSIONS[d].shortName + ': ' + SRO_DIMENSIONS[d].description),
+                fill: 'toself',
+                fillcolor: country.color + opacity,
+                line: {
+                    color: country.color,
+                    width: lineWidth
+                },
+                marker: {
+                    color: country.color,
+                    size: markerSize,
+                    symbol: isSelected ? 'diamond' : 'circle'
+                },
+                name: `${country.flag} ${country.name}${isSelected ? ' (Selected)' : ''}`,
+                hovertemplate: `<b>${country.name}</b><br>%{theta}<br><b>Index: %{r:.1f}/100</b><br>(${((scores[dimensions.indexOf(dimensions.find((d, i) => scores[i] === '%{r}'))] || 0) / 100).toFixed(3)} normalized)<extra></extra>`,
+                hoverlabel: {
+                    bgcolor: country.color,
+                    bordercolor: '#fff',
+                    font: { color: '#fff', size: 13 }
+                }
+            });
+        }
+
+        // Calculate average for reference
+        const avgScores = dimensions.map(dim => {
+            const values = Object.values(allCountriesIndices).map(indices => indices[dim] || 0);
+            return (values.reduce((a, b) => a + b, 0) / values.length) * 100;
+        });
+
+        radarData.push({
+            type: 'scatterpolar',
+            r: avgScores,
+            theta: dimensions.map(d => SRO_DIMENSIONS[d].shortName + ': ' + SRO_DIMENSIONS[d].description),
+            fill: 'none',
+            line: {
+                color: '#94a3b8',
+                width: 2,
+                dash: 'dot'
+            },
+            marker: {
+                color: '#94a3b8',
+                size: 4
+            },
+            name: 'Average (3 countries)',
+            hovertemplate: '<b>Average</b><br>%{theta}<br>Index: %{r:.1f}/100<extra></extra>',
+            hoverlabel: {
+                bgcolor: '#94a3b8',
+                font: { size: 13 }
+            }
+        });
+
+        const layout = {
+            title: {
+                text: 'SRO Dimension Profiles - Multi-Country Comparison (2023)',
+                font: { color: '#10b981', size: 16 }
+            },
+            polar: {
+                radialaxis: {
+                    visible: true,
+                    range: [0, 100],
+                    gridcolor: 'rgba(255,255,255,0.15)',
+                    tickcolor: '#cbd5e1',
+                    tickfont: { size: 11, color: '#cbd5e1' },
+                    ticksuffix: '',
+                    showticklabels: true
+                },
+                angularaxis: {
+                    gridcolor: 'rgba(255,255,255,0.15)',
+                    tickfont: { size: 11, color: '#cbd5e1' }
+                },
+                bgcolor: 'rgba(0,0,0,0.1)'
+            },
+            showlegend: true,
+            legend: {
+                orientation: 'h',
+                y: -0.15,
+                x: 0.5,
+                xanchor: 'center',
+                bgcolor: 'rgba(0,0,0,0.5)',
+                bordercolor: 'rgba(16, 185, 129, 0.3)',
+                borderwidth: 1,
+                font: { size: 12, color: '#cbd5e1' }
+            },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            margin: { t: 80, b: 100, l: 100, r: 100 },
+            font: {
+                color: '#cbd5e1',
+                size: 11
+            }
+        };
+
+        const config = {
+            responsive: true,
+            displayModeBar: true,
+            displaylogo: false,
+            modeBarButtonsToRemove: ['lasso2d', 'select2d']
+        };
+
+        Plotly.newPlot('sroRadarChart', radarData, layout, config);
+
+    } catch (error) {
+        console.error('Error rendering radar chart:', error);
+        // Fallback to single country view
+        renderSingleCountryRadar(countryData, dimensionIndices);
+    }
+}
+
+// Fallback function for single country radar
+function renderSingleCountryRadar(countryData, dimensionIndices) {
+    const dimensions = ['L1', 'L2', 'L3', 'L4', 'Sup'];
+    const scores = dimensions.map(dim => (dimensionIndices[dim] || 0) * 100);
     const countryColor = SRO_COUNTRIES[countryData.ISO3]?.color || '#10b981';
-    const colorRgba = countryColor + '50';  // Add transparency
 
     const radarData = [{
         type: 'scatterpolar',
         r: scores,
         theta: dimensions.map(d => SRO_DIMENSIONS[d].name),
         fill: 'toself',
-        fillcolor: colorRgba,
-        line: {
-            color: countryColor,
-            width: 3
-        },
-        marker: {
-            color: countryColor,
-            size: 8
-        },
-        name: countryData.Country,
-        hovertemplate: '<b>%{theta}</b><br>Index: %{r:.1f}<extra></extra>'
+        fillcolor: countryColor + '50',
+        line: { color: countryColor, width: 3 },
+        marker: { color: countryColor, size: 8 },
+        name: countryData.Country
     }];
 
     const layout = {
         polar: {
-            radialaxis: {
-                visible: true,
-                range: [0, 100],
-                gridcolor: 'rgba(255,255,255,0.1)',
-                tickcolor: '#64748b'
-            },
-            angularaxis: {
-                gridcolor: 'rgba(255,255,255,0.1)'
-            },
-            bgcolor: 'rgba(0,0,0,0)'
+            radialaxis: { visible: true, range: [0, 100], gridcolor: 'rgba(255,255,255,0.1)' },
+            angularaxis: { gridcolor: 'rgba(255,255,255,0.1)' }
         },
         showlegend: false,
         paper_bgcolor: 'rgba(0,0,0,0)',
-        plot_bgcolor: 'rgba(0,0,0,0)',
         margin: { t: 40, b: 40, l: 60, r: 60 },
-        font: {
-            color: '#cbd5e1',
-            size: 12
-        }
+        font: { color: '#cbd5e1', size: 12 }
     };
 
-    const config = { responsive: true, displayModeBar: false };
-    Plotly.newPlot('sroRadarChart', radarData, layout, config);
+    Plotly.newPlot('sroRadarChart', radarData, layout, { responsive: true, displayModeBar: false });
 }
 
 // Render Dimension Cards
