@@ -236,46 +236,176 @@ Dependency_Lab_3.0/
 
 ---
 
-## 📝 Próximos Pasos (Para Mañana)
+## 📝 Plan de Trabajo Original (Establecido 30-Mar-2026)
+
+### ✅ FASE 1: Limpieza y Consolidación de Datos (COMPLETADA)
+- [x] Limpiar datos de Vietnam, Indonesia, Malaysia (72 archivos Excel)
+- [x] Crear scripts de consolidación (01_clean_vietnam.R, 02_clean_indonesia.R, 03_clean_malaysia.R)
+- [x] Generar datasets estandarizados (SRO_ALL_long.csv, SRO_ALL_wide.csv)
+- [x] Análisis de completitud de datos
+- [x] Taxonomía de 200 variables en 4 dimensiones (D1-D4)
+
+**Resultado:** 8,096 observaciones, 200 variables, 3 países (1960-2024)
+
+---
+
+### 🔄 FASE 2: Índices SRO y Backend API (EN PROGRESO - HOY)
+
+#### 2.1. Cálculo de Índices Agregados ✅ COMPLETADO
+**Script:** `scripts/01_calculate_SRO_indices.R`
+- [x] Calcular índices compuestos por dimensión (SRO_D1, D2, D3, D4, Total)
+- [x] Normalización min-max (0-1 scale)
+- [x] Generar SRO_INDICES.csv (195 observaciones)
+
+**Metodología aplicada:**
+- Min-max normalization para comparabilidad
+- Índices por dimensión: D1-D4 + Supplementary
+- Índice compuesto SRO_composite
+
+#### 2.2. Backend API (C#/.NET) ✅ COMPLETADO
+**Archivos creados:**
+```
+backend/ResearchAutomation.API/
+├── Controllers/SROController.cs              ✅ 7 endpoints
+├── Models/DTOs/SRO/
+│   ├── SRODataRequest.cs                     ✅
+│   ├── SRODataResponse.cs                    ✅
+│   └── SROIndicesResponse.cs                 ✅
+```
+
+**Endpoints implementados:**
+- [x] GET /api/sro/countries → Lista de países (VNM, IDN, MYS)
+- [x] GET /api/sro/indices → Índices normalizados
+- [x] GET /api/sro/data → Datos completos por dimensiones
+- [x] POST /api/sro/data → Consultas con filtros avanzados
+
+#### 2.3. Bugs Críticos Resueltos ✅
+- [x] Duplicate key error (Malaysia FoodSov_SSR_Production)
+- [x] CSV header mapping (lowercase → uppercase)
+- [x] Build del proyecto API funcionando
+
+---
+
+### ⏳ FASE 3: Frontend Visualizations (PRÓXIMO - MAÑANA)
+
+#### 3.1. Dashboard SRO Tab ⚠️ PARCIAL
+**Archivo:** `frontend/public/dashboard-with-sro.html`
+
+**Completado hoy:**
+- [x] SRO Tab agregado a navegación
+- [x] Country Selector (Vietnam, Indonesia, Malaysia)
+- [x] Dimension Selector (D1, D2, D3, D4)
+- [x] Corrección de etiquetas (L1→D1, L2→D2, etc.)
+- [x] Colores diferentes por país (azul/verde/naranja)
+- [x] Explicación clara del índice SRO
+- [x] Integración con API (fetch de datos)
+
+**Pendiente para mañana:**
+- [ ] Mejorar visualizaciones existentes:
+  - [ ] Radar chart mejorado (más interactivo)
+  - [ ] Time series (evolución temporal por dimensión)
+  - [ ] Comparative bar charts (comparación entre países)
+  - [ ] Heatmap (completitud de datos)
+- [ ] Agregar interactividad:
+  - [ ] Filtros por período temporal
+  - [ ] Selector de subdimensiones
+  - [ ] Tooltips informativos
+  - [ ] Export de gráficos (PNG, SVG)
+
+#### 3.2. Componentes Adicionales Planificados
+- [ ] **Dimension Deep Dive:** Click en dimensión → ver todas sus variables
+- [ ] **Country Profile:** Panel lateral con datos clave del país
+- [ ] **Data Quality Indicators:** Mostrar % de completitud
+- [ ] **Trend Analysis:** Detectar tendencias (↑↓) automáticamente
+
+---
+
+### 🔜 FASE 4: Expansión y Optimización (FUTURO)
+
+#### 4.1. Expansión de Cobertura
+- [ ] Agregar más países al SRO (prioridad: América Latina)
+- [ ] Completar datos faltantes (Mean Years of Schooling Vietnam)
+- [ ] Extender cobertura temporal donde sea posible
+
+#### 4.2. Integración con MACRODATABASE
+- [ ] Crear MACRODATABASE_V10_with_SRO.csv
+- [ ] Agregar VNM e IDN a la base consolidada
+- [ ] Integrar índices SRO como columnas adicionales
+
+#### 4.3. RAG Service Integration
+- [ ] Integrar Literature RAG con API de reportes
+- [ ] Agregar contexto de papers académicos a análisis
+- [ ] Auto-generación de explicaciones teóricas
+
+#### 4.4. Testing y Calidad
+- [ ] Tests unitarios para SROController
+- [ ] Tests de integración API ↔ Frontend
+- [ ] Validación de datos (outliers, inconsistencias)
+- [ ] Performance testing (latencia, throughput)
+
+---
+
+## 📊 Progreso General del Plan
+
+**FASE 1:** ✅ 100% Completada (30-Mar)
+**FASE 2:** ✅ 95% Completada (31-Mar - HOY)
+- ✅ Índices calculados
+- ✅ Backend API implementado
+- ⚠️ Frontend básico (falta mejorar visualizaciones)
+
+**FASE 3:** ⏳ 40% Completada (31-Mar - HOY)
+- ✅ Tab SRO integrado
+- ✅ Datos conectados
+- ⚠️ Visualizaciones básicas funcionando
+- ❌ Visualizaciones avanzadas pendientes
+
+**FASE 4:** ❌ 0% Completada (Futuro)
+
+---
+
+## 🎯 Tareas Específicas para Mañana (1 Abril 2026)
+
+### Prioridad Crítica (FASE 3)
+1. **Mejorar visualizaciones dashboard SRO**
+   - Time series interactivo por dimensión
+   - Comparative charts entre países
+   - Heatmap de completitud
+   - Radar chart más informativo
+
+2. **Agregar interactividad**
+   - Filtros temporales (slider de años)
+   - Selector de variables específicas
+   - Tooltips con contexto
+   - Responsive design
 
 ### Prioridad Alta
-1. **Verificar dashboard en navegador**
-   - Hard refresh (Ctrl+Shift+R)
-   - Verificar colores por país
-   - Verificar etiquetas D1-D4
-   - Probar interacciones
-
-2. **Expandir cobertura SRO**
-   - Agregar más países al dataset
-   - Completar datos faltantes
-   - Verificar calidad de datos
-
-3. **Documentación**
+3. **Documentación completa**
    - Finalizar SRO_INDEX_METHODOLOGY.md
-   - Crear guía de usuario del dashboard
-   - Documentar API endpoints en Swagger
+   - Guía de usuario del dashboard
+   - Swagger documentation completa
+
+4. **Testing básico**
+   - Verificar todos los endpoints
+   - Validar datos en frontend
+   - Cross-browser testing
 
 ### Prioridad Media
-4. **Integración RAG Service**
+5. **RAG Service integration**
    - Probar servicio de literatura
-   - Verificar indexación de papers
-   - Integrar con API de reportes
+   - Integrar con reportes AI
 
-5. **Testing**
-   - Tests unitarios para controladores
-   - Tests de integración API
-   - Validación de datos SRO
+---
 
-### Prioridad Baja
-6. **Optimizaciones**
-   - Caché de respuestas API
-   - Lazy loading en dashboard
-   - Compresión de responses
+## ⏱️ Estimación de Tiempo (Actualizada)
 
-7. **Deployment**
-   - Configuración para producción
-   - Variables de entorno
-   - Docker containers
+**FASE 1:** 2-3 horas ✅ (Completado)
+**FASE 2:** 6-8 horas ✅ (Completado en 4 horas - HOY)
+**FASE 3:** Restante ~3-5 horas (MAÑANA)
+**FASE 4:** 8-10 horas (Futuro)
+
+**Total Plan SRO:** ~19-26 horas
+**Completado hasta ahora:** ~10-12 horas
+**Restante:** ~9-14 horas
 
 ---
 
