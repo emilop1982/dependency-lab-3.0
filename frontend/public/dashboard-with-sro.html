@@ -3132,6 +3132,117 @@
             </div>
         </div>
 
+        <!-- Integration Analysis: SMC-SDI-SRO -->
+        <div class="map-container" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem; color: #10b981;">
+                <i class="fas fa-project-diagram"></i> Framework Integration: SMC-SDI-SRO Relationships
+            </h3>
+            <p style="color: #cbd5e1; margin-bottom: 1.5rem; line-height: 1.6;">
+                Analyze how <strong style="color: #3b82f6;">Structural Monetary Capacity (SMC)</strong> and
+                <strong style="color: #f59e0b;">Structural Dependency (SDI)</strong> interact to shape
+                <strong style="color: #10b981;">Social Reproduction Outcomes (SRO)</strong>.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 1.5rem;">
+                <!-- Correlation Matrix -->
+                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
+                    <h4 style="color: #8b5cf6; font-size: 1.1rem; margin-bottom: 1rem;">
+                        <i class="fas fa-th"></i> Correlation Matrix
+                    </h4>
+                    <div id="sroIntegrationCorrelation" style="width: 100%; height: 400px;"></div>
+                </div>
+
+                <!-- Scatter Plot: SMC vs SRO -->
+                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
+                    <h4 style="color: #3b82f6; font-size: 1.1rem; margin-bottom: 1rem;">
+                        <i class="fas fa-chart-scatter"></i> SMC vs SRO
+                    </h4>
+                    <div id="sroSmcScatter" style="width: 100%; height: 400px;"></div>
+                </div>
+
+                <!-- Scatter Plot: SDI vs SRO -->
+                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
+                    <h4 style="color: #f59e0b; font-size: 1.1rem; margin-bottom: 1rem;">
+                        <i class="fas fa-chart-scatter"></i> SDI vs SRO
+                    </h4>
+                    <div id="sroSdiScatter" style="width: 100%; height: 400px;"></div>
+                </div>
+
+                <!-- 3D Scatter Plot: SMC-SDI-SRO -->
+                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
+                    <h4 style="color: #ec4899; font-size: 1.1rem; margin-bottom: 1rem;">
+                        <i class="fas fa-cube"></i> 3D Integration Map
+                    </h4>
+                    <div id="sroIntegration3D" style="width: 100%; height: 400px;"></div>
+                </div>
+            </div>
+
+            <button onclick="loadSROIntegrationAnalysis()" class="btn-primary" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem;">
+                <i class="fas fa-sync"></i> Load Integration Analysis
+            </button>
+        </div>
+
+        <!-- Variable Deep Dive -->
+        <div class="map-container" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem; color: #10b981;">
+                <i class="fas fa-search-plus"></i> Variable Deep Dive
+            </h3>
+            <p style="color: #cbd5e1; margin-bottom: 1.5rem; line-height: 1.6;">
+                Detailed analysis of individual variables across countries and time.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
+                        <i class="fas fa-layer-group"></i> Dimension
+                    </label>
+                    <select id="sroDeepDiveDimension" onchange="updateDeepDiveVariables()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                        <option value="L1">D1 - Material Foundations</option>
+                        <option value="L2">D2 - Transformation Capacity</option>
+                        <option value="L3">D3 - Human Capital</option>
+                        <option value="L4">D4 - Social Cohesion</option>
+                        <option value="Sup">Supplementary</option>
+                    </select>
+                </div>
+                <div style="grid-column: span 2;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
+                        <i class="fas fa-chart-line"></i> Variable
+                    </label>
+                    <select id="sroDeepDiveVariable" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                        <option value="">Select dimension first...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="sroDeepDiveCharts" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                <!-- Time series for selected variable -->
+                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
+                    <h4 style="color: #10b981; font-size: 1rem; margin-bottom: 1rem;">
+                        <i class="fas fa-chart-line"></i> Temporal Evolution
+                    </h4>
+                    <div id="sroVariableTimeSeries" style="width: 100%; height: 400px;">
+                        <div style="text-align: center; padding: 3rem; color: #64748b;">
+                            <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                            <p>Select a variable to view its evolution</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics for selected variable -->
+                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
+                    <h4 style="color: #10b981; font-size: 1rem; margin-bottom: 1rem;">
+                        <i class="fas fa-calculator"></i> Descriptive Statistics
+                    </h4>
+                    <div id="sroVariableStats" style="width: 100%; height: 400px;">
+                        <div style="text-align: center; padding: 3rem; color: #64748b;">
+                            <i class="fas fa-calculator" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                            <p>Select a variable to view statistics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div id="sroLoading" style="display: none; text-align: center; padding: 3rem;">
             <div style="display: inline-block; width: 50px; height: 50px; border: 4px solid rgba(16, 185, 129, 0.3); border-top-color: #10b981; border-radius: 50%; animation: spin 1s linear infinite;"></div>
             <p style="margin-top: 1rem; color: #10b981; font-weight: 600;">Loading SRO data...</p>
@@ -15288,6 +15399,535 @@ async function loadSROCompletenessHeatmap() {
             </div>
         `;
     }
+}
+
+// ========================================
+// INTEGRATION ANALYSIS: SMC-SDI-SRO
+// ========================================
+
+// Load integration analysis combining SMC, SDI, and SRO data
+async function loadSROIntegrationAnalysis() {
+    try {
+        // Show loading state
+        document.getElementById('sroIntegrationCorrelation').innerHTML = '<div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #8b5cf6;"></i><p style="margin-top: 1rem; color: #cbd5e1;">Loading integration data...</p></div>';
+        document.getElementById('sroSmcScatter').innerHTML = '<div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #3b82f6;"></i></div>';
+        document.getElementById('sroSdiScatter').innerHTML = '<div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #f59e0b;"></i></div>';
+        document.getElementById('sroIntegration3D').innerHTML = '<div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #ec4899;"></i></div>';
+
+        // Fetch data from all three systems (2023)
+        const [sroRes, smcRes, sdiRes] = await Promise.all([
+            fetch('http://localhost:6001/api/sro/indices?year=2023'),
+            fetch('http://localhost:6001/api/smc/data?year=2023'),
+            fetch('http://localhost:6001/api/sdi/data?year=2023')
+        ]);
+
+        if (!sroRes.ok || !smcRes.ok || !sdiRes.ok) {
+            throw new Error('Failed to fetch integration data');
+        }
+
+        const sroData = await sroRes.json();
+        const smcData = await smcRes.json();
+        const sdiData = await sdiRes.json();
+
+        // Combine data for the 3 countries
+        const integrationData = ['VNM', 'IDN', 'MYS'].map(iso3 => {
+            const sro = sroData.Countries.find(c => c.ISO3 === iso3);
+            const smc = smcData.Countries.find(c => c.ISO3 === iso3);
+            const sdi = sdiData.Countries.find(c => c.ISO3 === iso3);
+
+            return {
+                country: SRO_COUNTRIES[iso3],
+                iso3: iso3,
+                sro: sro?.SRO_composite || 0,
+                smc: smc?.SMC_index || 0,
+                sdi: sdi?.SDI_v2_0 || 0,
+                // Dimension breakdowns
+                d1: sro?.L1_index || 0,
+                d2: sro?.L2_index || 0,
+                d3: sro?.L3_index || 0,
+                d4: sro?.L4_index || 0
+            };
+        }).filter(d => d.sro && d.smc && d.sdi);
+
+        // Generate visualizations
+        createIntegrationCorrelationMatrix(integrationData);
+        createSmcSroScatter(integrationData);
+        createSdiSroScatter(integrationData);
+        createIntegration3DScatter(integrationData);
+
+    } catch (error) {
+        console.error('Error loading integration analysis:', error);
+        const errorMsg = `<div style="text-align: center; padding: 2rem; color: #ef4444;"><i class="fas fa-exclamation-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i><p>Error loading data: ${error.message}</p></div>`;
+        document.getElementById('sroIntegrationCorrelation').innerHTML = errorMsg;
+        document.getElementById('sroSmcScatter').innerHTML = errorMsg;
+        document.getElementById('sroSdiScatter').innerHTML = errorMsg;
+        document.getElementById('sroIntegration3D').innerHTML = errorMsg;
+    }
+}
+
+// Create correlation matrix heatmap
+function createIntegrationCorrelationMatrix(data) {
+    // Calculate correlations between indices
+    const variables = ['SMC', 'SDI', 'SRO', 'D1', 'D2', 'D3', 'D4'];
+    const matrix = [];
+    const values = {
+        SMC: data.map(d => d.smc),
+        SDI: data.map(d => d.sdi),
+        SRO: data.map(d => d.sro),
+        D1: data.map(d => d.d1),
+        D2: data.map(d => d.d2),
+        D3: data.map(d => d.d3),
+        D4: data.map(d => d.d4)
+    };
+
+    // Compute correlation matrix
+    for (const var1 of variables) {
+        const row = [];
+        for (const var2 of variables) {
+            const corr = calculateCorrelation(values[var1], values[var2]);
+            row.push(corr);
+        }
+        matrix.push(row);
+    }
+
+    const trace = {
+        type: 'heatmap',
+        z: matrix,
+        x: variables,
+        y: variables,
+        colorscale: [
+            [0, '#ef4444'],
+            [0.5, '#f5f5f5'],
+            [1, '#10b981']
+        ],
+        zmid: 0,
+        colorbar: {
+            title: 'Correlation',
+            thickness: 15,
+            len: 0.7
+        },
+        hovertemplate: '<b>%{y} vs %{x}</b><br>Correlation: %{z:.3f}<extra></extra>'
+    };
+
+    const layout = {
+        title: {
+            text: 'Correlation Matrix: SMC-SDI-SRO Framework',
+            font: { color: '#8b5cf6', size: 14 }
+        },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0.1)',
+        font: { color: '#cbd5e1', size: 11 },
+        xaxis: { side: 'bottom', tickangle: -45 },
+        yaxis: { autorange: 'reversed' },
+        margin: { t: 60, b: 80, l: 60, r: 60 }
+    };
+
+    Plotly.newPlot('sroIntegrationCorrelation', [trace], layout, { responsive: true, displaylogo: false });
+}
+
+// Create SMC vs SRO scatter plot
+function createSmcSroScatter(data) {
+    const traces = data.map(d => ({
+        x: [d.smc],
+        y: [d.sro],
+        mode: 'markers+text',
+        type: 'scatter',
+        name: d.country.name,
+        text: [d.country.flag],
+        textposition: 'top center',
+        textfont: { size: 24 },
+        marker: {
+            size: 20,
+            color: d.country.color,
+            line: { color: '#fff', width: 2 }
+        },
+        hovertemplate: `<b>${d.country.name}</b><br>SMC: %{x:.3f}<br>SRO: %{y:.3f}<extra></extra>`
+    }));
+
+    // Add trend line
+    const smcVals = data.map(d => d.smc);
+    const sroVals = data.map(d => d.sro);
+    const trend = calculateTrendLine(smcVals, sroVals);
+
+    traces.push({
+        x: smcVals,
+        y: trend,
+        mode: 'lines',
+        type: 'scatter',
+        name: 'Trend',
+        line: { color: '#94a3b8', width: 2, dash: 'dash' },
+        showlegend: false,
+        hoverinfo: 'skip'
+    });
+
+    const layout = {
+        title: {
+            text: 'Structural Monetary Capacity → Social Reproduction',
+            font: { color: '#3b82f6', size: 14 }
+        },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0.1)',
+        font: { color: '#cbd5e1' },
+        xaxis: {
+            title: 'SMC Index',
+            gridcolor: 'rgba(255,255,255,0.1)',
+            range: [Math.min(...smcVals) - 0.05, Math.max(...smcVals) + 0.05]
+        },
+        yaxis: {
+            title: 'SRO Composite',
+            gridcolor: 'rgba(255,255,255,0.1)',
+            range: [Math.min(...sroVals) - 0.05, Math.max(...sroVals) + 0.05]
+        },
+        showlegend: false,
+        margin: { t: 60, b: 60, l: 60, r: 40 }
+    };
+
+    Plotly.newPlot('sroSmcScatter', traces, layout, { responsive: true, displaylogo: false });
+}
+
+// Create SDI vs SRO scatter plot
+function createSdiSroScatter(data) {
+    const traces = data.map(d => ({
+        x: [d.sdi],
+        y: [d.sro],
+        mode: 'markers+text',
+        type: 'scatter',
+        name: d.country.name,
+        text: [d.country.flag],
+        textposition: 'top center',
+        textfont: { size: 24 },
+        marker: {
+            size: 20,
+            color: d.country.color,
+            line: { color: '#fff', width: 2 }
+        },
+        hovertemplate: `<b>${d.country.name}</b><br>SDI: %{x:.3f}<br>SRO: %{y:.3f}<extra></extra>`
+    }));
+
+    // Add trend line
+    const sdiVals = data.map(d => d.sdi);
+    const sroVals = data.map(d => d.sro);
+    const trend = calculateTrendLine(sdiVals, sroVals);
+
+    traces.push({
+        x: sdiVals,
+        y: trend,
+        mode: 'lines',
+        type: 'scatter',
+        name: 'Trend',
+        line: { color: '#94a3b8', width: 2, dash: 'dash' },
+        showlegend: false,
+        hoverinfo: 'skip'
+    });
+
+    const layout = {
+        title: {
+            text: 'Structural Dependency → Social Reproduction',
+            font: { color: '#f59e0b', size: 14 }
+        },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0.1)',
+        font: { color: '#cbd5e1' },
+        xaxis: {
+            title: 'SDI Index',
+            gridcolor: 'rgba(255,255,255,0.1)',
+            range: [Math.min(...sdiVals) - 0.05, Math.max(...sdiVals) + 0.05]
+        },
+        yaxis: {
+            title: 'SRO Composite',
+            gridcolor: 'rgba(255,255,255,0.1)',
+            range: [Math.min(...sroVals) - 0.05, Math.max(...sroVals) + 0.05]
+        },
+        showlegend: false,
+        margin: { t: 60, b: 60, l: 60, r: 40 }
+    };
+
+    Plotly.newPlot('sroSdiScatter', traces, layout, { responsive: true, displaylogo: false });
+}
+
+// Create 3D scatter plot showing SMC-SDI-SRO relationships
+function createIntegration3DScatter(data) {
+    const trace = {
+        x: data.map(d => d.smc),
+        y: data.map(d => d.sdi),
+        z: data.map(d => d.sro),
+        mode: 'markers+text',
+        type: 'scatter3d',
+        text: data.map(d => d.country.flag),
+        textposition: 'top center',
+        textfont: { size: 16 },
+        marker: {
+            size: 12,
+            color: data.map(d => d.country.color),
+            line: { color: '#fff', width: 2 }
+        },
+        hovertemplate: data.map(d =>
+            `<b>${d.country.name}</b><br>SMC: ${d.smc.toFixed(3)}<br>SDI: ${d.sdi.toFixed(3)}<br>SRO: ${d.sro.toFixed(3)}<extra></extra>`
+        )
+    };
+
+    const layout = {
+        title: {
+            text: '3D Integration: SMC × SDI × SRO',
+            font: { color: '#ec4899', size: 14 }
+        },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        scene: {
+            bgcolor: 'rgba(0,0,0,0.1)',
+            xaxis: {
+                title: 'SMC',
+                gridcolor: 'rgba(255,255,255,0.1)',
+                color: '#cbd5e1'
+            },
+            yaxis: {
+                title: 'SDI',
+                gridcolor: 'rgba(255,255,255,0.1)',
+                color: '#cbd5e1'
+            },
+            zaxis: {
+                title: 'SRO',
+                gridcolor: 'rgba(255,255,255,0.1)',
+                color: '#cbd5e1'
+            }
+        },
+        font: { color: '#cbd5e1' },
+        margin: { t: 60, b: 40, l: 40, r: 40 }
+    };
+
+    Plotly.newPlot('sroIntegration3D', [trace], layout, { responsive: true, displaylogo: false });
+}
+
+// Helper: Calculate correlation coefficient
+function calculateCorrelation(x, y) {
+    const n = x.length;
+    if (n !== y.length || n === 0) return 0;
+
+    const meanX = x.reduce((a, b) => a + b, 0) / n;
+    const meanY = y.reduce((a, b) => a + b, 0) / n;
+
+    let num = 0, denX = 0, denY = 0;
+    for (let i = 0; i < n; i++) {
+        const dx = x[i] - meanX;
+        const dy = y[i] - meanY;
+        num += dx * dy;
+        denX += dx * dx;
+        denY += dy * dy;
+    }
+
+    return num / Math.sqrt(denX * denY) || 0;
+}
+
+// Helper: Calculate trend line (linear regression)
+function calculateTrendLine(x, y) {
+    const n = x.length;
+    const meanX = x.reduce((a, b) => a + b, 0) / n;
+    const meanY = y.reduce((a, b) => a + b, 0) / n;
+
+    let num = 0, den = 0;
+    for (let i = 0; i < n; i++) {
+        num += (x[i] - meanX) * (y[i] - meanY);
+        den += (x[i] - meanX) ** 2;
+    }
+
+    const slope = num / den;
+    const intercept = meanY - slope * meanX;
+
+    return x.map(xi => slope * xi + intercept);
+}
+
+// ========================================
+// VARIABLE DEEP DIVE
+// ========================================
+
+// Update deep dive variables dropdown based on selected dimension
+async function updateDeepDiveVariables() {
+    const dimension = document.getElementById('sroDeepDiveDimension').value;
+    const select = document.getElementById('sroDeepDiveVariable');
+
+    select.innerHTML = '<option value="">Loading variables...</option>';
+
+    try {
+        const response = await fetch(`http://localhost:6001/api/sro/data?year=2023&countries=VNM`);
+        if (!response.ok) throw new Error('Failed to fetch data');
+
+        const data = await response.json();
+        const dimensionData = data.Countries[0][dimension] || {};
+        const variables = Object.keys(dimensionData).sort();
+
+        if (variables.length === 0) {
+            select.innerHTML = '<option value="">No variables available</option>';
+            return;
+        }
+
+        select.innerHTML = variables.map(variable => {
+            const displayName = variable.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1').trim();
+            return `<option value="${variable}">${displayName}</option>`;
+        }).join('');
+
+        // Add change listener
+        select.onchange = loadVariableDeepDive;
+
+    } catch (error) {
+        console.error('Error loading variables:', error);
+        select.innerHTML = '<option value="">Error loading variables</option>';
+    }
+}
+
+// Load deep dive analysis for selected variable
+async function loadVariableDeepDive() {
+    const dimension = document.getElementById('sroDeepDiveDimension').value;
+    const variableKey = document.getElementById('sroDeepDiveVariable').value;
+
+    if (!variableKey) return;
+
+    try {
+        // Show loading
+        document.getElementById('sroVariableTimeSeries').innerHTML = '<div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #10b981;"></i><p style="margin-top: 1rem; color: #cbd5e1;">Loading time series...</p></div>';
+        document.getElementById('sroVariableStats').innerHTML = '<div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #10b981;"></i><p style="margin-top: 1rem; color: #cbd5e1;">Calculating statistics...</p></div>';
+
+        const countries = ['VNM', 'IDN', 'MYS'];
+        const allData = [];
+
+        // Fetch historical data for all countries
+        for (const iso3 of countries) {
+            const response = await fetch(`http://localhost:6001/api/sro/data?countries=${iso3}`);
+            if (!response.ok) continue;
+
+            const data = await response.json();
+
+            // Extract time series for this variable
+            const timeSeries = data.Countries
+                .map(countryYear => ({
+                    year: countryYear.Year,
+                    value: countryYear[dimension]?.[variableKey],
+                    country: iso3
+                }))
+                .filter(d => d.value != null);
+
+            allData.push(...timeSeries);
+        }
+
+        if (allData.length === 0) {
+            throw new Error('No data available for this variable');
+        }
+
+        // Generate visualizations
+        createVariableTimeSeries(allData, variableKey);
+        createVariableStatistics(allData, variableKey);
+
+    } catch (error) {
+        console.error('Error loading variable deep dive:', error);
+        const errorMsg = `<div style="text-align: center; padding: 2rem; color: #ef4444;"><i class="fas fa-exclamation-circle" style="font-size: 2rem;"></i><p style="margin-top: 1rem;">${error.message}</p></div>`;
+        document.getElementById('sroVariableTimeSeries').innerHTML = errorMsg;
+        document.getElementById('sroVariableStats').innerHTML = errorMsg;
+    }
+}
+
+// Create time series chart for variable
+function createVariableTimeSeries(data, variableKey) {
+    const displayName = variableKey.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1').trim();
+    const countries = ['VNM', 'IDN', 'MYS'];
+
+    const traces = countries.map(iso3 => {
+        const countryData = data.filter(d => d.country === iso3).sort((a, b) => a.year - b.year);
+        const country = SRO_COUNTRIES[iso3];
+
+        return {
+            x: countryData.map(d => d.year),
+            y: countryData.map(d => d.value),
+            name: `${country.flag} ${country.name}`,
+            type: 'scatter',
+            mode: 'lines+markers',
+            line: { color: country.color, width: 2 },
+            marker: { size: 4, color: country.color },
+            hovertemplate: `<b>${country.name}</b><br>Year: %{x}<br>Value: %{y:.2f}<extra></extra>`
+        };
+    });
+
+    const layout = {
+        title: {
+            text: `${displayName} - Temporal Evolution`,
+            font: { color: '#10b981', size: 13 }
+        },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0.1)',
+        font: { color: '#cbd5e1', size: 10 },
+        xaxis: {
+            title: 'Year',
+            gridcolor: 'rgba(255,255,255,0.1)'
+        },
+        yaxis: {
+            title: 'Value',
+            gridcolor: 'rgba(255,255,255,0.1)'
+        },
+        showlegend: true,
+        legend: {
+            orientation: 'h',
+            y: -0.2,
+            x: 0.5,
+            xanchor: 'center',
+            bgcolor: 'rgba(0,0,0,0.5)',
+            bordercolor: 'rgba(16, 185, 129, 0.3)',
+            borderwidth: 1,
+            font: { size: 10 }
+        },
+        margin: { t: 60, b: 80, l: 60, r: 40 }
+    };
+
+    Plotly.newPlot('sroVariableTimeSeries', traces, layout, { responsive: true, displaylogo: false });
+}
+
+// Create statistics panel for variable
+function createVariableStatistics(data, variableKey) {
+    const displayName = variableKey.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1').trim();
+    const countries = ['VNM', 'IDN', 'MYS'];
+
+    let statsHtml = `
+        <div style="padding: 1rem;">
+            <h5 style="color: #10b981; margin-bottom: 1rem; font-size: 0.95rem;">${displayName}</h5>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+    `;
+
+    countries.forEach(iso3 => {
+        const country = SRO_COUNTRIES[iso3];
+        const countryData = data.filter(d => d.country === iso3);
+
+        if (countryData.length === 0) return;
+
+        const values = countryData.map(d => d.value);
+        const stats = {
+            count: values.length,
+            min: Math.min(...values),
+            max: Math.max(...values),
+            mean: values.reduce((a, b) => a + b, 0) / values.length,
+            latest: values[values.length - 1]
+        };
+
+        // Calculate change from first to last
+        const change = ((stats.latest - values[0]) / values[0] * 100);
+
+        statsHtml += `
+            <div style="background: rgba(0,0,0,0.3); border-left: 3px solid ${country.color}; padding: 1rem; border-radius: 8px;">
+                <h6 style="color: ${country.color}; margin: 0 0 0.5rem 0; font-size: 0.9rem;">
+                    ${country.flag} ${country.name}
+                </h6>
+                <div style="font-size: 0.85rem; line-height: 1.8; color: #cbd5e1;">
+                    <div><strong>Latest:</strong> ${stats.latest.toFixed(2)}</div>
+                    <div><strong>Average:</strong> ${stats.mean.toFixed(2)}</div>
+                    <div><strong>Range:</strong> ${stats.min.toFixed(2)} - ${stats.max.toFixed(2)}</div>
+                    <div><strong>Change:</strong> <span style="color: ${change >= 0 ? '#10b981' : '#ef4444'}">${change >= 0 ? '+' : ''}${change.toFixed(1)}%</span></div>
+                    <div><strong>Years:</strong> ${stats.count}</div>
+                </div>
+            </div>
+        `;
+    });
+
+    statsHtml += `
+            </div>
+        </div>
+    `;
+
+    document.getElementById('sroVariableStats').innerHTML = statsHtml;
 }
 
 // Initialize SRO tab when activated
