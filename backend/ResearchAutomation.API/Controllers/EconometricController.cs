@@ -29,7 +29,7 @@ public class EconometricController : ControllerBase
         _panelEstimator = panelEstimator;
         _logger = logger;
         _defaultDataPath = configuration["DataSources:Primary"]
-            ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "MACRODATABASE_V9", "MACRODATABASE_V9_OFFICIAL.csv");
+            ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "MACRODATABASE_V10", "MACRODATABASE_V10_with_SRO.csv");
     }
 
     /// <summary>
