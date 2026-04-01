@@ -157,10 +157,10 @@ public class SDIController : ControllerBase
     {
         _logger = logger;
 
-        // Get database path from configuration or use default
+        // Get database path from configuration or use default (V10 with SRO integration)
         _databasePath = configuration["DataSources:Primary"]
             ?? configuration["DatabasePath"]
-            ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "MACRODATABASE_V9", "MACRODATABASE_V9_OFFICIAL.csv");
+            ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "MACRODATABASE_V10", "MACRODATABASE_V10_with_SRO.csv");
 
         _logger.LogInformation("SDI Controller initialized with database: {Path}", _databasePath);
     }

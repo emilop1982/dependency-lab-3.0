@@ -15417,8 +15417,8 @@ async function loadSROIntegrationAnalysis() {
         // Fetch data from all three systems (2023)
         const [sroRes, smcRes, sdiRes] = await Promise.all([
             fetch('http://localhost:6001/api/sro/indices?year=2023'),
-            fetch('http://localhost:6001/api/smc/data?year=2023'),
-            fetch('http://localhost:6001/api/sdi/data?year=2023')
+            fetch('http://localhost:6001/api/SMC/components?year=2023'),
+            fetch('http://localhost:6001/api/SDI/components?year=2023')
         ]);
 
         if (!sroRes.ok || !smcRes.ok || !sdiRes.ok) {
