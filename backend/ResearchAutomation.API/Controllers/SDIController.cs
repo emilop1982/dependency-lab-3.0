@@ -295,7 +295,16 @@ public class SDIController : ControllerBase
                         {
                             if (ComponentColumns.TryGetValue(component, out var columnName))
                             {
-                                var value = csv.GetField<double?>(columnName);
+                                // Handle "NA" strings gracefully
+                                var fieldValue = csv.GetField<string>(columnName);
+                                double? value = null;
+
+                                if (!string.IsNullOrEmpty(fieldValue) &&
+                                    fieldValue != "NA" &&
+                                    double.TryParse(fieldValue, NumberStyles.Any, CultureInfo.InvariantCulture, out double parsedValue))
+                                {
+                                    value = parsedValue;
+                                }
 
                                 switch (component)
                                 {
