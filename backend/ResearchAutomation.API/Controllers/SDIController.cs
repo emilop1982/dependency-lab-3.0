@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using ResearchAutomation.API.Models.DTOs.Common;
 using ResearchAutomation.API.Models.DTOs.SDI;
+using ResearchAutomation.API.Services;
 using System.Globalization;
-using CsvHelper;
-using CsvHelper.Configuration;
 
 namespace ResearchAutomation.API.Controllers;
 
@@ -17,7 +16,7 @@ namespace ResearchAutomation.API.Controllers;
 public class SDIController : ControllerBase
 {
     private readonly ILogger<SDIController> _logger;
-    private readonly string _databasePath;
+    private readonly MacroDatabaseCache _cache;
 
     // SDI Component column names in the database
     // Using _calc columns which contain the properly calculated dependency indices
@@ -153,16 +152,11 @@ public class SDIController : ControllerBase
 
     public SDIController(
         ILogger<SDIController> logger,
-        IConfiguration configuration)
+        MacroDatabaseCache cache)
     {
         _logger = logger;
-
-        // Get database path from configuration or use default (V10 with SRO integration)
-        _databasePath = configuration["DataSources:Primary"]
-            ?? configuration["DatabasePath"]
-            ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "MACRODATABASE_V10", "MACRODATABASE_V10_with_SRO.csv");
-
-        _logger.LogInformation("SDI Controller initialized with database: {Path}", _databasePath);
+        _cache = cache;
+        _logger.LogInformation("SDI Controller initialized with MacroDatabaseCache");
     }
 
     /// <summary>
@@ -220,14 +214,14 @@ public class SDIController : ControllerBase
                 ));
             }
 
-            // Check if database file exists
-            if (!System.IO.File.Exists(_databasePath))
+            // Verify cache is loaded
+            if (!_cache.IsLoaded)
             {
-                _logger.LogError("Database file not found at: {Path}", _databasePath);
-                return NotFound(new ErrorResponse(
-                    "DatabaseNotFound",
-                    $"Database file not found at: {_databasePath}",
-                    "Please ensure the database file is properly configured"
+                _logger.LogError("MacroDatabaseCache not loaded");
+                return StatusCode(503, new ErrorResponse(
+                    "CacheNotLoaded",
+                    "Database cache is not loaded yet",
+                    "Please wait for the server to finish initializing"
                 ));
             }
 
@@ -248,178 +242,170 @@ public class SDIController : ControllerBase
                 }
             }
 
-            // Read CSV and extract SDI components
+            // Get data from cache
+            // First, determine which countries to query
+            List<string> countriesToQuery;
+            if (request.Countries?.Count > 0)
+            {
+                countriesToQuery = request.Countries.Select(c => c.ToUpper()).ToList();
+            }
+            else
+            {
+                // Get all available countries and filter by region
+                var availableCountries = _cache.GetAvailableCountries();
+                countriesToQuery = availableCountries
+                    .Where(iso3 => FilterByRegion(iso3, request.Region))
+                    .ToList();
+            }
+
+            var allData = _cache.GetData(countriesToQuery, request.Year, request.Year);
+
+            // Filter and build response
             var countriesData = new List<CountrySDIComponents>();
-            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
-            {
-                HasHeaderRecord = true,
-                MissingFieldFound = null,
-                BadDataFound = null
-            };
 
-            using (var reader = new StreamReader(_databasePath))
-            using (var csv = new CsvReader(reader, config))
-            {
-                await csv.ReadAsync();
-                csv.ReadHeader();
+            // Group by ISO3+Year to avoid duplicates (CSV has multiple rows per country/year)
+            // Materialize with ToList() first, then group
+            var groupedData = allData
+                .ToList()
+                .GroupBy(r => $"{r.ISO3}_{r.Year}")
+                .Select(g => g.First())
+                .ToList();
 
-                while (await csv.ReadAsync())
+            foreach (var row in groupedData)
+            {
+                try
                 {
-                    try
+                    var iso3 = row.ISO3;
+                    var year = row.Year;
+                    var countryName = row.GetString("pais");
+
+                    var countryData = new CountrySDIComponents
                     {
-                        var iso3 = csv.GetField<string>("iso3")?.Trim();
-                        var year = csv.GetField<int>("year");
-                        var countryName = csv.GetField<string>("pais")?.Trim();
+                        ISO3 = iso3,
+                        CountryName = countryName ?? string.Empty,
+                        Year = year
+                    };
 
-                        // Filter by year
-                        if (year != request.Year)
-                            continue;
-
-                        // Filter by country if specified
-                        if (request.Countries?.Count > 0 && !request.Countries.Contains(iso3))
-                            continue;
-
-                        // Filter by region
-                        if (!FilterByRegion(iso3, request.Region))
-                            continue;
-
-                        var countryData = new CountrySDIComponents
+                    // Read each requested component from cached row
+                    foreach (var component in componentsToRetrieve)
+                    {
+                        if (ComponentColumns.TryGetValue(component, out var columnName))
                         {
-                            ISO3 = iso3 ?? string.Empty,
-                            CountryName = countryName ?? string.Empty,
-                            Year = year
-                        };
+                            var value = row.GetNumeric(columnName);
 
-                        // Read each requested component
-                        foreach (var component in componentsToRetrieve)
-                        {
-                            if (ComponentColumns.TryGetValue(component, out var columnName))
+                            switch (component)
                             {
-                                // Handle "NA" strings gracefully
-                                var fieldValue = csv.GetField<string>(columnName);
-                                double? value = null;
+                                // Main dimensions
+                                case "CD": countryData.CD = value; break;
+                                case "FD": countryData.FD = value; break;
+                                case "PD": countryData.PD = value; break;
+                                case "TD": countryData.TD = value; break;
+                                case "ND": countryData.ND = value; break;
+                                case "DD": countryData.DD = value; break;
+                                case "FD_adj_v2": countryData.FD_adj_v2 = value; break;
+                                case "DD_adj_v2": countryData.DD_adj_v2 = value; break;
+                                case "SDI": countryData.SDI = value; break;
+                                case "SDI_v2.0": countryData.SDI_v2_0 = value; break;
 
-                                if (!string.IsNullOrEmpty(fieldValue) &&
-                                    fieldValue != "NA" &&
-                                    double.TryParse(fieldValue, NumberStyles.Any, CultureInfo.InvariantCulture, out double parsedValue))
-                                {
-                                    value = parsedValue;
-                                }
+                                // CD sub-components
+                                case "CD_Share_Primary_norm": countryData.CD_Share_Primary_norm = value; break;
+                                case "CD_Share_High_norm": countryData.CD_Share_High_norm = value; break;
+                                case "CD_VAX_IN": countryData.CD_VAX_IN = value; break;
+                                case "CD_VAX_IN_norm": countryData.CD_VAX_IN_norm = value; break;
+                                case "CD_DFD_FVA": countryData.CD_DFD_FVA = value; break;
+                                case "CD_DFD_FVA_norm": countryData.CD_DFD_FVA_norm = value; break;
+                                case "CD_Share_Prim": countryData.CD_Share_Prim = value; break;
+                                case "CD_Share_BRes": countryData.CD_Share_BRes = value; break;
+                                case "CD_Share_Low": countryData.CD_Share_Low = value; break;
+                                case "CD_Share_MedHigh": countryData.CD_Share_MedHigh = value; break;
+                                case "CD_Share_High": countryData.CD_Share_High = value; break;
 
-                                switch (component)
-                                {
-                                    // Main dimensions
-                                    case "CD": countryData.CD = value; break;
-                                    case "FD": countryData.FD = value; break;
-                                    case "PD": countryData.PD = value; break;
-                                    case "TD": countryData.TD = value; break;
-                                    case "ND": countryData.ND = value; break;
-                                    case "DD": countryData.DD = value; break;
-                                    case "FD_adj_v2": countryData.FD_adj_v2 = value; break;
-                                    case "DD_adj_v2": countryData.DD_adj_v2 = value; break;
-                                    case "SDI": countryData.SDI = value; break;
-                                    case "SDI_v2.0": countryData.SDI_v2_0 = value; break;
+                                // FD sub-components
+                                case "FD_comp1": countryData.FD_comp1 = value; break;
+                                case "FD_comp1_norm": countryData.FD_comp1_norm = value; break;
+                                case "FD_comp2": countryData.FD_comp2 = value; break;
+                                case "FD_comp2_norm": countryData.FD_comp2_norm = value; break;
+                                case "FD_comp3": countryData.FD_comp3 = value; break;
+                                case "FD_comp3_norm": countryData.FD_comp3_norm = value; break;
+                                case "FD_FDI_ratio": countryData.FD_FDI_ratio = value; break;
+                                case "FD_FDI_ratio_norm": countryData.FD_FDI_ratio_norm = value; break;
+                                case "FD_Portfolio_ratio": countryData.FD_Portfolio_ratio = value; break;
+                                case "FD_Portfolio_ratio_norm": countryData.FD_Portfolio_ratio_norm = value; break;
+                                case "FD_Debt_ratio": countryData.FD_Debt_ratio = value; break;
+                                case "FD_Debt_ratio_norm": countryData.FD_Debt_ratio_norm = value; break;
+                                case "FD_Capital_Imports": countryData.FD_Capital_Imports = value; break;
+                                case "FD_Capital_Imports_norm": countryData.FD_Capital_Imports_norm = value; break;
+                                case "FD_XR_volatility": countryData.FD_XR_volatility = value; break;
+                                case "FD_XR_CV": countryData.FD_XR_CV = value; break;
 
-                                    // CD sub-components
-                                    case "CD_Share_Primary_norm": countryData.CD_Share_Primary_norm = value; break;
-                                    case "CD_Share_High_norm": countryData.CD_Share_High_norm = value; break;
-                                    case "CD_VAX_IN": countryData.CD_VAX_IN = value; break;
-                                    case "CD_VAX_IN_norm": countryData.CD_VAX_IN_norm = value; break;
-                                    case "CD_DFD_FVA": countryData.CD_DFD_FVA = value; break;
-                                    case "CD_DFD_FVA_norm": countryData.CD_DFD_FVA_norm = value; break;
-                                    case "CD_Share_Prim": countryData.CD_Share_Prim = value; break;
-                                    case "CD_Share_BRes": countryData.CD_Share_BRes = value; break;
-                                    case "CD_Share_Low": countryData.CD_Share_Low = value; break;
-                                    case "CD_Share_MedHigh": countryData.CD_Share_MedHigh = value; break;
-                                    case "CD_Share_High": countryData.CD_Share_High = value; break;
+                                // PD sub-components
+                                case "PD_PROD": countryData.PD_PROD = value; break;
+                                case "PD_PROD_norm": countryData.PD_PROD_norm = value; break;
+                                case "PD_WS": countryData.PD_WS = value; break;
+                                case "PD_WS_norm": countryData.PD_WS_norm = value; break;
+                                case "PD_WS_norm_PD": countryData.PD_WS_norm_PD = value; break;
+                                case "PD_GFK": countryData.PD_GFK = value; break;
+                                case "PD_GFK_norm": countryData.PD_GFK_norm = value; break;
+                                case "PD_GFK_ratio": countryData.PD_GFK_ratio = value; break;
+                                case "PD_GFK_ratio_norm": countryData.PD_GFK_ratio_norm = value; break;
 
-                                    // FD sub-components
-                                    case "FD_comp1": countryData.FD_comp1 = value; break;
-                                    case "FD_comp1_norm": countryData.FD_comp1_norm = value; break;
-                                    case "FD_comp2": countryData.FD_comp2 = value; break;
-                                    case "FD_comp2_norm": countryData.FD_comp2_norm = value; break;
-                                    case "FD_comp3": countryData.FD_comp3 = value; break;
-                                    case "FD_comp3_norm": countryData.FD_comp3_norm = value; break;
-                                    case "FD_FDI_ratio": countryData.FD_FDI_ratio = value; break;
-                                    case "FD_FDI_ratio_norm": countryData.FD_FDI_ratio_norm = value; break;
-                                    case "FD_Portfolio_ratio": countryData.FD_Portfolio_ratio = value; break;
-                                    case "FD_Portfolio_ratio_norm": countryData.FD_Portfolio_ratio_norm = value; break;
-                                    case "FD_Debt_ratio": countryData.FD_Debt_ratio = value; break;
-                                    case "FD_Debt_ratio_norm": countryData.FD_Debt_ratio_norm = value; break;
-                                    case "FD_Capital_Imports": countryData.FD_Capital_Imports = value; break;
-                                    case "FD_Capital_Imports_norm": countryData.FD_Capital_Imports_norm = value; break;
-                                    case "FD_XR_volatility": countryData.FD_XR_volatility = value; break;
-                                    case "FD_XR_CV": countryData.FD_XR_CV = value; break;
+                                // TD sub-components
+                                case "TD_tech_sectoral_bias_raw": countryData.TD_tech_sectoral_bias_raw = value; break;
+                                case "TD_tech_sectoral_bias_norm": countryData.TD_tech_sectoral_bias_norm = value; break;
+                                case "TD_GVC_Backward_Index": countryData.TD_GVC_Backward_Index = value; break;
+                                case "TD_GVC_Backward_Index_norm": countryData.TD_GVC_Backward_Index_norm = value; break;
+                                case "TD_DFD_FVA": countryData.TD_DFD_FVA = value; break;
+                                case "TD_DFD_FVA_norm": countryData.TD_DFD_FVA_norm = value; break;
+                                case "TD_VAX_IN": countryData.TD_VAX_IN = value; break;
+                                case "TD_VAX_IN_norm": countryData.TD_VAX_IN_norm = value; break;
 
-                                    // PD sub-components
-                                    case "PD_PROD": countryData.PD_PROD = value; break;
-                                    case "PD_PROD_norm": countryData.PD_PROD_norm = value; break;
-                                    case "PD_WS": countryData.PD_WS = value; break;
-                                    case "PD_WS_norm": countryData.PD_WS_norm = value; break;
-                                    case "PD_WS_norm_PD": countryData.PD_WS_norm_PD = value; break;
-                                    case "PD_GFK": countryData.PD_GFK = value; break;
-                                    case "PD_GFK_norm": countryData.PD_GFK_norm = value; break;
-                                    case "PD_GFK_ratio": countryData.PD_GFK_ratio = value; break;
-                                    case "PD_GFK_ratio_norm": countryData.PD_GFK_ratio_norm = value; break;
+                                // ND sub-components
+                                case "ND_network_asymmetry_raw": countryData.ND_network_asymmetry_raw = value; break;
+                                case "ND_network_asymmetry_norm": countryData.ND_network_asymmetry_norm = value; break;
+                                case "ND_betweenness": countryData.ND_betweenness = value; break;
+                                case "ND_betweenness_norm": countryData.ND_betweenness_norm = value; break;
+                                case "ND_degree_out": countryData.ND_degree_out = value; break;
+                                case "ND_degree_in": countryData.ND_degree_in = value; break;
+                                case "ND_weighted_out": countryData.ND_weighted_out = value; break;
+                                case "ND_weighted_in": countryData.ND_weighted_in = value; break;
+                                case "ND_Degree_Asymmetry": countryData.ND_Degree_Asymmetry = value; break;
 
-                                    // TD sub-components
-                                    case "TD_tech_sectoral_bias_raw": countryData.TD_tech_sectoral_bias_raw = value; break;
-                                    case "TD_tech_sectoral_bias_norm": countryData.TD_tech_sectoral_bias_norm = value; break;
-                                    case "TD_GVC_Backward_Index": countryData.TD_GVC_Backward_Index = value; break;
-                                    case "TD_GVC_Backward_Index_norm": countryData.TD_GVC_Backward_Index_norm = value; break;
-                                    case "TD_DFD_FVA": countryData.TD_DFD_FVA = value; break;
-                                    case "TD_DFD_FVA_norm": countryData.TD_DFD_FVA_norm = value; break;
-                                    case "TD_VAX_IN": countryData.TD_VAX_IN = value; break;
-                                    case "TD_VAX_IN_norm": countryData.TD_VAX_IN_norm = value; break;
+                                // DD sub-components
+                                case "DD_surplus_extraction_raw": countryData.DD_surplus_extraction_raw = value; break;
+                                case "DD_surplus_extraction_norm": countryData.DD_surplus_extraction_norm = value; break;
+                                case "DD_surplus_extraction": countryData.DD_surplus_extraction = value; break;
+                                case "DD_WS_norm_DD": countryData.DD_WS_norm_DD = value; break;
+                                case "DD_FFD_DVA": countryData.DD_FFD_DVA = value; break;
+                                case "DD_FFD_DVA_norm": countryData.DD_FFD_DVA_norm = value; break;
+                                case "DD_FFD_DVA_ratio": countryData.DD_FFD_DVA_ratio = value; break;
+                                case "DD_FFD_DVA_ratio_norm": countryData.DD_FFD_DVA_ratio_norm = value; break;
 
-                                    // ND sub-components
-                                    case "ND_network_asymmetry_raw": countryData.ND_network_asymmetry_raw = value; break;
-                                    case "ND_network_asymmetry_norm": countryData.ND_network_asymmetry_norm = value; break;
-                                    case "ND_betweenness": countryData.ND_betweenness = value; break;
-                                    case "ND_betweenness_norm": countryData.ND_betweenness_norm = value; break;
-                                    case "ND_degree_out": countryData.ND_degree_out = value; break;
-                                    case "ND_degree_in": countryData.ND_degree_in = value; break;
-                                    case "ND_weighted_out": countryData.ND_weighted_out = value; break;
-                                    case "ND_weighted_in": countryData.ND_weighted_in = value; break;
-                                    case "ND_Degree_Asymmetry": countryData.ND_Degree_Asymmetry = value; break;
+                                // Currency Hierarchy components
+                                case "CH_index": countryData.CH_index = value; break;
+                                case "CH_fc_debt_inverted": countryData.CH_fc_debt_inverted = value; break;
+                                case "CH_fc_debt_ratio": countryData.CH_fc_debt_ratio = value; break;
+                                case "CH_sdr_weight": countryData.CH_sdr_weight = value; break;
+                                case "CH_swap_access": countryData.CH_swap_access = value; break;
+                                case "CH_fx_reserves": countryData.CH_fx_reserves = value; break;
 
-                                    // DD sub-components
-                                    case "DD_surplus_extraction_raw": countryData.DD_surplus_extraction_raw = value; break;
-                                    case "DD_surplus_extraction_norm": countryData.DD_surplus_extraction_norm = value; break;
-                                    case "DD_surplus_extraction": countryData.DD_surplus_extraction = value; break;
-                                    case "DD_WS_norm_DD": countryData.DD_WS_norm_DD = value; break;
-                                    case "DD_FFD_DVA": countryData.DD_FFD_DVA = value; break;
-                                    case "DD_FFD_DVA_norm": countryData.DD_FFD_DVA_norm = value; break;
-                                    case "DD_FFD_DVA_ratio": countryData.DD_FFD_DVA_ratio = value; break;
-                                    case "DD_FFD_DVA_ratio_norm": countryData.DD_FFD_DVA_ratio_norm = value; break;
-
-                                    // Currency Hierarchy components
-                                    case "CH_index": countryData.CH_index = value; break;
-                                    case "CH_fc_debt_inverted": countryData.CH_fc_debt_inverted = value; break;
-                                    case "CH_fc_debt_ratio": countryData.CH_fc_debt_ratio = value; break;
-                                    case "CH_sdr_weight": countryData.CH_sdr_weight = value; break;
-                                    case "CH_swap_access": countryData.CH_swap_access = value; break;
-                                    case "CH_fx_reserves": countryData.CH_fx_reserves = value; break;
-
-                                    // Expanded Social Reproduction components
-                                    case "ESR_v2": countryData.ESR_v2 = value; break;
-                                    case "ESR_life_exp": countryData.ESR_life_exp = value; break;
-                                    case "ESR_life_exp_norm": countryData.ESR_life_exp_norm = value; break;
-                                    case "ESR_education_norm": countryData.ESR_education_norm = value; break;
-                                    case "ESR_flfp_norm": countryData.ESR_flfp_norm = value; break;
-                                    case "ESR_mmr_norm": countryData.ESR_mmr_norm = value; break;
-                                    case "ESR_food_norm": countryData.ESR_food_norm = value; break;
-                                }
+                                // Expanded Social Reproduction components
+                                case "ESR_v2": countryData.ESR_v2 = value; break;
+                                case "ESR_life_exp": countryData.ESR_life_exp = value; break;
+                                case "ESR_life_exp_norm": countryData.ESR_life_exp_norm = value; break;
+                                case "ESR_education_norm": countryData.ESR_education_norm = value; break;
+                                case "ESR_flfp_norm": countryData.ESR_flfp_norm = value; break;
+                                case "ESR_mmr_norm": countryData.ESR_mmr_norm = value; break;
+                                case "ESR_food_norm": countryData.ESR_food_norm = value; break;
                             }
                         }
+                    }
 
-                        countriesData.Add(countryData);
-                    }
-                    catch (Exception ex)
-                    {
-                        _logger.LogWarning("Error reading row: {Error}", ex.Message);
-                        continue;
-                    }
+                    countriesData.Add(countryData);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning("Error processing row for {ISO3}: {Error}", row.ISO3, ex.Message);
+                    continue;
                 }
             }
 

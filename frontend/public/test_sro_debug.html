@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRO Map Debug Test</title>
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    <style>
+        body {
+            background: #1a1a1a;
+            color: white;
+            font-family: monospace;
+            padding: 2rem;
+        }
+        #sroMap {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #10b981;
+            margin-top: 1rem;
+        }
+        .log {
+            background: #2a2a2a;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 3px solid #10b981;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 SRO Map Debug Test</h1>
+
+    <div class="log" id="log"></div>
+
+    <button onclick="testMap()" style="padding: 1rem 2rem; font-size: 1.2rem; cursor: pointer;">
+        Test SRO Map
+    </button>
+
+    <div id="sroMap"></div>
+
+    <script>
+        const log = (msg) => {
+            console.log(msg);
+            document.getElementById('log').innerHTML += `<p>${msg}</p>`;
+        };
+
+        log('✓ Plotly loaded: ' + (typeof Plotly !== 'undefined'));
+
+        const SRO_COUNTRIES = {
+            'VNM': { name: 'Vietnam', flag: '🇻🇳', lat: 14.0583, lng: 108.2772, color: '#3b82f6' },
+            'IDN': { name: 'Indonesia', flag: '🇮🇩', lat: -0.7893, lng: 113.9213, color: '#10b981' },
+            'MYS': { name: 'Malaysia', flag: '🇲🇾', lat: 4.2105, lng: 101.9758, color: '#f59e0b' }
+        };
+
+        log('✓ SRO_COUNTRIES defined: ' + Object.keys(SRO_COUNTRIES).join(', '));
+
+        async function testMap() {
+            log('Starting map test...');
+
+            const mapDiv = document.getElementById('sroMap');
+            if (!mapDiv) {
+                log('✗ Map div not found!');
+                return;
+            }
+            log('✓ Map div found');
+
+            const data = Object.keys(SRO_COUNTRIES).map(iso3 => {
+                const country = SRO_COUNTRIES[iso3];
+                return {
+                    type: 'choropleth',
+                    locationmode: 'ISO-3',
+                    locations: [iso3],
+                    z: [1],
+                    text: [country.name],
+                    hovertemplate: `<b>${country.flag} ${country.name}</b><br>Click to view SRO profile<extra></extra>`,
+                    colorscale: [[0, country.color], [1, country.color]],
+                    showscale: false,
+                    marker: {
+                        line: {
+                            color: country.color,
+                            width: 2
+                        }
+                    }
+                };
+            });
+
+            log('✓ Data traces created: ' + data.length);
+
+            const layout = {
+                geo: {
+                    projection: {
+                        type: 'natural earth',
+                        scale: 2.5
+                    },
+                    showframe: false,
+                    showcoastlines: true,
+                    coastlinecolor: 'rgba(255,255,255,0.2)',
+                    showland: true,
+                    landcolor: 'rgba(30, 41, 59, 0.5)',
+                    showcountries: true,
+                    countrycolor: 'rgba(255,255,255,0.1)',
+                    bgcolor: 'rgba(0,0,0,0)',
+                    center: {
+                        lon: 110,
+                        lat: 5
+                    }
+                },
+                margin: { t: 0, b: 0, l: 0, r: 0 },
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                height: 600
+            };
+
+            log('✓ Layout defined');
+
+            const config = {
+                responsive: true,
+                displayModeBar: false
+            };
+
+            try {
+                log('Calling Plotly.newPlot...');
+                await Plotly.newPlot('sroMap', data, layout, config);
+                log('✓ Map created successfully!');
+            } catch (error) {
+                log('✗ Error creating map: ' + error.message);
+                log('Stack: ' + error.stack);
+            }
+        }
+
+        // Auto-test on load
+        setTimeout(testMap, 1000);
+    </script>
+</body>
+</html>

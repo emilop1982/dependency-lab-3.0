@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using ResearchAutomation.API.Models.DTOs.Common;
 using ResearchAutomation.API.Models.DTOs.SMC;
+using ResearchAutomation.API.Services;
 using System.Globalization;
-using CsvHelper;
-using CsvHelper.Configuration;
 
 namespace ResearchAutomation.API.Controllers;
 
@@ -17,7 +16,7 @@ namespace ResearchAutomation.API.Controllers;
 public class SMCController : ControllerBase
 {
     private readonly ILogger<SMCController> _logger;
-    private readonly string _databasePath;
+    private readonly MacroDatabaseCache _cache;
 
     // SMC Component column names in the database
     private static readonly Dictionary<string, string> ComponentColumns = new()
@@ -55,16 +54,11 @@ public class SMCController : ControllerBase
 
     public SMCController(
         ILogger<SMCController> logger,
-        IConfiguration configuration)
+        MacroDatabaseCache cache)
     {
         _logger = logger;
-
-        // Get database path from configuration or use default (V10 with SRO integration)
-        _databasePath = configuration["DataSources:Primary"]
-            ?? configuration["DatabasePath"]
-            ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "MACRODATABASE_V10", "MACRODATABASE_V10_with_SRO.csv");
-
-        _logger.LogInformation("SMC Controller initialized with database: {Path}", _databasePath);
+        _cache = cache;
+        _logger.LogInformation("SMC Controller initialized with MacroDatabaseCache");
     }
 
     /// <summary>
@@ -121,14 +115,14 @@ public class SMCController : ControllerBase
                 ));
             }
 
-            // Check if database file exists
-            if (!System.IO.File.Exists(_databasePath))
+            // Verify cache is loaded
+            if (!_cache.IsLoaded)
             {
-                _logger.LogError("Database file not found at: {Path}", _databasePath);
-                return NotFound(new ErrorResponse(
-                    "DatabaseNotFound",
-                    $"Database file not found at: {_databasePath}",
-                    "Please ensure the database file is properly configured"
+                _logger.LogError("MacroDatabaseCache not loaded");
+                return StatusCode(503, new ErrorResponse(
+                    "CacheNotLoaded",
+                    "Database cache is not loaded yet",
+                    "Please wait for the server to finish initializing"
                 ));
             }
 
@@ -137,83 +131,75 @@ public class SMCController : ControllerBase
                 ? request.Components
                 : new List<string> { "SMC_index", "SMC_mva", "SMC_gfcf_public", "SMC_kaopen", "SMC_cbi", "SMC_fdi_regulation" };
 
-            // Read CSV and extract SMC components
+            // Get data from cache
+            // First, determine which countries to query
+            List<string> countriesToQuery;
+            if (request.Countries?.Count > 0)
+            {
+                countriesToQuery = request.Countries.Select(c => c.ToUpper()).ToList();
+            }
+            else
+            {
+                // Get all available countries and filter by region
+                var availableCountries = _cache.GetAvailableCountries();
+                countriesToQuery = availableCountries
+                    .Where(iso3 => FilterByRegion(iso3, request.Region))
+                    .ToList();
+            }
+
+            var allData = _cache.GetData(countriesToQuery, request.Year, request.Year);
+
+            // Filter and build response
             var countriesData = new List<CountrySMCComponents>();
-            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
-            {
-                HasHeaderRecord = true,
-                MissingFieldFound = null,
-                BadDataFound = null
-            };
 
-            using (var reader = new StreamReader(_databasePath))
-            using (var csv = new CsvReader(reader, config))
-            {
-                await csv.ReadAsync();
-                csv.ReadHeader();
+            // Group by ISO3+Year to avoid duplicates (CSV has multiple rows per country/year)
+            // Materialize with ToList() first, then group
+            var groupedData = allData
+                .ToList()
+                .GroupBy(r => $"{r.ISO3}_{r.Year}")
+                .Select(g => g.First())
+                .ToList();
 
-                while (await csv.ReadAsync())
+            foreach (var row in groupedData)
+            {
+                try
                 {
-                    try
+                    var iso3 = row.ISO3;
+                    var year = row.Year;
+                    var countryName = row.GetString("pais");
+
+                    var countryData = new CountrySMCComponents
                     {
-                        var iso3 = csv.GetField<string>("iso3")?.Trim();
-                        var year = csv.GetField<int>("year");
-                        var countryName = csv.GetField<string>("pais")?.Trim();
+                        ISO3 = iso3,
+                        CountryName = countryName ?? string.Empty,
+                        Year = year
+                    };
 
-                        // Filter by year
-                        if (year != request.Year)
-                            continue;
-
-                        // Filter by country if specified
-                        if (request.Countries?.Count > 0 && !request.Countries.Contains(iso3))
-                            continue;
-
-                        // Filter by region
-                        if (!FilterByRegion(iso3, request.Region))
-                            continue;
-
-                        var countryData = new CountrySMCComponents
+                    // Read each requested component from cached row
+                    foreach (var component in componentsToRetrieve)
+                    {
+                        if (ComponentColumns.TryGetValue(component, out var columnName))
                         {
-                            ISO3 = iso3 ?? string.Empty,
-                            CountryName = countryName ?? string.Empty,
-                            Year = year
-                        };
+                            var value = row.GetNumeric(columnName);
 
-                        // Read each requested component
-                        foreach (var component in componentsToRetrieve)
-                        {
-                            if (ComponentColumns.TryGetValue(component, out var columnName))
+                            switch (component)
                             {
-                                // Handle "NA" strings gracefully
-                                var fieldValue = csv.GetField<string>(columnName);
-                                double? value = null;
-
-                                if (!string.IsNullOrEmpty(fieldValue) &&
-                                    fieldValue != "NA" &&
-                                    double.TryParse(fieldValue, NumberStyles.Any, CultureInfo.InvariantCulture, out double parsedValue))
-                                {
-                                    value = parsedValue;
-                                }
-
-                                switch (component)
-                                {
-                                    case "SMC_index": countryData.SMC_index = value; break;
-                                    case "SMC_mva": countryData.SMC_mva = value; break;
-                                    case "SMC_gfcf_public": countryData.SMC_gfcf_public = value; break;
-                                    case "SMC_kaopen": countryData.SMC_kaopen = value; break;
-                                    case "SMC_cbi": countryData.SMC_cbi = value; break;
-                                    case "SMC_fdi_regulation": countryData.SMC_fdi_regulation = value; break;
-                                }
+                                case "SMC_index": countryData.SMC_index = value; break;
+                                case "SMC_mva": countryData.SMC_mva = value; break;
+                                case "SMC_gfcf_public": countryData.SMC_gfcf_public = value; break;
+                                case "SMC_kaopen": countryData.SMC_kaopen = value; break;
+                                case "SMC_cbi": countryData.SMC_cbi = value; break;
+                                case "SMC_fdi_regulation": countryData.SMC_fdi_regulation = value; break;
                             }
                         }
+                    }
 
-                        countriesData.Add(countryData);
-                    }
-                    catch (Exception ex)
-                    {
-                        _logger.LogWarning("Error reading row: {Error}", ex.Message);
-                        continue;
-                    }
+                    countriesData.Add(countryData);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning("Error processing row for {ISO3}: {Error}", row.ISO3, ex.Message);
+                    continue;
                 }
             }
 

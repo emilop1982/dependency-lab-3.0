@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ResearchAutomation.Agents")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2542b4cec23e39697e4913db7de2fa3fb14c8beb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+15878e26d1e2fb841abb700290554ce49028363f")]
 [assembly: System.Reflection.AssemblyProductAttribute("ResearchAutomation.Agents")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ResearchAutomation.Agents")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

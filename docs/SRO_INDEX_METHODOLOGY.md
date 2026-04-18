@@ -59,25 +59,137 @@ SRO_composite = (L1 + L2 + L3 + L4) / 4
 
 ---
 
-## Dimensions
+## Dimensions & Key Variables
 
-1. **L1 - Material Foundations** (128 indicators)
-   - Health systems, food sovereignty, water & sanitation
-   - **Purpose**: Physical well-being and basic needs satisfaction
+### D1 - Material Foundations (128 indicators)
+**Purpose**: Physical well-being and basic needs satisfaction
 
-2. **L2 - Transformation Capacity** (73 indicators)
-   - Energy infrastructure, transport, digital connectivity
-   - **Purpose**: Infrastructure enabling social and economic transformation
+#### Food Sovereignty
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| SL.AGR.EMPL.ZS | Agricultural Employment | % of total employment | ↓ Declining = structural transformation |
+| AG.PRD.CREL.MT | Cereal Production | metric tons | ↑ Higher = food production capacity |
+| AG.YLD.CREL.KG | Cereal Yield | kg/hectare | ↑ Higher = agricultural productivity |
+| SN.ITK.DEFC.ZS | Undernourishment | % of population | ↓ Lower = better food security |
+| TX.VAL.FOOD.ZS.UN | Food Exports | % of merchandise exports | Context-dependent |
+| TM.VAL.FOOD.ZS.UN | Food Imports | % of merchandise imports | ↓ Lower = less food dependency |
 
-3. **L3 - Human Capital** (76 indicators)
-   - Education, innovation, demographics
-   - **Purpose**: Knowledge, skills, and human development potential
+#### Health
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| SP.DYN.LE00.IN | Life Expectancy | years | ↑ Higher = better health outcomes |
+| SH.DYN.MORT | Under-5 Mortality | per 1000 live births | ↓ Lower = better child health |
+| SH.STA.MMRT | Maternal Mortality | per 100000 live births | ↓ Lower = better maternal care |
+| SH.MED.BEDS.ZS | Hospital Beds | per 1000 people | ↑ Higher = healthcare capacity |
+| SH.XPD.CHEX.GD.ZS | Health Expenditure | % of GDP | ↑ Higher = healthcare investment |
 
-4. **L4 - Social Cohesion** (52 indicators)
-   - Inequality, labor markets, urbanization
-   - **Purpose**: Social integration and distributive justice
+#### Water & Sanitation
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| SH.H2O.SMDW.ZS | Safe Drinking Water | % of population | ↑ Higher = better water access |
+| SH.STA.SMSS.ZS | Safe Sanitation | % of population | ↑ Higher = better sanitation |
+| SH.H2O.BASW.ZS | Basic Water Access | % of population | ↑ Higher = broader access |
+| SH.STA.BASS.ZS | Basic Sanitation | % of population | ↑ Higher = broader access |
+
+---
+
+### D2 - Transformation Capacity (73 indicators)
+**Purpose**: Infrastructure enabling social and economic transformation
+
+#### Digital Infrastructure
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| IT.NET.USER.ZS | Internet Users | % of population | ↑ Higher = digital connectivity |
+| IT.NET.BBND.P2 | Fixed Broadband | per 100 people | ↑ Higher = advanced internet |
+| IT.CEL.SETS.P2 | Mobile Subscriptions | per 100 people | ↑ Higher = mobile connectivity |
+
+#### Energy
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| EG.ELC.ACCS.ZS | Electricity Access | % of population | ↑ Higher = energy infrastructure |
+| EG.USE.ELEC.KH.PC | Power Consumption | kWh per capita | ↑ Higher = energy intensity |
+| EG.FEC.RNEW.ZS | Renewable Energy | % of total | ↑ Higher = sustainable transition |
+| EN.ATM.CO2E.PC | CO2 Emissions | tons per capita | ↓ Lower = environmental benefit |
+
+#### Transport & Logistics
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| IS.AIR.PSGR | Air Passengers | number | ↑ Higher = transport utilization |
+| IS.RRS.TOTL.KM | Rail Lines | route-km | ↑ Higher = rail infrastructure |
+| IS.ROD.PAVE.ZS | Paved Roads | % of total roads | ↑ Higher = road quality |
+| NE.GDI.FTOT.ZS | Transport Investment | % of GDP | ↑ Higher = infrastructure spending |
+
+---
+
+### D3 - Human Capital (76 indicators)
+**Purpose**: Knowledge, skills, and human development potential
+
+#### Demographics
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| SP.POP.TOTL | Total Population | persons | Context-dependent |
+| SP.POP.GROW | Population Growth | % annual | Context-dependent |
+| SP.POP.DPND | Dependency Ratio | ratio | ↓ Lower = demographic dividend |
+| SP.DYN.TFRT.IN | Fertility Rate | births/woman | Declining = demographic transition |
+| SP.URB.TOTL.IN.ZS | Urban Population | % of total | ↑ Higher = urbanization |
+
+#### Education
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| SE.SEC.ENRR | Secondary Enrollment | % gross | ↑ Higher = education access |
+| SE.TER.ENRR | Tertiary Enrollment | % gross | ↑ Higher = higher education |
+| SE.XPD.TOTL.GD.ZS | Education Spending | % of GDP | ↑ Higher = education investment |
+| HD.HCI.OVRL | Human Capital Index | 0-1 | ↑ Higher = human development |
+
+#### Innovation
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| GB.XPD.RSDV.GD.ZS | R&D Expenditure | % of GDP | ↑ Higher = innovation investment |
+| SP.POP.SCIE.RD.P6 | Researchers | per million | ↑ Higher = research capacity |
+| IP.PAT.RESD | Patent Applications | number | ↑ Higher = domestic innovation |
+| TX.VAL.TECH.MF.ZS | High-Tech Exports | % of mfg exports | ↑ Higher = tech sophistication |
+
+---
+
+### D4 - Social Cohesion & Sustainability (52 indicators)
+**Purpose**: Social integration, distributive justice, and long-term sustainability
+
+#### Inequality
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| SI.POV.GINI | Gini Index | 0-100 | ↓ Lower = more equality |
+| SI.POV.DDAY | Poverty $2.15/day | % of population | ↓ Lower = less poverty |
+| SI.DST.FRST.20 | Income Share Low 20% | % of total | ↑ Higher = more equal |
+| SI.DST.10TH.10 | Income Share High 10% | % of total | ↓ Lower = more equal |
+
+#### Labor Market
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| SL.EMP.VULN.ZS | Vulnerable Employment | % of total | ↓ Lower = better job quality |
+| SL.UEM.TOTL.ZS | Unemployment Rate | % of labor force | ↓ Lower = better labor market |
+| SL.UEM.1524.ZS | Youth Unemployment | % ages 15-24 | ↓ Lower = youth employment |
+| SL.TLF.CACT.ZS | Labor Participation | % ages 15+ | Context-dependent |
+
+#### Urbanization
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| SP.URB.TOTL | Urban Population | persons | ↑ Higher = urbanization extent |
+| SP.URB.GROW | Urban Growth | % annual | High = rapid urbanization |
+| EN.POP.SLUM.UR.ZS | Slum Population | % of urban | ↓ Lower = better living conditions |
+| EN.URB.LCTY.UR.ZS | Largest City Share | % of urban | High = urban primacy |
+
+#### Supplementary: Environment, Gender, Migration
+| Code | Variable | Unit | Interpretation |
+|------|----------|------|----------------|
+| EN.GHG.CO2.PC.CE.AR5 | CO2 Emissions | tons per capita | ↓ Lower = climate benefit |
+| AG.LND.FRST.ZS | Forest Area | % of land | ↑ Higher = preservation |
+| SL.TLF.CACT.FE.ZS | Female Labor Participation | % female 15+ | ↑ Higher = gender equality |
+| SG.GEN.PARL.ZS | Women in Parliament | % of seats | ↑ Higher = political equality |
+| BX.TRF.PWKR.DT.GD.ZS | Remittances | % of GDP | Context-dependent |
 
 **Total**: 329 indicators across 4 dimensions
+
+**Full Variable Dictionary**: `data/processed/SRO/SRO_VARIABLES_DICTIONARY.csv`
 
 ## Data Sources
 - World Bank World Development Indicators

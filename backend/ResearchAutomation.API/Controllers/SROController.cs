@@ -34,6 +34,7 @@ public class SROController : ControllerBase
     };
 
     private readonly string _sroIndicesPath;
+    private readonly string _sroMetadataPath;
 
     public SROController(
         ILogger<SROController> logger,
@@ -44,8 +45,11 @@ public class SROController : ControllerBase
             ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "SRO", "SRO_PANEL_3countries.csv");
         _sroIndicesPath = configuration["DataSources:SRO_Indices"]
             ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "SRO", "SRO_INDICES.csv");
+        _sroMetadataPath = configuration["DataSources:SRO_Metadata"]
+            ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "SRO", "SRO_VARIABLES_DICTIONARY.csv");
         _logger.LogInformation("SRO Controller initialized with data: {Path}", _sroDataPath);
         _logger.LogInformation("SRO Indices path: {Path}", _sroIndicesPath);
+        _logger.LogInformation("SRO Metadata path: {Path}", _sroMetadataPath);
     }
 
     /// <summary>
@@ -221,7 +225,7 @@ public class SROController : ControllerBase
             var sroData = await ReadSRODataAsync();
             var variableData = sroData
                 .Where(r => r.ISO3.Equals(countryUpper, StringComparison.OrdinalIgnoreCase) &&
-                           r.Variable.Equals(variable, StringComparison.OrdinalIgnoreCase))
+                           r.Sheet.Equals(variable, StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
             if (!variableData.Any())
@@ -369,6 +373,102 @@ public class SROController : ControllerBase
 
         var records = new List<CountrySROIndices>();
         await foreach (var record in csv.GetRecordsAsync<CountrySROIndices>())
+        {
+            records.Add(record);
+        }
+        return records;
+    }
+
+    /// <summary>
+    /// Get variable metadata from SRO dictionary
+    /// </summary>
+    [HttpGet("metadata")]
+    [ProducesResponseType(typeof(SROMetadataResponse), 200)]
+    public async Task<ActionResult<SROMetadataResponse>> GetMetadata(
+        [FromQuery] string? dimension = null,
+        [FromQuery] string? category = null)
+    {
+        try
+        {
+            if (!System.IO.File.Exists(_sroMetadataPath))
+            {
+                _logger.LogError("SRO metadata file not found: {Path}", _sroMetadataPath);
+                return NotFound(new ErrorResponse("MetadataFileNotFound", "SRO metadata file not found", _sroMetadataPath));
+            }
+
+            var allMetadata = await ReadSROMetadataAsync();
+
+            // Filter by dimension if specified
+            if (!string.IsNullOrEmpty(dimension))
+            {
+                allMetadata = allMetadata.Where(m => m.Dimension.Equals(dimension, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+
+            // Filter by category if specified
+            if (!string.IsNullOrEmpty(category))
+            {
+                allMetadata = allMetadata.Where(m => m.Category.Equals(category, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+
+            var response = new SROMetadataResponse
+            {
+                Variables = allMetadata,
+                TotalVariables = allMetadata.Count,
+                Source = Path.GetFileName(_sroMetadataPath)
+            };
+
+            return Ok(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error retrieving SRO metadata");
+            return StatusCode(500, new ErrorResponse("InternalServerError", "Error retrieving SRO metadata", ex.Message));
+        }
+    }
+
+    /// <summary>
+    /// Get metadata for a specific variable code
+    /// </summary>
+    [HttpGet("metadata/{code}")]
+    [ProducesResponseType(typeof(VariableMetadata), 200)]
+    public async Task<ActionResult<VariableMetadata>> GetVariableMetadata(string code)
+    {
+        try
+        {
+            if (!System.IO.File.Exists(_sroMetadataPath))
+            {
+                _logger.LogError("SRO metadata file not found: {Path}", _sroMetadataPath);
+                return NotFound(new ErrorResponse("MetadataFileNotFound", "SRO metadata file not found", _sroMetadataPath));
+            }
+
+            var allMetadata = await ReadSROMetadataAsync();
+            var metadata = allMetadata.FirstOrDefault(m => m.Code.Equals(code, StringComparison.OrdinalIgnoreCase));
+
+            if (metadata == null)
+            {
+                return NotFound(new ErrorResponse("VariableNotFound", $"Variable {code} not found in metadata", "Available codes in dictionary"));
+            }
+
+            return Ok(metadata);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error retrieving variable metadata for {Code}", code);
+            return StatusCode(500, new ErrorResponse("InternalServerError", "Error retrieving variable metadata", ex.Message));
+        }
+    }
+
+    private async Task<List<VariableMetadata>> ReadSROMetadataAsync()
+    {
+        using var reader = new StreamReader(_sroMetadataPath);
+        using var csv = new CsvReader(reader, new CsvConfiguration(CultureInfo.InvariantCulture)
+        {
+            HasHeaderRecord = true,
+            TrimOptions = TrimOptions.Trim
+        });
+
+        var records = new List<VariableMetadata>();
+        await foreach (var record in csv.GetRecordsAsync<VariableMetadata>())
         {
             records.Add(record);
         }

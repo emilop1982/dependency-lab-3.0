@@ -3,6 +3,7 @@ using ResearchAutomation.API.Models.DTOs.Common;
 using ResearchAutomation.API.Models.DTOs.Econometric;
 using ResearchAutomation.Agents.Core.Agents.Base;
 using ResearchAutomation.Agents.Core.Agents.ModelingAgents;
+using ResearchAutomation.Agents.Core.Agents.DataAgents;
 
 namespace ResearchAutomation.API.Controllers;
 
@@ -16,17 +17,20 @@ public class EconometricController : ControllerBase
 {
     private readonly OLSEstimatorAgent _olsEstimator;
     private readonly PanelDataEstimatorAgent _panelEstimator;
+    private readonly DataLoaderAgent _dataLoader;
     private readonly ILogger<EconometricController> _logger;
     private readonly string _defaultDataPath;
 
     public EconometricController(
         OLSEstimatorAgent olsEstimator,
         PanelDataEstimatorAgent panelEstimator,
+        DataLoaderAgent dataLoader,
         ILogger<EconometricController> logger,
         IConfiguration configuration)
     {
         _olsEstimator = olsEstimator;
         _panelEstimator = panelEstimator;
+        _dataLoader = dataLoader;
         _logger = logger;
         _defaultDataPath = configuration["DataSources:Primary"]
             ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "MACRODATABASE_V10", "MACRODATABASE_V10_with_SRO.csv");
@@ -78,8 +82,47 @@ public class EconometricController : ControllerBase
             var modelId = Guid.NewGuid().ToString();
             var startTime = DateTime.UtcNow;
 
+            // Load data using DataLoaderAgent
+            _logger.LogInformation("Loading data from {Path}", dataFilePath);
+
+            // Build list of required variables
+            var requiredVars = new List<string> { request.DependentVariable };
+            requiredVars.AddRange(request.IndependentVariables);
+
+            var loadTask = new AgentTask($"load-{modelId}", AgentCapability.LoadCSV)
+                .WithParameter("filePath", dataFilePath)
+                .WithParameter("countries", request.Countries)
+                .WithParameter("startYear", request.StartYear)
+                .WithParameter("endYear", request.EndYear)
+                .WithParameter("variables", requiredVars)
+                .WithParameter("countryColumn", "iso3")
+                .WithParameter("yearColumn", "year");
+
+            var loadResult = await _dataLoader.ExecuteAsync(loadTask);
+
+            if (!loadResult.IsSuccess)
+            {
+                _logger.LogError("Data loading failed: {Error}", loadResult.Error?.Message);
+                return StatusCode(500, new ErrorResponse(
+                    "DataLoadFailed",
+                    "Failed to load data file",
+                    loadResult.Error?.Message));
+            }
+
+            var dataFrame = loadResult.GetData<ResearchAutomation.Agents.Models.Data.DataFrame>("dataFrame");
+            if (dataFrame == null)
+            {
+                return StatusCode(500, new ErrorResponse(
+                    "DataLoadFailed",
+                    "Failed to load data into DataFrame",
+                    "DataFrame is null after loading"));
+            }
+
+            _logger.LogInformation("Loaded {Rows} rows, {Cols} columns", dataFrame.RowCount, dataFrame.ColumnCount);
+
+            // Create OLS estimation task with DataFrame
             var task = new AgentTask($"ols-{modelId}", AgentCapability.OLSEstimation)
-                .WithParameter("dataFilePath", request.DataFilePath)
+                .WithParameter("dataFrame", dataFrame)
                 .WithParameter("dependentVariable", request.DependentVariable)
                 .WithParameter("independentVariables", request.IndependentVariables)
                 .WithParameter("includeIntercept", request.IncludeIntercept)

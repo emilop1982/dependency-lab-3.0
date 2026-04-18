@@ -1,642 +1,888 @@
 # Dependency Lab 3.0
 
-**Versión**: 3.0
-**Fecha**: Marzo 2026
-**Estado**: ✅ Operativo - Documentación Completa
+**Version**: 3.0
+**Status**: Production Ready
+**Last Updated**: April 6, 2026
 
 ---
 
-## 🎯 Descripción
+## Overview
 
-**Dependency Lab 3.0** es un sistema de investigación académica para medir y analizar **dependencia estructural** en la economía global. El proyecto implementa múltiples índices de dependencia basados en teoría de la dependencia, análisis de sistemas-mundo y economía política internacional.
+**Dependency Lab 3.0** is an integrated research platform for measuring and analyzing **structural dependency** in the global economy. The system implements multiple dependency indices based on dependency theory, world-systems analysis, and international political economy.
 
-### Índices Principales
+### Key Features
 
-- **SDI v1.5** - Structural Dependency Index (versión estándar)
-- **SDI v2.0** - Structural Dependency Index (versión avanzada con ajustes CH/ESR)
-- **CH** - Currency Hierarchy Index (complemento de SDI v2.0)
-- **ESR v2** - Expanded Social Reproduction Index (complemento de SDI v2.0)
-- **SMC** - State Mediating Capacity Index (en desarrollo)
-- **SRO** - Social Reproduction Outcomes (estudios de caso profundos)
-
-### Cobertura
-
-- **45 países** (31 en SDI v1.5, 30 en SDI v2.0, 45 en MACRODATABASE V10)
-- **Período**: 1960-2024 (variable por índice)
-- **381 variables** en MACRODATABASE V10
-- **200+ variables SRO** para Vietnam, Indonesia, Malaysia
+- **Multiple Dependency Indices**: SDI v1.5, SDI v2.0, SMC, SRO, CH, ESR
+- **Interactive Web Dashboard**: Real-time visualizations and analytics
+- **REST API**: Complete programmatic access to all data and indices
+- **AI-Powered Reports**: Literature-augmented report generation using RAG
+- **Econometric Analysis**: Panel data regression with multiple transformations
+- **Network Analysis**: Global trade network visualization and metrics
+- **Coverage**: 45 countries, 381 variables, 1960-2024
 
 ---
 
-## 📂 Estructura del Proyecto
+## Table of Contents
 
-```
-Dependency_Lab_3.0/
-├── README.md                           # Este archivo
-├── CHANGELOG.md                        # Registro de cambios
-├── .gitignore                          # Exclusiones de Git
-│
-├── backend/                            # Backend services (C#/.NET + Python)
-│   ├── ResearchAutomation.API/        # API REST principal
-│   ├── RAG-Service/                   # Servicio RAG (Retrieval-Augmented Generation)
-│   └── pipeline/                      # Pipeline de datos
-│
-├── data/                               # Datos del proyecto
-│   ├── raw/                           # Datos crudos (sin procesar)
-│   │   ├── WDI/                       # World Development Indicators
-│   │   ├── BACI/                      # Datos de comercio bilateral
-│   │   ├── OECD_TiVA/                 # Trade in Value Added
-│   │   ├── KAOPEN/                    # Chinn-Ito Index
-│   │   ├── CBI/                       # Central Bank Independence
-│   │   ├── OECD_FDI_Reg/              # FDI Regulatory Restrictiveness
-│   │   ├── IFS/                       # IMF International Financial Statistics
-│   │   ├── WIPO/                      # Patents data
-│   │   ├── UNESCO/                    # Education and science data
-│   │   ├── PWT/                       # Penn World Table
-│   │   └── SRO/                       # Social Reproduction Outcomes
-│   │       ├── Vietnam/
-│   │       ├── Indonesia/
-│   │       └── Malaysia/
-│   ├── processed/                     # Datos procesados
-│   │   ├── MACRODATABASE_V10/         # ⭐ Base consolidada principal
-│   │   ├── SDI_v1.5/                  # Resultados SDI v1.5
-│   │   ├── SDI_v2.0/                  # Resultados SDI v2.0
-│   │   ├── dimensions/                # Dimensiones individuales (CD, FD, PD, TD, ND, DD)
-│   │   ├── CH/                        # Currency Hierarchy results
-│   │   ├── ESR/                       # Expanded Social Reproduction results
-│   │   ├── SMC/                       # State Mediating Capacity results
-│   │   ├── SCR/                       # State-Capital Relations results
-│   │   └── SRO/                       # SRO processed data
-│   ├── input/                         # Inputs organizados por índice
-│   ├── output/                        # Outputs generados
-│   │   ├── reports/
-│   │   ├── visualizations/
-│   │   └── exports/
-│   └── rag/                           # Sistema RAG
-│       ├── theoretical/               # Literatura teórica
-│       ├── country_profiles/          # Perfiles de países
-│       └── results_cache/             # Cache de resultados
-│
-├── scripts/                            # Scripts R de análisis
-│   ├── 00_data_extraction/            # Extracción de datos de fuentes
-│   │   ├── CH/
-│   │   ├── ESR/
-│   │   ├── SMC/
-│   │   ├── SCR/
-│   │   ├── SRO/
-│   │   └── countries/
-│   ├── 01_data_processing/            # Procesamiento y limpieza
-│   ├── 02_data_integration/           # Integración de fuentes
-│   ├── 03_database_integration/       # Integración con base de datos
-│   ├── 04_indices_calculation/        # Cálculo de índices
-│   ├── 05_analysis/                   # Scripts de análisis
-│   ├── 06_visualization/              # Visualizaciones
-│   ├── utils/                         # Funciones auxiliares
-│   ├── temp/                          # Scripts temporales
-│   └── archive/                       # Scripts archivados
-│
-├── docs/                               # ⭐ Documentación completa del proyecto
-│   ├── methodology/                   # Documentación metodológica (16 docs, 800+ págs)
-│   │   ├── 00_METODOLOGIA_INDICE_MASTER.md
-│   │   ├── 01_SDI_v1.5_METODOLOGIA.md
-│   │   ├── 02_SDI_v2.0_METODOLOGIA.md
-│   │   ├── 03_CH_METODOLOGIA.md
-│   │   ├── 04_ESR_v2_METODOLOGIA.md
-│   │   ├── 05_SMC_METODOLOGIA.md
-│   │   ├── 06_SRO_METODOLOGIA.md
-│   │   ├── 07_BARAN_RATIO_METODOLOGIA.md
-│   │   ├── 07_DIMENSIONES_CALCULO.md
-│   │   ├── 08_ECONOMETRIC_ANALYSIS_METODOLOGIA.md
-│   │   ├── 08_FUENTES_DATOS.md
-│   │   ├── 09_ECONOMETRIC_APPLICATIONS_DEPENDENCY.md
-│   │   ├── 10_MACRODATABASE_V10_DOCUMENTATION.md
-│   │   ├── 11_NETWORK_ANALYSIS_METODOLOGIA.md
-│   │   ├── 12_DEPENDENCY_LAB_VS_HDI_MARCO_TEORICO.md
-│   │   ├── 13_VALIDACION_ROBUSTEZ.md
-│   │   └── SDI_VERSIONS_COMPARISON_REPORT.md
-│   ├── planning/                      # Planificación del proyecto
-│   ├── sessions/                      # Sesiones de trabajo
-│   ├── api/                           # Documentación de API
-│   ├── architecture/                  # Arquitectura del sistema
-│   ├── features/                      # Características y funcionalidades
-│   └── archive/                       # Documentación archivada
-│
-├── frontend/                           # Frontend (web dashboard)
-│   └── public/
-│
-├── reports/                            # Reportes generados
-│
-├── indices/                            # Índices y definiciones
-│
-├── literature_service/                 # Servicio de literatura
-│
-└── logs/                               # Logs del sistema
-```
+- [Quick Start](#quick-start)
+- [System Architecture](#system-architecture)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Dashboard Features](#dashboard-features)
+- [API Documentation](#api-documentation)
+- [Project Structure](#project-structure)
+- [Methodology](#methodology)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
-## 🌐 API REST & Dashboard Interactivo
+## Quick Start
 
-### Iniciar el Sistema
+### Prerequisites
 
-**Backend API (puerto 6001):**
+- **.NET 8.0 SDK** - Backend API
+- **Python 3.9+** - RAG Service & scripts
+- **R 4.0+** - Data processing (optional)
+- **Git** - Version control
+
+### Three-Service Architecture
+
+The system requires **3 services** running simultaneously:
+
+1. **Backend API** (.NET) - Port 6001 - Main data API
+2. **RAG Service** (Python FastAPI) - Port 8001 - Literature search
+3. **Frontend Server** (Python) - Port 8082 - Web interface
+
+### Starting the System
+
+#### Option A: Using Scripts (Recommended)
+
 ```bash
+cd /path/to/Dependency_Lab_3.0
+
+# 1. Start Backend API + Frontend
+./start_servers.sh
+
+# 2. Start RAG Service (separate terminal)
+cd backend/RAG-Service
+SERVICE_PORT=8001 ./venv/bin/python main.py
+
+# 3. Wait ~75 seconds for backend cache to load
+# Look for: "✅ MACRODATABASE loaded successfully!"
+
+# 4. Verify all services are running
+./check_servers.sh
+curl http://localhost:8001/health  # RAG service
+```
+
+#### Option B: Manual Start
+
+```bash
+# Terminal 1: Backend API
 cd backend/ResearchAutomation.API
-dotnet run
-```
+dotnet run --urls="http://localhost:6001"
 
-**Frontend Dashboard (puerto 8082):**
-```bash
+# Terminal 2: RAG Service
+cd backend/RAG-Service
+SERVICE_PORT=8001 ./venv/bin/python main.py
+
+# Terminal 3: Frontend Server
 cd frontend/public
 python3 -m http.server 8082
 ```
 
-### Acceder al Dashboard
-- **Dashboard Principal:** http://localhost:8082/dashboard-with-sro.html
-- **API Swagger:** http://localhost:6001/swagger
-- **API Base:** http://localhost:6001/api
+### Access the Dashboard
 
-### Endpoints Principales
+Open your browser and navigate to:
 
-**SRO (Social Reproduction Outcomes):**
-```
-GET  /api/sro/countries           → Lista de países disponibles
-GET  /api/sro/indices?year=2023   → Índices normalizados SRO
-GET  /api/sro/data?year=2023      → Datos completos por dimensiones
-POST /api/sro/data                → Consultas con filtros avanzados
-```
-
-**SDI (Structural Dependency Index):**
-```
-GET  /api/sdi/components          → Componentes del SDI v2.0
-POST /api/sdi/temporal            → Análisis temporal
-```
-
-**Otros índices disponibles:** SMC, CH, Network Analysis, Econometric Models
+- **Main Dashboard**: http://localhost:8082/dashboard-with-integration.html
+- **SRO Dashboard**: http://localhost:8082/dashboard-with-sro.html
+- **API Documentation**: http://localhost:6001/swagger
 
 ---
 
-## 🚀 Quick Start
+## System Architecture
 
-### 1. Requisitos
-
-**Software necesario:**
-- R >= 4.0 (con paquetes: tidyverse, plm, igraph, readr, haven)
-- .NET 8.0 SDK
-- Python 3.9+
-- Node.js (para frontend, opcional)
-
-### 2. Instalación de Paquetes R
-
-```R
-install.packages(c(
-  "tidyverse",
-  "readr",
-  "haven",
-  "plm",
-  "igraph",
-  "tidygraph",
-  "ggraph",
-  "WDI",
-  "zoo",
-  "data.table"
-))
+```
+┌─────────────────────────────────────────────────────────┐
+│  Browser (localhost:8082)                               │
+│  Interactive Dashboard + Visualizations                 │
+└────────────────────┬────────────────────────────────────┘
+                     │
+                     │ HTTP/Fetch API calls
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│  Frontend HTTP Server (Python)                          │
+│  Port: 8082                                             │
+│  Serves: Static HTML/JS/CSS                             │
+└─────────────────────────────────────────────────────────┘
+                     │
+                     │ REST API Calls
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│  Backend API (.NET 8.0)                                 │
+│  Port: 6001                                             │
+│  • In-memory cache: 275,284 rows (load time: ~75s)     │
+│  • Endpoints: SDI, SMC, SRO, Network, Econometric       │
+│  • Data: MACRODATABASE_V10 (706MB CSV)                  │
+└─────────────────────────────────────────────────────────┘
+                     │
+                     │ Literature search requests
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│  RAG Literature Service (Python FastAPI)                │
+│  Port: 8001                                             │
+│  • Semantic search over 89 academic papers              │
+│  • Vector embeddings (FAISS)                            │
+│  • Categories: dependency_theory, world_systems, etc.   │
+└─────────────────────────────────────────────────────────┘
 ```
 
-### 3. Backend (.NET)
+---
+
+## Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/Dependency_Lab_3.0.git
+cd Dependency_Lab_3.0
+```
+
+### 2. Backend API Setup (.NET)
 
 ```bash
 cd backend/ResearchAutomation.API
 dotnet restore
-dotnet run
-# → http://localhost:6001
+dotnet build
 ```
 
-### 4. RAG Service (Python)
+### 3. RAG Service Setup (Python)
 
 ```bash
 cd backend/RAG-Service
 python3 -m venv venv
-source venv/bin/activate
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
-python app.py
-# → http://localhost:6001
+
+# Index the literature (first time only)
+python main.py  # Will create indices on startup
 ```
 
-### 5. Frontend (opcional)
+**RAG Service Requirements** (`requirements.txt`):
+```
+fastapi>=0.104.0
+uvicorn>=0.24.0
+sentence-transformers>=2.2.2
+faiss-cpu>=1.7.4
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+```
+
+### 4. Data Files
+
+The repository includes processed data in `data/processed/MACRODATABASE_V10/`. Ensure this file exists:
+
+- `MACRODATABASE_V10_with_SRO.csv` (706MB)
+
+If missing, you'll need to run the data processing pipeline (see R scripts in `scripts/`).
+
+---
+
+## Usage
+
+### Dashboard Navigation
+
+The dashboard includes multiple analysis modules:
+
+1. **Integration Analysis** - Phase diagrams, temporal evolution, correlation matrices
+2. **Network Analysis** - Global trade network visualization with Cytoscape
+3. **Econometric Analysis** - OLS regression with multiple transformations
+4. **Bilateral Trade** - Country-to-country trade analysis and time series
+5. **Descriptive Statistics** - Summary statistics and correlations
+6. **SRO Analysis** - Social Reproduction Outcomes (6 specialized tabs)
+7. **AI Reports** - Literature-augmented report generation
+
+### Example Workflow: Integration Analysis
+
+1. Open http://localhost:8082/dashboard-with-integration.html
+2. Navigate to "Integration Analysis" tab
+3. Select visualization type (Phase Diagram, 3D Scatter, Temporal Evolution)
+4. Choose countries and year range
+5. Select variables (SDI, SMC, SRO)
+6. Click "Analyze"
+7. Explore interactive Plotly visualizations
+
+### Example Workflow: Network Analysis
+
+1. Navigate to "Network Analysis" tab
+2. Set parameters:
+   - Year: 2020
+   - Top countries: 30
+   - Min trade value: 500,000
+   - Tech category: all
+3. Click "Build Network"
+4. Interact with Cytoscape graph:
+   - Zoom/pan with mouse
+   - Click nodes for details
+   - View network statistics
+
+### Example Workflow: AI Reports
+
+1. Navigate to "AI Reports" tab
+2. View available sources:
+   - **Literature**: 89 academic papers (from RAG service)
+   - **Session analyses**: Network, SDI, Econometric results
+3. Select sources to include
+4. Enter report prompt (e.g., "Analyze dependency trends in Malaysia")
+5. Generate report with literature citations
+
+---
+
+## Dashboard Features
+
+### ✅ Integration Analysis
+
+- **Phase Diagram (SDI vs SMC)**
+  - Scatter plot with color-coded SRO values
+  - Dynamic axis ranges based on actual data
+  - Show trajectories over time (checkbox)
+  - Hover tooltips with year and values
+
+- **3D Scatter Plot**
+  - Three-dimensional visualization (SDI, SMC, SRO)
+  - Rotate and zoom interactively
+
+- **Temporal Evolution**
+  - Dual Y-axis line chart
+  - Left axis: SDI & SMC (0-1 scale)
+  - Right axis: SRO (dynamic scale)
+  - Multiple countries comparison
+
+- **Correlation Heatmap**
+  - Visual correlation matrix
+  - Color scale: red (negative) to blue (positive)
+
+### ✅ Network Analysis
+
+- **Build Trade Networks**
+  - 30+ countries
+  - 816 bilateral trade edges
+  - Tech category filtering (all, high-tech, medium-tech, low-tech)
+
+- **Cytoscape Visualization**
+  - Interactive force-directed layout
+  - Node size = trade volume
+  - Edge width = trade flow strength
+
+- **Network Statistics**
+  - Node count, edge count, density
+  - Centrality measures
+
+### ✅ Econometric Analysis
+
+- **OLS Regression**
+  - Dependent variable selection
+  - Multiple independent variables
+  - Transformations: none, log, diff, pct_change
+  - Results: R², coefficients, p-values, diagnostics
+
+### ✅ Bilateral Trade
+
+- **Country-to-Country Analysis**
+  - Trade flow analysis between two countries
+  - Time series visualization
+  - Year selector: 1995-2023 (29 years)
+
+### ✅ AI Reports
+
+- **Source Integration**
+  - Backend literature (RAG service)
+  - Session analyses (localStorage)
+  - Merged view with categories
+
+- **Literature Categories**
+  - dependency_theory
+  - world_systems
+  - unequal_exchange
+  - monetary_hierarchy
+  - social_reproduction
+
+---
+
+## API Documentation
+
+### Base URL
+
+```
+http://localhost:6001/api
+```
+
+### Authentication
+
+No authentication required for local development.
+
+### Key Endpoints
+
+#### Descriptive Statistics
 
 ```bash
-cd frontend/public
-open dashboard-with-ai-reports.html
-```
+# POST /api/Descriptive/statistics
+curl -X POST "http://localhost:6001/api/Descriptive/statistics" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "Countries": ["MYS"],
+    "Variable": "SDI_v2.0",
+    "StartYear": 2010,
+    "EndYear": 2020
+  }'
 
----
-
-## 📊 Uso del Sistema
-
-### Opción 1: Acceder a Datos Procesados (Recomendado)
-
-Los datos ya están procesados en **MACRODATABASE V10**:
-
-```R
-library(tidyverse)
-
-# Cargar base consolidada
-db <- read_csv("data/processed/MACRODATABASE_V10/MACRODATABASE_V10_with_SRO.csv")
-
-# Filtrar SDI v2.0 para 2023
-sdi_2023 <- db %>%
-  filter(year == 2023) %>%
-  select(iso3, country, SDI_v2.0, CH, ESR_v2, SMC_index) %>%
-  arrange(SDI_v2.0)
-
-# Ver ranking
-print(sdi_2023)
-```
-
-### Opción 2: Ejecutar Pipeline Completo
-
-Para replicar el cálculo completo desde datos raw:
-
-```bash
-# 1. Extraer datos de fuentes
-Rscript scripts/00_data_extraction/download_all_sources.R
-
-# 2. Procesar y limpiar datos
-Rscript scripts/01_data_processing/clean_all_sources.R
-
-# 3. Calcular dimensiones individuales
-Rscript scripts/04_indices_calculation/calculate_dimensions.R
-
-# 4. Calcular SDI v2.0
-Rscript scripts/04_indices_calculation/calculate_SDI_v2.0.R
-
-# 5. Consolidar en MACRODATABASE V10
-Rscript scripts/06_consolidate_MACRODATABASE_V10.R
-```
-
----
-
-## 📖 Documentación Metodológica
-
-La documentación metodológica completa (800+ páginas) está disponible en `docs/methodology/`.
-
-**Empezar por:**
-- **`00_METODOLOGIA_INDICE_MASTER.md`** - Índice maestro de toda la metodología
-- **`02_SDI_v2.0_METODOLOGIA.md`** - Metodología completa del SDI v2.0
-- **`10_MACRODATABASE_V10_DOCUMENTATION.md`** - Diccionario de variables
-
-**Documentos clave:**
-
-| Documento | Descripción | Páginas |
-|-----------|-------------|---------|
-| `01_SDI_v1.5_METODOLOGIA.md` | SDI versión estándar (sin ajustes) | 50+ |
-| `02_SDI_v2.0_METODOLOGIA.md` | SDI versión avanzada (con CH/ESR) | 100+ |
-| `06_SRO_METODOLOGIA.md` | Social Reproduction Outcomes (caso profundo) | 40+ |
-| `07_DIMENSIONES_CALCULO.md` | Cálculo detallado de 6 dimensiones | 100+ |
-| `08_FUENTES_DATOS.md` | 10 fuentes de datos y pipeline | 80+ |
-| `09_ECONOMETRIC_APPLICATIONS_DEPENDENCY.md` | Aplicaciones econométricas con código R | 100+ |
-| `10_MACRODATABASE_V10_DOCUMENTATION.md` | Diccionario de 381 variables | 100+ |
-| `11_NETWORK_ANALYSIS_METODOLOGIA.md` | Análisis de redes y dimensión ND | 60+ |
-| `12_DEPENDENCY_LAB_VS_HDI_MARCO_TEORICO.md` | Marco teórico: crítica al IDH | 50+ |
-| `13_VALIDACION_ROBUSTEZ.md` | Tests de validación y robustez | 90+ |
-| **`SRO_INDEX_METHODOLOGY.md`** | **Cálculo de índices SRO normalizados** | **5** |
-
----
-
-## 🔬 Metodología en Resumen
-
-### SDI v2.0 (Structural Dependency Index)
-
-**Fórmula:**
-```
-SDI_v2.0 = PCA(CD, FD_adj, PD, TD, ND, DD_adj)
-
-Donde:
-FD_adj = FD × (1 + 0.5 × (1 - CH))
-DD_adj = DD × (1 + 0.5 × (1 - ESR_v2))
-```
-
-**Dimensiones:**
-- **CD** - Commercial Dependency (concentración exportadora)
-- **FD_adj** - Financial Dependency ajustada por Currency Hierarchy
-- **PD** - Productive Dependency (dependencia tecnológica productiva)
-- **TD** - Technological Dependency (rezago tecnológico)
-- **ND** - Network Dependency (posición en redes globales de valor)
-- **DD_adj** - Distributive Dependency ajustada por Expanded Social Reproduction
-
-**Interpretación:**
-- **0:** Mínima dependencia estructural (máxima autonomía)
-- **1:** Máxima dependencia estructural
-- **Valores típicos:** 0.15-0.90
-
-### Top 5 Países - Menor Dependencia (2023)
-
-| Ranking | País | ISO3 | SDI v2.0 |
-|---------|------|------|----------|
-| 1 | USA | USA | 0.091 |
-| 2 | Germany | DEU | 0.125 |
-| 3 | Japan | JPN | 0.178 |
-| 4 | France | FRA | 0.201 |
-| 5 | UK | GBR | 0.223 |
-
-### Top 5 Países - Mayor Dependencia (2023)
-
-| Ranking | País | ISO3 | SDI v2.0 |
-|---------|------|------|----------|
-| 30 | Thailand | THA | 0.912 |
-| 29 | Bolivia | BOL | 0.887 |
-| 28 | Paraguay | PRY | 0.865 |
-| 27 | Honduras | HND | 0.841 |
-| 26 | Nicaragua | NIC | 0.819 |
-
----
-
-### SRO (Social Reproduction Outcomes)
-
-El **SRO** provee estudios de caso profundos para **Vietnam, Indonesia y Malaysia** con 329 indicadores estructurales en 4 dimensiones.
-
-**Fórmula de Índices:**
-```
-# Normalización Min-Max (por componente)
-normalized_indicator = (value - min) / (max - min)
-
-# Índice por dimensión
-dimension_index = mean(normalized_indicators)
-
-# Índice compuesto SRO
-SRO_composite = (L1 + L2 + L3 + L4) / 4
-```
-
-**Dimensiones (4 dimensiones core):**
-- **Dimensión 1 (L1)** - Material Foundations (128 indicadores): salud, seguridad alimentaria, agua/saneamiento
-- **Dimensión 2 (L2)** - Transformation Capacity (73 indicadores): energía, transporte, infraestructura digital
-- **Dimensión 3 (L3)** - Human Capital (76 indicadores): educación, innovación, demografía
-- **Dimensión 4 (L4)** - Social Cohesion (52 indicadores): desigualdad, mercado laboral, urbanización
-
-**Metodología Dual:**
-- **Índices normalizados (0-1)**: Para comparaciones entre países y radar charts → Usar `/api/sro/indices`
-- **Valores absolutos**: Para infografías de país y series temporales → Usar `/api/sro/data`
-
-**Resultados SRO 2023:**
-
-| Ranking | País | SRO Composite | Dim 1 (L1) | Dim 2 (L2) | Dim 3 (L3) | Dim 4 (L4) |
-|---------|------|---------------|------------|------------|------------|------------|
-| 1 | Indonesia | 0.604 | 0.551 | 0.785 | 0.593 | 0.330 |
-| 2 | Vietnam | 0.595 | 0.605 | 0.672 | 0.496 | 0.470 |
-| 3 | Malaysia | 0.557 | 0.318 | 0.782 | 0.437 | 0.403 |
-
-**Script de Cálculo:** `scripts/01_calculate_SRO_indices.R`
-**Índices Guardados:** `data/processed/SRO/SRO_INDICES.csv` (195 observaciones, 1960-2024)
-**Documentación:** `docs/SRO_INDEX_METHODOLOGY.md`
-
----
-
-## 🌐 API REST
-
-El backend provee una API REST completa para acceder a datos e índices:
-
-### Endpoints SRO
-
-#### 1. Obtener Índices Normalizados (0-1)
-```bash
-GET http://localhost:6001/api/sro/indices?year=2023&countries=VNM,IDN,MYS
-```
-
-**Respuesta:**
-```json
+# Response:
 {
-  "Year": 2023,
-  "Countries": [
-    {
-      "Country": "Indonesia",
-      "ISO3": "IDN",
-      "Year": 2023,
-      "L1_index": 0.551,
-      "L2_index": 0.785,
-      "L3_index": 0.593,
-      "L4_index": 0.330,
-      "Sup_index": 0.759,
-      "SRO_composite": 0.604
-    }
-  ],
-  "Metadata": {
-    "Source": "SRO_INDICES.csv",
-    "Methodology": "Min-Max Normalization",
-    "Reference": "See docs/SRO_INDEX_METHODOLOGY.md",
-    "DataPeriod": "1960-2024"
+  "Variable": "SDI_v2.0",
+  "Countries": ["MYS"],
+  "Observations": 11,
+  "Mean": 0.5205,
+  "StdDev": 0.0328,
+  "Min": 0.4580,
+  "Max": 0.5680
+}
+```
+
+#### Network Analysis
+
+```bash
+# GET /api/Network/build-cytoscape
+curl "http://localhost:6001/api/Network/build-cytoscape?year=2020&topCountries=30&minTradeValue=500000&techCategory=all"
+
+# Response:
+{
+  "success": true,
+  "data": {
+    "networkId": "...",
+    "nodeCount": 30,
+    "edgeCount": 816,
+    "nodes": [...],
+    "edges": [...]
   }
 }
 ```
 
-**Uso:** Radar charts, comparaciones entre países, rankings
+#### Bilateral Trade
 
-#### 2. Obtener Datos Absolutos (Valores Reales)
 ```bash
-GET http://localhost:6001/api/sro/data?year=2023&countries=VNM,IDN,MYS
-```
+# GET /api/Network/bilateral-trade
+curl "http://localhost:6001/api/Network/bilateral-trade?year=2020&country1Code=842&country2Code=156"
 
-**Respuesta:**
-```json
+# Response:
 {
-  "Year": 2023,
-  "Countries": [
-    {
-      "Country": "Indonesia",
-      "ISO3": "IDN",
-      "Year": 2023,
-      "L1": {
-        "Health_LifeExpectancy_WDI": 71.5,
-        "Food_CaloriesPerCapita_FAO": 2950,
-        ...
-      },
-      "L2": { ... },
-      "L3": { ... },
-      "L4": { ... },
-      "Sup": { ... }
-    }
-  ]
+  "Success": true,
+  "Data": {
+    "Year": 2020,
+    "Country1": { "Code": "842", "Name": "United States" },
+    "Country2": { "Code": "156", "Name": "China" },
+    "TradeFlow": { "Export": 124.5B, "Import": 435.4B }
+  }
 }
 ```
 
-**Uso:** Infografías de país, series temporales, tablas detalladas
+#### RAG Literature Service
 
-#### 3. Series Temporales
 ```bash
-GET http://localhost:6001/api/sro/timeseries/VNM/LifeExpectancy?startYear=2000&endYear=2023
+# GET /health - Check service status
+curl http://localhost:8001/health
+
+# Response:
+{
+  "status": "healthy",
+  "version": "1.0.0",
+  "indexed_documents": 89,
+  "indexed_chunks": 89,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+}
+
+# GET /list - List all indexed papers
+curl http://localhost:8001/list
+
+# Response:
+{
+  "papers": [
+    {
+      "paper_id": "amin_1974_accumulation",
+      "title": "Accumulation on a World Scale",
+      "authors": "Samir Amin",
+      "year": 1974,
+      "category": "dependency_theory",
+      "chunk_count": 1
+    },
+    ...
+  ],
+  "total_papers": 89,
+  "total_chunks": 89
+}
+
+# POST /search - Semantic search
+curl -X POST "http://localhost:8001/search" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "unequal exchange and trade patterns",
+    "top_k": 5
+  }'
 ```
 
-#### 4. Dimensiones Disponibles
+### Response Format Consistency Note
+
+**Important**: Different endpoints use different capitalization conventions:
+
+| Endpoint Type | Response Format | Example |
+|---------------|----------------|---------|
+| Network Analysis | lowercase | `result.success`, `result.data` |
+| Econometric Analysis | lowercase | `result.success`, `result.data` |
+| Bilateral Trade | **PascalCase** | `result.Success`, `result.Data` |
+| SDI/SMC/SRO | **PascalCase** | `result.Success`, `result.Data` |
+
+This is a known quirk - ensure frontend code handles both conventions.
+
+---
+
+## Project Structure
+
+```
+Dependency_Lab_3.0/
+├── README.md                              # This file
+├── RESUMEN_PRESENTACION_MARTES.md        # Spanish presentation notes
+├── SERVER_MANAGEMENT.md                  # Server management guide
+├── CACHE_MIGRATION_STATUS.md             # Cache migration notes
+├── start_servers.sh                      # Start all servers
+├── stop_servers.sh                       # Stop all servers
+├── check_servers.sh                      # Health check
+│
+├── backend/
+│   ├── ResearchAutomation.API/           # .NET 8.0 Backend API
+│   │   ├── Controllers/                  # API Controllers
+│   │   │   ├── DescriptiveController.cs  # Descriptive statistics
+│   │   │   ├── EconometricController.cs  # Regression analysis
+│   │   │   ├── SDIController.cs          # SDI endpoints
+│   │   │   ├── SMCController.cs          # SMC endpoints
+│   │   │   ├── SROController.cs          # SRO endpoints
+│   │   │   ├── NetworkController.cs      # Network analysis
+│   │   │   └── ReportController.cs       # AI report sources
+│   │   ├── Services/                     # Business logic
+│   │   │   ├── MacroDatabaseCache.cs     # Singleton cache (275k rows)
+│   │   │   └── LiteratureRAGAgent.cs     # RAG integration
+│   │   ├── Models/                       # Data models
+│   │   └── Program.cs                    # API startup
+│   │
+│   └── RAG-Service/                      # Python FastAPI RAG Service
+│       ├── main.py                       # FastAPI app
+│       ├── embeddings_service.py         # Sentence transformers
+│       ├── vector_store.py               # FAISS index
+│       ├── indexer.py                    # Document indexing
+│       ├── models.py                     # Pydantic models
+│       ├── requirements.txt              # Python dependencies
+│       └── indices/                      # FAISS indices storage
+│           └── literature_index.faiss    # 89 papers indexed
+│
+├── frontend/
+│   └── public/
+│       ├── dashboard-with-integration.html  # Main dashboard
+│       ├── dashboard-with-sro.html          # SRO specialized dashboard
+│       ├── ai-reports-integration.js        # AI reports module
+│       └── js/
+│           └── session-tracker.js           # Session tracking
+│
+├── data/
+│   ├── processed/
+│   │   └── MACRODATABASE_V10/
+│   │       └── MACRODATABASE_V10_with_SRO.csv  # 706MB, 275,284 rows
+│   └── rag/
+│       └── theoretical/                     # 89 academic papers
+│           ├── dependency_theory/
+│           ├── world_systems/
+│           ├── unequal_exchange/
+│           ├── monetary_hierarchy/
+│           └── social_reproduction/
+│
+├── docs/
+│   ├── methodology/                      # Methodological documentation
+│   │   ├── 00_METODOLOGIA_INDICE_MASTER.md
+│   │   ├── 02_SDI_v2.0_METODOLOGIA.md
+│   │   ├── 06_SRO_METODOLOGIA.md
+│   │   ├── 10_MACRODATABASE_V10_DOCUMENTATION.md
+│   │   └── [13 more documents]
+│   ├── INTEGRATION_ARCHITECTURE.md       # Integration analysis docs
+│   └── SRO_INDEX_METHODOLOGY.md          # SRO methodology
+│
+└── scripts/                              # R analysis scripts
+    ├── 00_data_extraction/
+    ├── 01_data_processing/
+    ├── 04_indices_calculation/
+    └── 05_analysis/
+```
+
+---
+
+## Methodology
+
+### SDI v2.0 (Structural Dependency Index)
+
+**Formula**:
+```
+SDI_v2.0 = PCA(CD, FD_adj, PD, TD, ND, DD_adj)
+
+Where:
+  FD_adj = FD × (1 + 0.5 × (1 - CH))
+  DD_adj = DD × (1 + 0.5 × (1 - ESR_v2))
+```
+
+**Dimensions**:
+- **CD** - Commercial Dependency (export concentration)
+- **FD_adj** - Financial Dependency adjusted by Currency Hierarchy
+- **PD** - Productive Dependency (technological production dependency)
+- **TD** - Technological Dependency (technological gap)
+- **ND** - Network Dependency (position in global value chains)
+- **DD_adj** - Distributive Dependency adjusted by Expanded Social Reproduction
+
+**Interpretation**:
+- **0.0**: Minimum structural dependency (maximum autonomy)
+- **1.0**: Maximum structural dependency
+- **Typical range**: 0.15-0.90
+
+**Top 5 Countries - Lowest Dependency (2023)**:
+1. USA (0.091)
+2. Germany (0.125)
+3. Japan (0.178)
+4. France (0.201)
+5. UK (0.223)
+
+### SRO (Social Reproduction Outcomes)
+
+Deep case studies for Vietnam, Indonesia, and Malaysia with 329 structural indicators across 4 dimensions.
+
+**Dimensions**:
+- **L1** - Material Foundations (health, food security, water/sanitation)
+- **L2** - Transformation Capacity (energy, transport, digital infrastructure)
+- **L3** - Human Capital (education, innovation, demographics)
+- **L4** - Social Cohesion (inequality, labor markets, urbanization)
+
+**Normalization**:
+```
+normalized_indicator = (value - min) / (max - min)
+dimension_index = mean(normalized_indicators)
+SRO_composite = (L1 + L2 + L3 + L4) / 4
+```
+
+See `docs/methodology/06_SRO_METODOLOGIA.md` for complete methodology.
+
+---
+
+## Troubleshooting
+
+### Backend API not responding
+
+**Symptoms**: Dashboard shows "Connection Refused" or timeout errors.
+
+**Solutions**:
+
+1. Check if backend is running:
 ```bash
-GET http://localhost:6001/api/sro/dimensions
+ps aux | grep dotnet
 ```
 
-#### 5. Países Disponibles
+2. Check logs:
 ```bash
-GET http://localhost:6001/api/sro/countries
+tail -f backend/ResearchAutomation.API/api.log
+```
+
+3. Verify cache loaded successfully (look for):
+```
+✅ MACRODATABASE loaded successfully!
+```
+
+4. Restart backend:
+```bash
+./stop_servers.sh
+./start_servers.sh
+```
+
+### RAG Service not accessible
+
+**Symptoms**: AI Reports shows "No sources available" despite literature being indexed.
+
+**Solutions**:
+
+1. Check if RAG service is running:
+```bash
+curl http://localhost:8001/health
+```
+
+2. If not running, start it:
+```bash
+cd backend/RAG-Service
+SERVICE_PORT=8001 ./venv/bin/python main.py
+```
+
+3. Check logs:
+```bash
+tail -f /tmp/rag_service.log
+```
+
+4. Verify 89 documents indexed:
+```bash
+curl http://localhost:8001/list | python3 -m json.tool
+```
+
+### Integration Analysis - Phase Diagram empty
+
+**Symptoms**: Console shows "Merged data points: X" but graph is blank.
+
+**Known fixes applied** (should not occur):
+- Dynamic axis ranges (no longer hardcoded)
+- Plotly loading wait implemented
+- Correlation heatmap no longer overwrites main visualization
+- Explicit container height set
+
+**If it still occurs**:
+1. Open DevTools (F12) → Console
+2. Look for JavaScript errors
+3. Verify Plotly loaded: `typeof Plotly !== 'undefined'`
+4. Check container exists: `document.getElementById('integrationMainViz')`
+
+### Network Analysis - "Failed to build network"
+
+**Symptoms**: Error when clicking "Build Network" button.
+
+**Solution**: This was a case sensitivity bug, fixed in current version. If it occurs:
+- Check browser console for exact error
+- Verify backend response format (should be lowercase: `success`, `data`)
+
+### Slow initial load (75 seconds)
+
+**Symptoms**: Backend takes ~75 seconds to respond after startup.
+
+**This is expected behavior**:
+- Backend loads 275,284 rows into memory cache on startup
+- Subsequent requests are < 1 second
+- Wait for log message: "✅ MACRODATABASE loaded successfully!"
+
+**To verify cache loaded**:
+```bash
+curl -X POST "http://localhost:6001/api/Descriptive/statistics" \
+  -H "Content-Type: application/json" \
+  -d '{"Countries": ["USA"], "Variable": "SDI_v2.0", "StartYear": 2020, "EndYear": 2020}'
+```
+
+If response is instant, cache is ready.
+
+### Port conflicts
+
+**Symptoms**: "Address already in use" error.
+
+**Solutions**:
+
+```bash
+# Check what's using port 6001
+lsof -i :6001
+
+# Kill process on port 6001
+lsof -ti:6001 | xargs kill -9
+
+# Check port 8001 (RAG service)
+lsof -i :8001
+lsof -ti:8001 | xargs kill -9
+
+# Check port 8082 (frontend)
+lsof -i :8082
+lsof -ti:8082 | xargs kill -9
 ```
 
 ---
 
-## 🧪 Análisis Econométrico
+## Contributing
 
-El proyecto incluye scripts completos para análisis econométrico con datos panel:
+### Development Setup
 
-```R
-library(plm)
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/my-feature`
+3. Make changes and test thoroughly
+4. Commit with descriptive messages
+5. Push to your fork
+6. Create a Pull Request
 
-# Cargar datos
-db <- read_csv("data/processed/MACRODATABASE_V10/MACRODATABASE_V10_with_SRO.csv")
+### Code Style
 
-# Preparar panel data
-pdata <- pdata.frame(db, index = c("iso3", "year"))
+- **C#**: Follow .NET conventions, use async/await
+- **Python**: PEP 8, type hints where applicable
+- **JavaScript**: ES6+, functional style preferred
+- **R**: tidyverse style guide
 
-# Modelo: Efecto de SDI en crecimiento económico
-model_fe <- plm(
-  Y_pc_growth ~ SDI_v2.0 + log_Y_pc + GFK_pct_gdp + Trade_pct_gdp,
-  data = pdata,
-  model = "within",
-  effect = "twoways"
-)
+### Testing Checklist
 
-summary(model_fe)
-```
-
-**Ver:** `docs/methodology/09_ECONOMETRIC_APPLICATIONS_DEPENDENCY.md` para 7 hipótesis testeables con código completo.
-
----
-
-## 🌐 Análisis de Redes
-
-El proyecto incluye análisis de redes de comercio global usando BACI + igraph:
-
-```R
-library(igraph)
-library(tidygraph)
-
-# Construir red de comercio
-trade_network <- build_trade_network(year = 2023)
-
-# Calcular centralidades
-betw <- betweenness(trade_network, directed = TRUE)
-degree <- degree(trade_network, mode = "all")
-
-# Detectar comunidades
-communities <- cluster_louvain(trade_network)
-```
-
-**Ver:** `docs/methodology/11_NETWORK_ANALYSIS_METODOLOGIA.md` para metodología completa.
+Before submitting PR, verify:
+- [ ] Backend API starts without errors
+- [ ] RAG service starts and health check passes
+- [ ] Frontend loads without console errors
+- [ ] Integration Analysis renders all visualizations
+- [ ] Network Analysis builds successfully
+- [ ] Econometric Analysis runs regression
+- [ ] Bilateral Trade displays results
+- [ ] AI Reports loads literature sources
 
 ---
 
-## 📈 Fuentes de Datos
+## Known Issues & Quirks
 
-| Fuente | Institución | Variables | Período | Uso Principal |
-|--------|-------------|-----------|---------|---------------|
-| **WDI** | World Bank | 183 | 1960-2024 | CD, FD, PD, TD, DD |
-| **BACI** | CEPII | 5000+ productos | 1995-2023 | CD, ND |
-| **OECD TiVA** | OECD | 50+ | 1995-2020 | PD, ND |
-| **KAOPEN** | Chinn-Ito | 1 | 1970-2021 | SMC |
-| **CBI** | Garriga | 1 | 1970-2021 | SMC |
-| **OECD FDI Reg** | OECD | 4 | 1997-2023 | SMC |
-| **IFS** | IMF | 100+ | 1960-2024 | FD, CH |
-| **WIPO** | WIPO | 20+ | 1980-2023 | TD |
-| **UNESCO** | UNESCO | 50+ | 1970-2024 | ESR, TD |
-| **PWT** | U. Groningen | 50+ | 1960-2019 | DD (wage share) |
+### Backend Response Capitalization Inconsistency
 
-**Ver:** `docs/methodology/08_FUENTES_DATOS.md` para detalles completos de fuentes y pipeline.
+Different endpoints use different JSON key capitalization:
 
----
+| Endpoint | Format |
+|----------|--------|
+| Network Analysis | lowercase |
+| Econometric Analysis | lowercase |
+| Bilateral Trade | PascalCase |
+| SDI/SMC/SRO | PascalCase |
 
-## ✅ Validación y Robustez
+This is a known quirk maintained for backward compatibility.
 
-Todos los índices han pasado 10 tests de validación:
+### Plotly Rendering Requirements
 
-- ✅ Varianza explicada por PC1 (>50%)
-- ✅ Loadings positivos y balanceados
-- ✅ Estabilidad temporal (correlación >0.90)
-- ✅ Robustez a normalización (correlación >0.95)
-- ✅ Robustez a exclusión de variables
-- ✅ Robustez a método de agregación
-- ✅ Validación externa con índices de referencia
-- ✅ Análisis de outliers
-- ✅ Replicabilidad (diferencia <0.0001)
-- ✅ Consistency checks
+- Always use `await waitForPlotly()` before rendering
+- Containers need explicit `height` (not `min-height`)
+- Avoid rendering multiple plots to same container simultaneously
 
-**Ver:** `docs/methodology/13_VALIDACION_ROBUSTEZ.md` para resultados completos.
+### Dynamic vs. Hardcoded Ranges
+
+All visualizations now use **dynamic ranges** based on actual data (not hardcoded):
+- Phase Diagram: SDI and SMC ranges calculated with 10% padding
+- Temporal Evolution: SRO range dynamic (not fixed 70-80)
+
+This allows proper visualization of countries with atypical values.
 
 ---
 
-## 🔧 Desarrollo
+## Documentation
 
-### Roadmap
+### Methodological Documentation (Spanish)
 
-**Fase 1: Documentación Metodológica** → ✅ **COMPLETADA**
-- [x] 16 documentos metodológicos (800+ páginas)
-- [x] SDI v1.5 y v2.0 completamente documentados
-- [x] CH, ESR v2, SMC documentados
-- [x] Pipeline de datos documentado
-- [x] Tests de validación completados
+Located in `docs/methodology/` - 16 documents, 800+ pages total:
 
-**Fase 2: Backend y API** → 🔄 **En Progreso**
-- [x] API REST funcional (puerto 6001)
-- [x] Servicio RAG integrado (puerto 6001)
-- [x] Endpoints SRO completados (`/api/sro/indices`, `/api/sro/data`, `/api/sro/timeseries`)
-- [x] SRO: Índices normalizados calculados y servidos
-- [ ] Endpoints para SDI, CH, ESR, SMC
-- [ ] Sistema de caché optimizado
+- `00_METODOLOGIA_INDICE_MASTER.md` - Master index
+- `02_SDI_v2.0_METODOLOGIA.md` - SDI v2.0 complete methodology
+- `06_SRO_METODOLOGIA.md` - SRO methodology
+- `10_MACRODATABASE_V10_DOCUMENTATION.md` - Variable dictionary (381 vars)
+- `11_NETWORK_ANALYSIS_METODOLOGIA.md` - Network analysis methodology
 
-**Fase 3: Frontend** → 🔄 **En Progreso**
-- [x] Dashboard base con tabs (SDI, Descriptive, Network, Econometric, SRO)
-- [ ] SRO: Integrar `/api/sro/indices` para radar charts
-- [ ] SRO: Mostrar valores absolutos en infografía de país
-- [ ] SRO: Implementar mapa interactivo con zoom por país
-- [ ] Visualizaciones dinámicas para SDI v2.0
-- [ ] Sistema de reportes automáticos con Claude AI
+### Technical Documentation (English/Spanish)
 
-**Fase 4: SMC Completado** → ⏳ **Pendiente**
-- [ ] Completar 7 componentes de SMC
-- [ ] Validación de SMC
-- [ ] Integración en SDI v3.0
+- `INTEGRATION_ARCHITECTURE.md` - Integration analysis architecture
+- `SRO_INDEX_METHODOLOGY.md` - SRO index calculation
+- `CACHE_MIGRATION_STATUS.md` - Cache migration notes
+- `SERVER_MANAGEMENT.md` - Server management (Spanish)
 
 ---
 
-## 📝 Citación
+## Performance Notes
 
-Si utilizas este proyecto en investigación académica, por favor cita:
+### Backend Cache
+
+- **Load time**: ~40-75 seconds on startup
+- **Memory usage**: ~2GB for 275,284 rows
+- **Query performance**: < 1 second after cache loaded
+- **Implementation**: Singleton pattern, loaded once per application lifetime
+
+### RAG Service
+
+- **Model**: sentence-transformers/all-MiniLM-L6-v2
+- **Indexed documents**: 89 papers
+- **Embedding dimension**: 384
+- **Search latency**: ~100-300ms for semantic search
+- **Index**: FAISS IndexFlatL2
+
+### Frontend
+
+- **Plotly visualizations**: Client-side rendering
+- **Data transfer**: JSON payloads typically < 1MB
+- **Browser requirements**: Modern browser with ES6 support
+
+---
+
+## Roadmap
+
+### Completed (April 2026)
+
+- [x] Backend API with caching
+- [x] RAG Literature Service integration
+- [x] Integration Analysis (Phase Diagram, 3D Scatter, Temporal Evolution)
+- [x] Network Analysis with Cytoscape
+- [x] Econometric Analysis (OLS regression)
+- [x] Bilateral Trade analysis
+- [x] AI Reports with source merging
+- [x] SRO Analysis (6 specialized tabs)
+- [x] Dynamic visualization ranges
+- [x] Dual Y-axis temporal charts
+
+### In Progress
+
+- [ ] SMC (State Mediating Capacity) completion
+- [ ] Additional econometric models (panel FE, IV)
+- [ ] Export functionality (PDF reports, data downloads)
+
+### Future
+
+- [ ] User authentication
+- [ ] Saved analysis sessions
+- [ ] Custom index builder
+- [ ] Multi-language support (Spanish, Portuguese)
+
+---
+
+## Citation
+
+If you use this project in academic research, please cite:
 
 ```
 López, E. (2026). Dependency Lab 3.0: A Comprehensive System for Measuring
 Structural Dependency in the Global Economy. [Software].
-https://github.com/[tu-usuario]/Dependency_Lab_3.0
+https://github.com/yourusername/Dependency_Lab_3.0
 ```
 
 ---
 
-## 📧 Contacto
+## License
 
-**Proyecto:** Dependency Lab 3.0
-**Autor:** Emiliano López
-**Colaborador:** Claude Code (Anthropic)
-**Última actualización:** 30 de Marzo, 2026
+[License to be determined]
 
 ---
 
-## 📄 Licencia
+## Authors & Acknowledgments
 
-[Pendiente definir licencia]
+**Project Lead**: Emiliano López
+**AI Assistant**: Claude Code (Anthropic)
+**Last Updated**: April 6, 2026
+
+### Data Sources
+
+- **CEPII** - BACI bilateral trade database
+- **OECD** - TiVA (Trade in Value Added) database
+- **World Bank** - World Development Indicators (WDI)
+- **Chinn & Ito** - KAOPEN financial openness index
+- **Garriga** - Central Bank Independence database
+- **Penn World Table** - Development indicators
+- **IMF** - International Financial Statistics (IFS)
+- **WIPO** - Patent statistics
+- **UNESCO** - Education and science data
+
+### Special Thanks
+
+- Dependency theory scholars: Samir Amin, Andre Gunder Frank, Ruy Mauro Marini
+- World-systems analysis: Immanuel Wallerstein, Giovanni Arrighi
+- Anthropic team for Claude Code assistance
 
 ---
 
-## 🙏 Agradecimientos
+**Project Status**: ✅ Production Ready - Fully Operational
 
-- CEPII por datos BACI
-- OECD por TiVA database
-- World Bank por WDI
-- Chinn & Ito por KAOPEN
-- Garriga por CBI database
-- Penn World Table team
-
----
-
-**Estado del Proyecto:** ✅ Operativo - Documentación Completa
+For questions, issues, or contributions, please open an issue on GitHub.

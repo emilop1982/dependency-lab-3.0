@@ -40,7 +40,9 @@ builder.Services.AddCors(options =>
 builder.Services.AddSingleton<DataLoaderAgent>(sp =>
 {
     var logger = sp.GetRequiredService<ILogger<DataLoaderAgent>>();
-    return new DataLoaderAgent(logger);
+    var agent = new DataLoaderAgent(logger);
+    agent.InitializeAsync().Wait(); // Initialize agent on startup
+    return agent;
 });
 
 builder.Services.AddSingleton<DescriptiveAnalyzerAgent>(sp =>
@@ -116,14 +118,18 @@ builder.Services.AddSingleton<NetworkVisualizationAgent>(sp =>
 builder.Services.AddSingleton<RExecutorAgent>(sp =>
 {
     var logger = sp.GetRequiredService<ILogger<RExecutorAgent>>();
-    return new RExecutorAgent(logger);
+    var agent = new RExecutorAgent(logger);
+    agent.InitializeAsync().Wait(); // Initialize R environment on startup
+    return agent;
 });
 
 builder.Services.AddSingleton<OLSEstimatorAgent>(sp =>
 {
     var logger = sp.GetRequiredService<ILogger<OLSEstimatorAgent>>();
     var rExecutor = sp.GetRequiredService<RExecutorAgent>();
-    return new OLSEstimatorAgent(logger, rExecutor);
+    var agent = new OLSEstimatorAgent(logger, rExecutor);
+    agent.InitializeAsync().Wait(); // Initialize agent on startup
+    return agent;
 });
 
 builder.Services.AddSingleton<PanelDataEstimatorAgent>(sp =>
@@ -205,10 +211,17 @@ builder.Services.AddSingleton<LiteratureRAGAgent>(sp =>
     return agent;
 });
 
+// Register MACRODATABASE Cache (CRITICAL for performance)
+builder.Services.AddSingleton<ResearchAutomation.API.Services.MacroDatabaseCache>();
+
 // SignalR for real-time updates (SPRINT 4)
 builder.Services.AddSignalR();
 
 var app = builder.Build();
+
+// Load MACRODATABASE cache immediately on startup
+var cache = app.Services.GetRequiredService<ResearchAutomation.API.Services.MacroDatabaseCache>();
+await cache.LoadAsync();
 
 // Configure middleware
 if (app.Environment.IsDevelopment())

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test SRO Metadata</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #1a1a1a;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            padding: 2rem;
+            margin: 0;
+        }
+        .metadata-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(99, 102, 241, 0.05) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .variable-name {
+            color: #10b981;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .info-row {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+        }
+        .label {
+            color: #64748b;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        .value {
+            color: #cbd5e1;
+            margin-top: 0.25rem;
+        }
+        button {
+            padding: 0.75rem 1.5rem;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 0.5rem;
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #059669;
+        }
+        .loading {
+            text-align: center;
+            color: #3b82f6;
+            padding: 2rem;
+        }
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 SRO Metadata Test</h1>
+    <p style="color: #10b981;">Testing variable metadata retrieval</p>
+
+    <div>
+        <button onclick="testMetadata('SL.AGR.EMPL.ZS')">Test Agricultural Employment</button>
+        <button onclick="testMetadata('SP.DYN.LE00.IN')">Test Life Expectancy</button>
+        <button onclick="testMetadata('IT.NET.USER.ZS')">Test Internet Users</button>
+        <button onclick="testMetadata('SI.POV.GINI')">Test Gini Index</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        function getDirectionColor(direction) {
+            switch (direction?.toLowerCase()) {
+                case 'direct': return '#10b981';
+                case 'inverse': return '#ef4444';
+                case 'neutral': return '#f59e0b';
+                default: return '#64748b';
+            }
+        }
+
+        function getDirectionIcon(direction) {
+            switch (direction?.toLowerCase()) {
+                case 'direct': return '↑';
+                case 'inverse': return '↓';
+                case 'neutral': return '↔';
+                default: return '?';
+            }
+        }
+
+        async function testMetadata(code) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading metadata...</div>';
+
+            try {
+                const response = await fetch(`http://localhost:6001/api/sro/metadata/${code}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const metadata = await response.json();
+
+                const directionColor = getDirectionColor(metadata.Direction);
+                const directionIcon = getDirectionIcon(metadata.Direction);
+
+                resultDiv.innerHTML = `
+                    <div class="metadata-card">
+                        <div class="variable-name">
+                            ${metadata.Name}
+                            <span style="background: ${directionColor}33; color: ${directionColor}; padding: 0.25rem 0.5rem; border-radius: 6px; font-size: 0.8rem; margin-left: 0.5rem;">
+                                ${metadata.Code}
+                            </span>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="label"><i class="fas fa-tag"></i> Category & Dimension</div>
+                            <div class="value">${metadata.Category} (${metadata.Dimension} - ${metadata.Subdimension})</div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="label"><i class="fas fa-ruler"></i> Unit</div>
+                            <div class="value">${metadata.Unit}</div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="label"><i class="fas fa-info-circle"></i> Description</div>
+                            <div class="value">${metadata.Description}</div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="label"><i class="fas fa-chart-line"></i> Interpretation</div>
+                            <div class="value">${metadata.Interpretation}</div>
+                        </div>
+
+                        <div class="info-row" style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div class="label"><i class="fas fa-database"></i> Source</div>
+                                <div class="value">${metadata.Source}</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="label">Direction</div>
+                                <div style="color: ${directionColor}; font-size: 1.5rem; font-weight: 600;">
+                                    ${directionIcon} ${metadata.Direction}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>Error loading metadata:</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

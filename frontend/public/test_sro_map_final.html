@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRO Map Test</title>
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    <style>
+        body {
+            background: #1a1a1a;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            padding: 2rem;
+            margin: 0;
+        }
+        #sroMap {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+        .log {
+            background: #2a2a2a;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 3px solid #10b981;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>🗺️ SRO Map Test</h1>
+    <p style="color: #10b981;">Testing the SRO map rendering</p>
+
+    <div class="log" id="log"></div>
+
+    <div id="sroMap"></div>
+
+    <script>
+        const logDiv = document.getElementById('log');
+
+        function log(msg, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : '#3b82f6';
+            console.log(\`[\${timestamp}] \${msg}\`);
+            logDiv.innerHTML += \`<p style="color: \${color}; margin: 0.25rem 0;">[\${timestamp}] \${msg}</p>\`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        const SRO_COUNTRIES = {
+            'VNM': { name: 'Vietnam', flag: '🇻🇳', color: '#3b82f6' },
+            'IDN': { name: 'Indonesia', flag: '🇮🇩', color: '#10b981' },
+            'MYS': { name: 'Malaysia', flag: '🇲🇾', color: '#f59e0b' }
+        };
+
+        async function initMap() {
+            log('Starting map initialization...', 'info');
+
+            if (typeof Plotly === 'undefined') {
+                log('❌ Plotly not loaded!', 'error');
+                return;
+            }
+            log('✅ Plotly loaded', 'success');
+
+            const mapDiv = document.getElementById('sroMap');
+            if (!mapDiv) {
+                log('❌ Map div not found!', 'error');
+                return;
+            }
+            log('✅ Map div found', 'success');
+
+            try {
+                const data = Object.keys(SRO_COUNTRIES).map(iso3 => {
+                    const country = SRO_COUNTRIES[iso3];
+                    log(\`Creating trace for \${country.flag} \${country.name}\`, 'info');
+                    return {
+                        type: 'choropleth',
+                        locationmode: 'ISO-3',
+                        locations: [iso3],
+                        z: [1],
+                        text: [country.name],
+                        hovertemplate: \`<b>\${country.flag} \${country.name}</b><extra></extra>\`,
+                        colorscale: [[0, country.color], [1, country.color]],
+                        showscale: false,
+                        marker: {
+                            line: {
+                                color: country.color,
+                                width: 2
+                            }
+                        }
+                    };
+                });
+
+                log(\`✅ Created \${data.length} traces\`, 'success');
+
+                const layout = {
+                    geo: {
+                        projection: {
+                            type: 'natural earth',
+                            scale: 2.5
+                        },
+                        showframe: false,
+                        showcoastlines: true,
+                        coastlinecolor: 'rgba(255,255,255,0.2)',
+                        showland: true,
+                        landcolor: 'rgba(30, 41, 59, 0.5)',
+                        showcountries: true,
+                        countrycolor: 'rgba(255,255,255,0.1)',
+                        bgcolor: 'rgba(0,0,0,0)',
+                        center: { lon: 110, lat: 5 }
+                    },
+                    margin: { t: 0, b: 0, l: 0, r: 0 },
+                    paper_bgcolor: 'rgba(0,0,0,0)',
+                    plot_bgcolor: 'rgba(0,0,0,0)',
+                    height: 600
+                };
+
+                log('✅ Layout configured', 'success');
+
+                const config = {
+                    responsive: true,
+                    displayModeBar: false
+                };
+
+                log('Calling Plotly.newPlot...', 'info');
+                await Plotly.newPlot('sroMap', data, layout, config);
+                log('✅✅✅ MAP CREATED!', 'success');
+
+                mapDiv.on('plotly_click', function(clickData) {
+                    const iso3 = clickData.points[0].location;
+                    const country = SRO_COUNTRIES[iso3];
+                    log(\`Clicked: \${country.flag} \${country.name}\`, 'success');
+                });
+
+            } catch (error) {
+                log('❌ Error: ' + error.message, 'error');
+                console.error(error);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            log('Page loaded, initializing...', 'info');
+            setTimeout(initMap, 500);
+        });
+    </script>
+</body>
+</html>

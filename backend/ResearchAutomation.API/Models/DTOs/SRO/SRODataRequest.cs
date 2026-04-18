@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace ResearchAutomation.API.Models.DTOs.SRO;
 
 /// <summary>
-/// Request for SRO (Structural Research Observatory) data
+/// Request for SRO (Social Reproduction Outcomes) data
 /// </summary>
 public class SRODataRequest
 {
@@ -18,7 +18,7 @@ public class SRODataRequest
     public List<string>? Countries { get; set; }
 
     /// <summary>
-    /// SRO levels to include: L1, L2, L3, L4, Sup (default: all)
+    /// SRO dimensions to include: D1, D2, D3, D4, Sup (default: all)
     /// </summary>
     public List<string>? Levels { get; set; }
 

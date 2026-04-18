@@ -409,6 +409,14 @@ class AnalysisSession {
     }
 
     /**
+     * Get all session data
+     * @returns {object} All interactions
+     */
+    getSessionData() {
+        return this.interactions;
+    }
+
+    /**
      * Clear session data
      */
     clearSession() {

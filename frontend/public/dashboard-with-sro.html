@@ -681,7 +681,7 @@
             <h1 class="header-title">DEPENDENCY LAB</h1>
             <div class="api-badge">
                 <div class="status-dot"></div>
-                <span>MACRODATABASE V9 Ready</span>
+                <span>MACRODATABASE V10 Ready</span>
             </div>
         </div>
     </div>
@@ -702,6 +702,9 @@
                 </button>
                 <button class="nav-tab" onclick="switchTab('sro-analysis')">
                     <i class="fas fa-microscope"></i> SRO Observatory
+                </button>
+                <button class="nav-tab" onclick="switchTab('sdi-components')">
+                    <i class="fas fa-heartbeat"></i> Social Reproduction Outcomes
                 </button>
                 <button class="nav-tab" onclick="switchTab('reports')">
                     <i class="fas fa-robot"></i> AI Reports
@@ -1062,7 +1065,7 @@
                         <i class="fas fa-chart-bar"></i>
                     </div>
                     <div>
-                        <h2 class="card-title">Descriptive Statistics - MACRODATABASE V9</h2>
+                        <h2 class="card-title">Descriptive Statistics - MACRODATABASE V10</h2>
                         <p class="card-description">85 variables available for 42 countries (1980-2023)</p>
                     </div>
                 </div>
@@ -1835,7 +1838,7 @@
                     </div>
                     <div>
                         <h2 class="card-title">Econometric Analysis - OLS Regression</h2>
-                        <p class="card-description">Ordinary Least Squares estimation on MACRODATABASE V9</p>
+                        <p class="card-description">Ordinary Least Squares estimation on MACRODATABASE V10</p>
                     </div>
                 </div>
 
@@ -2142,7 +2145,7 @@
                             <select class="form-select" name="dataSource" id="dataSource" required>
                                 <option value="baci">BACI Trade Data (HS92)</option>
                                 <option value="comtrade">UN Comtrade</option>
-                                <option value="macrodata">MACRODATABASE V9</option>
+                                <option value="macrodata">MACRODATABASE V10</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -2897,6 +2900,672 @@
             </div>
         </div>
 
+        <!-- SDI-SMC-SRO Integration Tab -->
+        <div id="sdi-components-tab" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div>
+                        <h2 class="card-title">SDI-SMC-SRO Integration</h2>
+                        <p class="card-description">Explore the dynamic relationships between Structural Dependency (SDI), State Material Capacity (SMC), and Social Reproduction Outcomes (SRO)</p>
+                    </div>
+                </div>
+
+                <!-- Methodology Description -->
+                <div class="alert" style="background-color: rgba(139, 92, 246, 0.1); border-left: 4px solid #8b5cf6; padding: 1.5rem; margin-bottom: 2rem;">
+                    <h3 style="margin: 0 0 1rem 0; color: #8b5cf6; font-size: 1.1rem;">
+                        <i class="fas fa-info-circle"></i> Analytical Framework
+                    </h3>
+                    <p style="margin: 0 0 0.5rem 0; font-size: 0.95rem; line-height: 1.6;">
+                        This module analyzes the <strong>triadic interaction</strong> between structural constraints (SDI), state agency (SMC), and developmental outcomes (SRO).
+                        Through phase diagrams, 3D visualizations, and temporal trajectories, you can identify patterns of structural transformation, state-led development paths, and the material conditions that emerge from their interaction.
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem; margin: 1rem 0;">
+                        <div style="padding: 0.75rem; background: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444; border-radius: 4px;">
+                            <h4 style="color: #ef4444; font-size: 0.9rem; margin: 0 0 0.25rem 0;"><i class="fas fa-chart-scatter"></i> Phase Diagrams</h4>
+                            <p style="font-size: 0.8rem; color: #94a3b8; margin: 0;">SDI vs SMC with SRO encoding temporal trajectories</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: rgba(245, 158, 11, 0.05); border-left: 3px solid #f59e0b; border-radius: 4px;">
+                            <h4 style="color: #f59e0b; font-size: 0.9rem; margin: 0 0 0.25rem 0;"><i class="fas fa-cube"></i> 3D Visualization</h4>
+                            <p style="font-size: 0.8rem; color: #94a3b8; margin: 0;">Interactive exploration of the SDI-SMC-SRO space</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: rgba(59, 130, 246, 0.05); border-left: 3px solid #3b82f6; border-radius: 4px;">
+                            <h4 style="color: #3b82f6; font-size: 0.9rem; margin: 0 0 0.25rem 0;"><i class="fas fa-route"></i> Temporal Trajectories</h4>
+                            <p style="font-size: 0.8rem; color: #94a3b8; margin: 0;">Track developmental paths over time (1995-2023)</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: rgba(139, 92, 246, 0.05); border-left: 3px solid #8b5cf6; border-radius: 4px;">
+                            <h4 style="color: #8b5cf6; font-size: 0.9rem; margin: 0 0 0.25rem 0;"><i class="fas fa-th"></i> Correlation Matrix</h4>
+                            <p style="font-size: 0.8rem; color: #94a3b8; margin: 0;">Cross-dimensional statistical relationships</p>
+                        </div>
+                    </div>
+
+                    <p style="margin: 1rem 0 0 0; font-size: 0.9rem; font-style: italic; color: #64748b;">
+                        <strong>Interactive Analysis:</strong> Select countries and time periods to analyze structural positions, development trajectories, and the mediating role of state capacity.
+                    </p>
+                </div>
+
+                <!-- Filters Section -->
+                <div style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.05) 0%, rgba(244, 63, 94, 0.05) 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(236, 72, 153, 0.2);">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <label for="componentYear" style="display: block; margin-bottom: 0.5rem; color: #ec4899; font-weight: 600;">
+                                <i class="fas fa-calendar"></i> Year
+                            </label>
+                            <select id="componentYear" class="form-select" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(236, 72, 153, 0.3);">
+                                <option value="2023" selected>2023 (Latest)</option>
+                                <option value="2022">2022</option>
+                                <option value="2021">2021</option>
+                                <option value="2020">2020</option>
+                                <option value="2019">2019</option>
+                                <option value="2018">2018</option>
+                                <option value="2017">2017</option>
+                                <option value="2016">2016</option>
+                                <option value="2015">2015</option>
+                                <option value="2014">2014</option>
+                                <option value="2013">2013</option>
+                                <option value="2012">2012</option>
+                                <option value="2011">2011</option>
+                                <option value="2010">2010</option>
+                                <option value="2009">2009</option>
+                                <option value="2008">2008</option>
+                                <option value="2007">2007</option>
+                                <option value="2006">2006</option>
+                                <option value="2005">2005</option>
+                                <option value="2004">2004</option>
+                                <option value="2003">2003</option>
+                                <option value="2002">2002</option>
+                                <option value="2001">2001</option>
+                                <option value="2000">2000</option>
+                                <option value="1999">1999</option>
+                                <option value="1998">1998</option>
+                                <option value="1997">1997</option>
+                                <option value="1996">1996</option>
+                                <option value="1995">1995</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="componentRegion" style="display: block; margin-bottom: 0.5rem; color: #ec4899; font-weight: 600;">
+                                <i class="fas fa-globe"></i> Region
+                            </label>
+                            <select id="componentRegion" class="form-select" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(236, 72, 153, 0.3);">
+                                <option value="all">All Regions</option>
+                                <option value="latam">Latin America</option>
+                                <option value="asia">Asia</option>
+                                <option value="developed">Developed Countries</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="loadSROAnalysis()" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%); border: none; margin-top: 1rem;">
+                        <i class="fas fa-chart-line"></i> Load SRO Analysis
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="sroLoading" style="display: none; text-align: center; padding: 3rem;">
+                    <div class="spinner" style="margin: 0 auto 1rem auto;"></div>
+                    <p style="color: #94a3b8;">Loading Social Reproduction Outcomes data...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="sroError" style="display: none; padding: 2rem; background: rgba(239, 68, 68, 0.1); border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.3);">
+                    <p style="color: #ef4444; margin: 0;"><i class="fas fa-exclamation-triangle"></i> <span id="sroErrorMessage"></span></p>
+                </div>
+
+                <!-- Results will be populated here -->
+                <div id="sroResults" style="display: none;"></div>
+
+                <div id="sdiComponentsResults" style="display: none; margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem;">SDI Components Results</h3>
+
+                    <div class="stats-grid" style="margin-bottom: 2rem;">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Countries</div>
+                                <div class="stat-value" id="componentsCountriesCount">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Components</div>
+                                <div class="stat-value" id="componentsAvailable">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Mean Value</div>
+                                <div class="stat-value" id="componentsMean">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-arrows-alt-v"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Range</div>
+                                <div class="stat-value" id="componentsRange">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Choropleth Map -->
+                    <div class="chart-container" style="margin-bottom: 2rem;">
+                        <h4 style="margin-bottom: 1rem;">
+                            <i class="fas fa-map"></i> Geographic Distribution
+                        </h4>
+                        <div id="componentsChoropleth" style="min-height: 500px;"></div>
+                    </div>
+
+                    <!-- Ranking Bar Chart -->
+                    <div class="chart-container" style="margin-bottom: 2rem;">
+                        <h4 style="margin-bottom: 1rem;">
+                            <i class="fas fa-chart-bar"></i> Country Rankings (Top 15)
+                        </h4>
+                        <div id="componentsRanking" style="min-height: 400px;"></div>
+                    </div>
+
+                    <!-- Component Comparison Matrix -->
+                    <div class="chart-container">
+                        <h4 style="margin-bottom: 1rem;">
+                            <i class="fas fa-th"></i> All Components Comparison
+                        </h4>
+                        <div id="componentsMatrix" style="min-height: 600px;"></div>
+                    </div>
+
+                    <!-- Sub-Components Expandable Panel -->
+                    <div id="subComponentsPanel" class="chart-container" style="margin-top: 2rem; display: none;">
+                        <div style="border: 2px solid #3b82f6; border-radius: 8px; overflow: hidden;">
+                            <button id="subComponentsToggle" onclick="toggleSubComponents()"
+                                    style="width: 100%; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%);
+                                           border: none; padding: 1.5rem; cursor: pointer; text-align: left; display: flex;
+                                           justify-content: space-between; align-items: center; transition: all 0.3s ease;">
+                                <span style="font-size: 1.1rem; font-weight: 600; color: #3b82f6;">
+                                    <i class="fas fa-layer-group"></i>
+                                    <span id="subComponentsTitle">Sub-Components</span>
+                                </span>
+                                <i id="subComponentsChevron" class="fas fa-chevron-down" style="color: #3b82f6; transition: transform 0.3s ease;"></i>
+                            </button>
+
+                            <div id="subComponentsContent" style="max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out; background: rgba(59, 130, 246, 0.05);">
+                                <div style="padding: 2rem;">
+                                    <!-- Sub-components description -->
+                                    <div class="alert" style="background-color: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 1rem; margin-bottom: 2rem;">
+                                        <p id="subComponentsDescription" style="margin: 0; font-size: 0.95rem;"></p>
+                                    </div>
+
+                                    <!-- Sub-components heatmap -->
+                                    <div class="chart-container" style="margin-bottom: 2rem;">
+                                        <h4 style="margin-bottom: 1rem; color: #3b82f6;">
+                                            <i class="fas fa-th"></i> <span id="subComponentsHeatmapTitle">Sub-Components by Country</span>
+                                        </h4>
+                                        <div id="subComponentsHeatmap" style="min-height: 500px;"></div>
+                                    </div>
+
+                                    <!-- Sub-components list with individual rankings -->
+                                    <div class="chart-container">
+                                        <h4 style="margin-bottom: 1rem; color: #3b82f6;">
+                                            <i class="fas fa-list-ol"></i> Individual Sub-Component Rankings
+                                        </h4>
+                                        <div id="subComponentsList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group" style="margin-top: 2rem;">
+                        <button class="btn btn-primary" onclick="downloadComponentsData()">
+                            <i class="fas fa-download"></i> Download Data (CSV)
+                        </button>
+                        <button class="btn btn-primary" onclick="downloadChart('componentsChoropleth')">
+                            <i class="fas fa-image"></i> Download Map
+                        </button>
+                        <button class="btn btn-primary" onclick="downloadChart('componentsRanking')">
+                            <i class="fas fa-chart-bar"></i> Download Chart
+                        </button>
+                    </div>
+
+                    <!-- Currency Hierarchy Panel (shown when FD or FD_adj_v2 is selected) -->
+                    <div id="currencyHierarchyPanel" style="display: none; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%); border-radius: 12px; border: 2px solid #f59e0b;">
+                        <h3 style="margin-bottom: 1.5rem; color: #f59e0b;">
+                            <i class="fas fa-coins"></i> Currency Hierarchy Analysis
+                            <span style="font-size: 0.9rem; color: #d97706; font-weight: normal;"> - Modulates Financial Dependency</span>
+                        </h3>
+
+                        <div class="alert" style="background-color: rgba(245, 158, 11, 0.1); border-left: 4px solid #f59e0b; padding: 1rem; margin-bottom: 2rem;">
+                            <p style="margin: 0; font-size: 0.95rem;">
+                                <strong>Methodology:</strong> FD_adj_v2 adjusts financial dependency by position in the global monetary hierarchy.
+                                Countries with higher currency hierarchy (USD, EUR) experience lower effective financial dependency despite capital flows.
+                            </p>
+                        </div>
+
+                        <!-- CH Components Heatmap -->
+                        <div class="chart-container" style="margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 1rem; color: #d97706;">
+                                <i class="fas fa-th"></i> Currency Hierarchy Components (Top 20 Countries)
+                            </h4>
+                            <div id="chComponentsHeatmap" style="min-height: 500px;"></div>
+                        </div>
+
+                        <!-- CH vs FD Scatter -->
+                        <div class="chart-container" style="margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 1rem; color: #d97706;">
+                                <i class="fas fa-chart-scatter"></i> CH Index vs FD Adjusted Relationship
+                            </h4>
+                            <div id="chVsFdScatter" style="min-height: 450px;"></div>
+                        </div>
+
+                        <!-- CH Rankings -->
+                        <div class="chart-container">
+                            <h4 style="margin-bottom: 1rem; color: #d97706;">
+                                <i class="fas fa-trophy"></i> Currency Hierarchy Rankings
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5 style="color: #10b981; margin-bottom: 1rem;">Top 10 - Highest CH</h5>
+                                    <div id="chTopRankings" style="min-height: 350px;"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 style="color: #ef4444; margin-bottom: 1rem;">Bottom 10 - Lowest CH</h5>
+                                    <div id="chBottomRankings" style="min-height: 350px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Reproduction Panel (shown when DD or DD_adj_v2 is selected) -->
+                    <div id="socialReproductionPanel" style="display: none; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%); border-radius: 12px; border: 2px solid #10b981;">
+                        <h3 style="margin-bottom: 1.5rem; color: #10b981;">
+                            <i class="fas fa-heartbeat"></i> Social Reproduction Analysis
+                            <span style="font-size: 0.9rem; color: #059669; font-weight: normal;"> - Modulates Distributive Dependency</span>
+                        </h3>
+
+                        <div class="alert" style="background-color: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 1rem; margin-bottom: 2rem;">
+                            <p style="margin: 0; font-size: 0.95rem;">
+                                <strong>Methodology:</strong> DD_adj_v2 adjusts distributive dependency by social reproduction capacity.
+                                Countries with higher ESR can sustain greater surplus extraction, while low ESR amplifies distributive dependency impacts.
+                            </p>
+                        </div>
+
+                        <!-- ESR Components Heatmap -->
+                        <div class="chart-container" style="margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 1rem; color: #059669;">
+                                <i class="fas fa-th"></i> Social Reproduction Components (Top 20 Countries)
+                            </h4>
+                            <div id="esrComponentsHeatmap" style="min-height: 550px;"></div>
+                        </div>
+
+                        <!-- ESR vs DD Scatter -->
+                        <div class="chart-container" style="margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 1rem; color: #059669;">
+                                <i class="fas fa-chart-scatter"></i> ESR v2 vs DD Adjusted Relationship
+                            </h4>
+                            <div id="esrVsDdScatter" style="min-height: 450px;"></div>
+                        </div>
+
+                        <!-- ESR Rankings -->
+                        <div class="chart-container">
+                            <h4 style="margin-bottom: 1rem; color: #059669;">
+                                <i class="fas fa-trophy"></i> Social Reproduction Rankings
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5 style="color: #10b981; margin-bottom: 1rem;">Top 10 - Highest ESR</h5>
+                                    <div id="esrTopRankings" style="min-height: 350px;"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 style="color: #ef4444; margin-bottom: 1rem;">Bottom 10 - Lowest ESR</h5>
+                                    <div id="esrBottomRankings" style="min-height: 350px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SMC Analysis Tab -->
+        <div id="smc-analysis-tab" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div>
+                        <h2 class="card-title">State Mediating Capacity (SMC) Analysis</h2>
+                        <p class="card-description">Institutional capacity to mediate dependency relationships (1995-2023)</p>
+                    </div>
+                </div>
+
+                <!-- Methodology Description -->
+                <div class="alert" style="background-color: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 1.5rem; margin-bottom: 2rem;">
+                    <h3 style="margin: 0 0 1rem 0; color: #3b82f6; font-size: 1.1rem;">
+                        <i class="fas fa-info-circle"></i> Theoretical Framework
+                    </h3>
+                    <p style="margin: 0 0 0.5rem 0; font-size: 0.95rem; line-height: 1.6;">
+                        <strong>State Mediating Capacity (SMC)</strong> measures the institutional capacity of states to mediate, regulate, and transform dependency relationships.
+                        Unlike traditional state capacity metrics that focus solely on extractive or coercive power, SMC emphasizes the state's ability to:
+                    </p>
+                    <ul style="margin: 0.5rem 0 0 1.5rem; font-size: 0.95rem; line-height: 1.6;">
+                        <li>Maintain productive capacity through industrialization (Manufacturing Value Added)</li>
+                        <li>Direct public investment strategically (Public Gross Fixed Capital Formation)</li>
+                        <li>Regulate capital flows and foreign investment (Capital Account Policy, FDI Regulation)</li>
+                        <li>Exercise monetary sovereignty and central bank autonomy</li>
+                    </ul>
+                    <p style="margin: 1rem 0 0 0; font-size: 0.9rem; font-style: italic; color: #64748b;">
+                        Higher SMC indicates greater institutional capacity to navigate and potentially reduce structural dependency.
+                    </p>
+                </div>
+
+                <!-- Filters Section -->
+                <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(37, 99, 235, 0.05) 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(59, 130, 246, 0.2);">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <label for="smcYear" style="display: block; margin-bottom: 0.5rem; color: #3b82f6; font-weight: 600;">
+                                <i class="fas fa-calendar"></i> Year
+                            </label>
+                            <select id="smcYear" class="form-select" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(59, 130, 246, 0.3);">
+                                <!-- Years will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div>
+                            <label for="smcRegion" style="display: block; margin-bottom: 0.5rem; color: #3b82f6; font-weight: 600;">
+                                <i class="fas fa-globe"></i> Region
+                            </label>
+                            <select id="smcRegion" class="form-select" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(59, 130, 246, 0.3);">
+                                <option value="all">All Regions</option>
+                                <option value="latam">Latin America</option>
+                                <option value="asia">Asia</option>
+                                <option value="developed">Developed</option>
+                                <option value="emerging">Emerging Markets</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="loadSMCAnalysis()" class="btn-primary" style="width: 100%; padding: 0.75rem; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer;">
+                        <i class="fas fa-chart-line"></i> Analyze SMC Components
+                    </button>
+                </div>
+
+                <!-- Results Container -->
+                <div id="smcResults" style="display: none;">
+                    <!-- Summary Stats -->
+                    <div id="smcSummary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                        <!-- Stats cards will be populated by JavaScript -->
+                    </div>
+
+                    <!-- deck.gl World Map -->
+                    <div class="chart-container" style="margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: #3b82f6;">
+                            <i class="fas fa-map"></i> SMC Index - Global Distribution
+                        </h3>
+                        <div class="map-container" style="position: relative;">
+                            <div id="smcMap" style="width: 100%; height: 600px; border-radius: 8px;"></div>
+                            <button onclick="downloadSMCMap()" class="btn btn-primary" style="
+                                position: absolute;
+                                top: 20px;
+                                right: 20px;
+                                z-index: 1000;
+                                padding: 0.5rem 1rem;
+                                background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+                                border: none;
+                                border-radius: 8px;
+                                color: white;
+                                font-size: 0.9rem;
+                                font-weight: 600;
+                                cursor: pointer;
+                                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+                                transition: all 0.3s ease;
+                            " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                                <i class="fas fa-download"></i> Download Map
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visualization Type Selector -->
+                    <div style="margin: 1.5rem 0; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary" id="showSMCRankingBtn" onclick="showSMCVisualization('ranking')" style="flex: 0 1 auto;">
+                            <i class="fas fa-chart-bar"></i> Country Ranking
+                        </button>
+                        <button class="btn" id="showSMCTimelineBtn" onclick="showSMCVisualization('timeline')" style="flex: 0 1 auto; background: rgba(255,255,255,0.1);">
+                            <i class="fas fa-chart-line"></i> Temporal Evolution
+                        </button>
+                        <button class="btn" id="showSMCDistributionBtn" onclick="showSMCVisualization('distribution')" style="flex: 0 1 auto; background: rgba(255,255,255,0.1);">
+                            <i class="fas fa-chart-area"></i> Distribution Analysis
+                        </button>
+                        <button class="btn" id="showSMCComponentsBtn" onclick="showSMCVisualization('components')" style="flex: 0 1 auto; background: rgba(255,255,255,0.1);">
+                            <i class="fas fa-layer-group"></i> Component Breakdown
+                        </button>
+                    </div>
+
+                    <!-- Ranking Visualization -->
+                    <div class="map-container" id="smcRankingContainer">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div class="chart-container">
+                                <h3 style="margin-bottom: 1rem; color: #10b981;">
+                                    <i class="fas fa-trophy"></i> Top 15 Countries (Highest State Capacity)
+                                </h3>
+                                <div id="smcTop10" style="min-height: 500px;"></div>
+                            </div>
+                            <div class="chart-container">
+                                <h3 style="margin-bottom: 1rem; color: #ef4444;">
+                                    <i class="fas fa-arrow-down"></i> Bottom 15 Countries (Lowest State Capacity)
+                                </h3>
+                                <div id="smcBottom10" style="min-height: 500px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Visualization -->
+                    <div class="map-container" id="smcTimelineContainer" style="display: none;">
+                        <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                            <h4 style="margin-bottom: 1rem; color: #3b82f6;">
+                                <i class="fas fa-filter"></i> Select Countries for Temporal Analysis
+                            </h4>
+
+                            <!-- Region Filter -->
+                            <div style="margin-bottom: 1rem;">
+                                <label class="form-label" style="display: block; margin-bottom: 0.5rem;">
+                                    Filter by Region
+                                </label>
+                                <select id="smcTimelineRegionFilter" onchange="filterSMCTimelineCountriesByRegion()" style="
+                                    width: 100%;
+                                    background: rgba(0,0,0,0.3);
+                                    color: #ffffff;
+                                    border: 1px solid rgba(59, 130, 246, 0.3);
+                                    border-radius: 6px;
+                                    padding: 0.75rem;
+                                    font-family: 'Inter', sans-serif;
+                                    font-size: 0.95rem;
+                                ">
+                                    <option value="all">All Countries</option>
+                                    <option value="latam">Latin America</option>
+                                    <option value="asia">Asia & Emerging Markets</option>
+                                    <option value="developed">Developed Countries</option>
+                                </select>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end;">
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                        <label class="form-label">
+                                            Countries (<span id="selectedSMCCountCount">0</span> selected)
+                                        </label>
+                                        <button onclick="clearSMCTimelineSelection()" class="btn" style="
+                                            padding: 0.25rem 0.75rem;
+                                            font-size: 0.85rem;
+                                            background: rgba(239, 68, 68, 0.2);
+                                            border: 1px solid rgba(239, 68, 68, 0.3);
+                                        ">
+                                            <i class="fas fa-times"></i> Clear
+                                        </button>
+                                    </div>
+                                    <select id="smcTimelineCountrySelect" multiple style="
+                                        width: 100%;
+                                        min-height: 150px;
+                                        background: rgba(0,0,0,0.3);
+                                        color: #ffffff;
+                                        border: 1px solid rgba(59, 130, 246, 0.3);
+                                        border-radius: 6px;
+                                        padding: 0.5rem;
+                                        font-family: 'Inter', sans-serif;
+                                    " onchange="updateSelectedSMCCountCount()">
+                                        <!-- Options will be populated dynamically -->
+                                    </select>
+                                    <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #94a3b8;">
+                                        <i class="fas fa-info-circle"></i> Hold Ctrl/Cmd to select multiple countries (max 10)
+                                    </p>
+                                </div>
+                                <button class="btn btn-primary" onclick="updateSMCTimelineChart()" style="height: fit-content;">
+                                    <i class="fas fa-chart-line"></i> Generate Timeline
+                                </button>
+                            </div>
+                        </div>
+                        <div id="smcTimeline" style="width: 100%; min-height: 500px;"></div>
+                    </div>
+
+                    <!-- Distribution Visualization -->
+                    <div class="map-container" id="smcDistributionContainer" style="display: none;">
+                        <!-- SMC Components Heatmap -->
+                        <div class="chart-container" style="margin-bottom: 2rem;">
+                            <h3 style="margin-bottom: 1rem; color: #3b82f6;">
+                                <i class="fas fa-th"></i> SMC Components Heatmap
+                            </h3>
+                            <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1rem; line-height: 1.6;">
+                                <i class="fas fa-info-circle" style="color: #3b82f6;"></i>
+                                Comprehensive analysis of SMC components across top 15 countries.
+                                Each cell shows the value with darker blue indicating higher state capacity.
+                                <strong style="color: #60a5fa;">Higher values = Greater institutional capacity</strong>
+                            </p>
+                            <div id="smcHeatmap" style="min-height: 600px;"></div>
+                        </div>
+
+                        <!-- SMC vs SDI Scatter Plot -->
+                        <div class="chart-container">
+                            <h3 style="margin-bottom: 1rem; color: #3b82f6;">
+                                <i class="fas fa-chart-scatter"></i> SMC vs SDI v2.0 - Relationship Analysis
+                            </h3>
+                            <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 1rem;">
+                                Exploring the relationship between State Mediating Capacity and overall dependency levels.
+                                <strong style="color: #60a5fa;">Hypothesis:</strong> Higher state capacity may moderate dependency relationships.
+                            </p>
+                            <div id="smcVsSdiScatter" style="min-height: 500px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Components Visualization -->
+                    <div class="map-container" id="smcComponentsContainer" style="display: none;">
+                        <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                            <h4 style="margin-bottom: 1rem; color: #3b82f6;">
+                                <i class="fas fa-layer-group"></i> SMC Component Analysis
+                            </h4>
+                            <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 0;">
+                                Explore how the 6 SMC components contribute to the overall State Mediating Capacity Index.
+                                Select countries to compare their component profiles.
+                            </p>
+                        </div>
+
+                        <!-- Component Info Panel (dynamic) -->
+                        <div id="smcComponentInfo" style="margin-bottom: 1.5rem;"></div>
+
+                        <!-- Country Selector for Components -->
+                        <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                            <h5 style="margin-bottom: 1rem; color: #3b82f6;">
+                                <i class="fas fa-users"></i> Select Countries to Compare
+                            </h5>
+                            <div style="display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end;">
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                        <label class="form-label">
+                                            Countries (<span id="selectedSMCComponentCountCount">0</span> selected)
+                                        </label>
+                                        <div style="display: flex; gap: 0.5rem;">
+                                            <button onclick="selectAllSMCComponentCountries()" class="btn" style="
+                                                padding: 0.25rem 0.75rem;
+                                                font-size: 0.85rem;
+                                                background: rgba(59, 130, 246, 0.2);
+                                                border: 1px solid rgba(59, 130, 246, 0.3);
+                                            ">
+                                                <i class="fas fa-check-double"></i> Select All
+                                            </button>
+                                            <button onclick="clearSMCComponentSelection()" class="btn" style="
+                                                padding: 0.25rem 0.75rem;
+                                                font-size: 0.85rem;
+                                                background: rgba(239, 68, 68, 0.2);
+                                                border: 1px solid rgba(239, 68, 68, 0.3);
+                                            ">
+                                                <i class="fas fa-times"></i> Clear
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <select id="smcComponentCountrySelect" multiple style="
+                                        width: 100%;
+                                        min-height: 120px;
+                                        background: rgba(0,0,0,0.3);
+                                        color: #ffffff;
+                                        border: 1px solid rgba(59, 130, 246, 0.3);
+                                        border-radius: 6px;
+                                        padding: 0.5rem;
+                                        font-family: 'Inter', sans-serif;
+                                    " onchange="updateSelectedSMCComponentCountCount()">
+                                        <!-- Options will be populated dynamically -->
+                                    </select>
+                                    <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #94a3b8;">
+                                        <i class="fas fa-info-circle"></i> Hold Ctrl/Cmd to select multiple countries (max 10 for radar, unlimited for stacked bar)
+                                    </p>
+                                </div>
+                                <button class="btn btn-primary" onclick="updateSMCComponentCharts()" style="height: fit-content;">
+                                    <i class="fas fa-sync-alt"></i> Update Charts
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Radar Chart -->
+                        <div class="chart-container" style="margin-bottom: 2rem;">
+                            <h3 style="margin-bottom: 1rem; color: #3b82f6;">
+                                <i class="fas fa-chart-radar"></i> SMC Component Profiles - Radar Comparison
+                            </h3>
+                            <div id="smcComponentRadar" style="min-height: 600px;"></div>
+                        </div>
+
+                        <!-- Stacked Bar Chart -->
+                        <div class="chart-container">
+                            <h3 style="margin-bottom: 1rem; color: #3b82f6;">
+                                <i class="fas fa-chart-bar"></i> Component Contribution to SMC Index
+                            </h3>
+                            <div id="smcComponentStacked" style="min-height: 600px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="smcLoading" style="display: none; text-align: center; padding: 3rem;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: #3b82f6;"></i>
+                    <p style="margin-top: 1rem; color: #64748b;">Loading SMC data...</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="smcError" style="display: none; padding: 1.5rem; background-color: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444; border-radius: 8px;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: #ef4444;">
+                        <i class="fas fa-exclamation-triangle"></i> Error Loading Data
+                    </h4>
+                    <p id="smcErrorMessage" style="margin: 0; color: #64748b;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Reports Tab -->
 <div id="sro-analysis-tab" class="tab-content">
     <div class="glass-card">
         <div class="card-header">
@@ -2917,11 +3586,10 @@
                 <strong>Social Reproduction Outcomes (SRO)</strong> measures the concrete material conditions of life that result from the interaction between structural constraints (SDI) and state agency (SMC). The framework organizes developmental outcomes into a hierarchical logic reflecting the material sequence through which dependency constrains human development:
             </p>
             <ul style="margin: 0.5rem 0 0 1.5rem; font-size: 0.95rem; line-height: 1.6;">
-                <li><strong>D1 - Material Foundations:</strong> Health systems, food sovereignty, water & sanitation</li>
-                <li><strong>D2 - Transformation Capacity:</strong> Energy infrastructure, transport systems, digital connectivity</li>
-                <li><strong>D3 - Human Capital:</strong> Education, innovation, demographic structure</li>
-                <li><strong>D4 - Social Cohesion:</strong> Inequality, labor markets, urbanization</li>
-                <li><strong>Supplementary Indicators:</strong> Environmental sustainability, gender equality, migration</li>
+                <li><strong>D1 - Material Foundations:</strong> Health systems, food sovereignty, water & sanitation — the basic material conditions necessary for life and social reproduction</li>
+                <li><strong>D2 - Transformation Capacity:</strong> Energy infrastructure, transport systems, digital connectivity — the infrastructural capacity for economic transformation</li>
+                <li><strong>D3 - Human Capital:</strong> Education, innovation, demographic structure — the development of human capabilities and knowledge systems</li>
+                <li><strong>D4 - Social Cohesion & Sustainability:</strong> Inequality, labor markets, urbanization, environmental sustainability, gender equality, migration — the quality of social integration, distributional outcomes, and long-term sustainability</li>
             </ul>
             <p style="margin: 1rem 0 0 0; font-size: 0.9rem; font-style: italic; color: #64748b;">
                 Currently available for 3 countries: Vietnam, Indonesia, and Malaysia (1960-2024).
@@ -2989,17 +3657,17 @@
                 </h3>
 
                 <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
-                    <button class="sro-dimension-btn active" onclick="showSRODimension('L1')" data-dimension="L1" style="flex: 1; min-width: 150px; padding: 0.75rem; background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s;">
-                        <i class="fas fa-heart"></i> Material Foundations
+                    <button class="sro-dimension-btn active" onclick="showSRODimension('D1')" data-dimension="D1" style="flex: 1; min-width: 150px; padding: 0.75rem; background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-heart"></i> D1 - Material Foundations
                     </button>
-                    <button class="sro-dimension-btn" onclick="showSRODimension('L2')" data-dimension="L2" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
-                        <i class="fas fa-bolt"></i> Transformation
+                    <button class="sro-dimension-btn" onclick="showSRODimension('D2')" data-dimension="D2" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-bolt"></i> D2 - Transformation
                     </button>
-                    <button class="sro-dimension-btn" onclick="showSRODimension('L3')" data-dimension="L3" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
-                        <i class="fas fa-graduation-cap"></i> Human Capital
+                    <button class="sro-dimension-btn" onclick="showSRODimension('D3')" data-dimension="D3" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-graduation-cap"></i> D3 - Human Capital
                     </button>
-                    <button class="sro-dimension-btn" onclick="showSRODimension('L4')" data-dimension="L4" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
-                        <i class="fas fa-users"></i> Social Cohesion
+                    <button class="sro-dimension-btn" onclick="showSRODimension('D4')" data-dimension="D4" style="flex: 1; min-width: 150px; padding: 0.75rem; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-users"></i> D4 - Sustainability
                     </button>
                 </div>
 
@@ -3013,30 +3681,60 @@
                 </h3>
 
                 <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.05) 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(16, 185, 129, 0.2);">
-                    <div style="display: grid; grid-template-columns: 2fr 3fr; gap: 1rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1rem;">
                         <div>
                             <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
-                                <i class="fas fa-layer-group"></i> Dimension
+                                <i class="fas fa-layer-group"></i> 1. Dimension
                             </label>
-                            <select id="sroTimelineDimension" onchange="updateSROTimelineVariables()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
-                                <option value="L1">D1 - Material Foundations</option>
-                                <option value="L2">D2 - Transformation Capacity</option>
-                                <option value="L3">D3 - Human Capital</option>
-                                <option value="L4">D4 - Social Cohesion</option>
-                                <option value="Sup">Supplementary Indicators</option>
+                            <select id="sroTimelineDimension" onchange="updateSROTimelineCategories()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                                <option value="D1">D1 - Material Foundations</option>
+                                <option value="D2">D2 - Transformation Capacity</option>
+                                <option value="D3">D3 - Human Capital</option>
+                                <option value="D4">D4 - Social Cohesion & Sustainability</option>
                             </select>
                         </div>
                         <div>
                             <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
-                                <i class="fas fa-chart-line"></i> Variables (select multiple)
+                                <i class="fas fa-tags"></i> 2. Category
+                            </label>
+                            <select id="sroTimelineCategory" onchange="updateSROTimelineVariables()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
+                                <i class="fas fa-chart-line"></i> 3. Variables (select multiple)
                             </label>
                             <select id="sroTimelineVariables" multiple onchange="loadSROTimeline()" style="width: 100%; min-height: 100px; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
                             </select>
                         </div>
                     </div>
-                    <p style="margin: 0.75rem 0 0 0; font-size: 0.85rem; color: #64748b; font-style: italic;">
-                        <i class="fas fa-info-circle"></i> Hold Ctrl/Cmd to select multiple variables for comparison
-                    </p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem;">
+                        <p style="margin: 0; font-size: 0.85rem; color: #64748b; font-style: italic;">
+                            <i class="fas fa-info-circle"></i> Hold Ctrl/Cmd to select multiple variables
+                        </p>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <label style="color: #64748b; font-size: 0.85rem; margin: 0;">
+                                <i class="fas fa-globe"></i> Compare with:
+                            </label>
+                            <label style="color: #cbd5e1; font-size: 0.85rem; display: flex; align-items: center; gap: 0.25rem;">
+                                <input type="checkbox" id="compareVNM" value="VNM" onchange="loadSROTimeline()" style="margin: 0;">
+                                🇻🇳
+                            </label>
+                            <label style="color: #cbd5e1; font-size: 0.85rem; display: flex; align-items: center; gap: 0.25rem;">
+                                <input type="checkbox" id="compareIDN" value="IDN" onchange="loadSROTimeline()" style="margin: 0;">
+                                🇮🇩
+                            </label>
+                            <label style="color: #cbd5e1; font-size: 0.85rem; display: flex; align-items: center; gap: 0.25rem;">
+                                <input type="checkbox" id="compareMYS" value="MYS" onchange="loadSROTimeline()" style="margin: 0;">
+                                🇲🇾
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Variable Metadata Panel -->
+                <div id="sroVariableMetadata" style="display: none; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(99, 102, 241, 0.05) 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(59, 130, 246, 0.3);">
                 </div>
 
                 <div id="sroTimelineChart" style="width: 100%; min-height: 500px;">
@@ -3045,12 +3743,23 @@
                         <p>Select variables above to view time series data</p>
                     </div>
                 </div>
+
+                <!-- Statistical Summary Panel -->
+                <div id="sroTimelineStats" style="display: none; margin-top: 1.5rem;">
+                </div>
             </div>
 
             <div class="map-container" style="margin-top: 2rem;">
                 <h3 style="margin-bottom: 1rem; color: #10b981;">
                     <i class="fas fa-balance-scale"></i> Compare Countries
                 </h3>
+                <div style="background: rgba(59, 130, 246, 0.1); border-left: 3px solid #3b82f6; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem;">
+                    <p style="margin: 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                        <i class="fas fa-info-circle" style="color: #3b82f6;"></i>
+                        <strong>How to interpret:</strong> Shows normalized indices (0-1 scale) where higher values indicate better performance.
+                        For "All Dimensions" you'll see all 4 dimensions. For a specific dimension, you'll see only that dimension's index.
+                    </p>
+                </div>
                 <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.05) 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(16, 185, 129, 0.2);">
                     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                         <div>
@@ -3068,11 +3777,10 @@
                             <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">Dimension</label>
                             <select id="sroCompareDimension" onchange="loadSROComparison()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
                                 <option value="all">All Dimensions</option>
-                                <option value="L1">D1 - Material Foundations</option>
-                                <option value="L2">D2 - Transformation Capacity</option>
-                                <option value="L3">D3 - Human Capital</option>
-                                <option value="L4">D4 - Social Cohesion</option>
-                                <option value="Sup">Supplementary</option>
+                                <option value="D1">D1 - Material Foundations</option>
+                                <option value="D2">D2 - Transformation Capacity</option>
+                                <option value="D3">D3 - Human Capital</option>
+                                <option value="D4">D4 - Social Cohesion & Sustainability</option>
                             </select>
                         </div>
                         <div style="display: flex; align-items: flex-end;">
@@ -3083,163 +3791,6 @@
                     </div>
                 </div>
                 <div id="sroComparisonChart" style="width: 100%; min-height: 500px;"></div>
-            </div>
-
-            <!-- Data Completeness Analysis -->
-            <div class="panel-section" style="margin-bottom: 2rem;">
-                <h3 style="color: #10b981; font-size: 1.3rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-table"></i> Data Completeness Matrix
-                </h3>
-                <p style="color: #cbd5e1; margin-bottom: 1.5rem; line-height: 1.6;">
-                    This heatmap shows data availability across variables, countries, and time periods. Darker colors indicate better data coverage.
-                </p>
-
-                <div style="margin-bottom: 1.5rem;">
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
-                        <div>
-                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
-                                <i class="fas fa-layer-group"></i> Dimension
-                            </label>
-                            <select id="sroHeatmapDimension" onchange="loadSROCompletenessHeatmap()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
-                                <option value="L1">D1 - Material Foundations</option>
-                                <option value="L2">D2 - Transformation Capacity</option>
-                                <option value="L3">D3 - Human Capital</option>
-                                <option value="L4">D4 - Social Cohesion</option>
-                                <option value="Sup">Supplementary</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
-                                <i class="fas fa-calendar-alt"></i> Start Year
-                            </label>
-                            <input type="number" id="sroHeatmapStartYear" value="2000" min="1960" max="2024" onchange="loadSROCompletenessHeatmap()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
-                        </div>
-                        <div>
-                            <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
-                                <i class="fas fa-calendar-check"></i> End Year
-                            </label>
-                            <input type="number" id="sroHeatmapEndYear" value="2024" min="1960" max="2024" onchange="loadSROCompletenessHeatmap()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
-                        </div>
-                    </div>
-                </div>
-
-                <div id="sroCompletenessHeatmap" style="width: 100%; min-height: 600px;">
-                    <div style="text-align: center; padding: 3rem; color: #64748b;">
-                        <i class="fas fa-table" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
-                        <p>Click "Load Heatmap" to view data completeness</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Integration Analysis: SMC-SDI-SRO -->
-        <div class="map-container" style="margin-bottom: 2rem;">
-            <h3 style="margin-bottom: 1rem; color: #10b981;">
-                <i class="fas fa-project-diagram"></i> Framework Integration: SMC-SDI-SRO Relationships
-            </h3>
-            <p style="color: #cbd5e1; margin-bottom: 1.5rem; line-height: 1.6;">
-                Analyze how <strong style="color: #3b82f6;">Structural Monetary Capacity (SMC)</strong> and
-                <strong style="color: #f59e0b;">Structural Dependency (SDI)</strong> interact to shape
-                <strong style="color: #10b981;">Social Reproduction Outcomes (SRO)</strong>.
-            </p>
-
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 1.5rem;">
-                <!-- Correlation Matrix -->
-                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
-                    <h4 style="color: #8b5cf6; font-size: 1.1rem; margin-bottom: 1rem;">
-                        <i class="fas fa-th"></i> Correlation Matrix
-                    </h4>
-                    <div id="sroIntegrationCorrelation" style="width: 100%; height: 400px;"></div>
-                </div>
-
-                <!-- Scatter Plot: SMC vs SRO -->
-                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
-                    <h4 style="color: #3b82f6; font-size: 1.1rem; margin-bottom: 1rem;">
-                        <i class="fas fa-chart-scatter"></i> SMC vs SRO
-                    </h4>
-                    <div id="sroSmcScatter" style="width: 100%; height: 400px;"></div>
-                </div>
-
-                <!-- Scatter Plot: SDI vs SRO -->
-                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
-                    <h4 style="color: #f59e0b; font-size: 1.1rem; margin-bottom: 1rem;">
-                        <i class="fas fa-chart-scatter"></i> SDI vs SRO
-                    </h4>
-                    <div id="sroSdiScatter" style="width: 100%; height: 400px;"></div>
-                </div>
-
-                <!-- 3D Scatter Plot: SMC-SDI-SRO -->
-                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
-                    <h4 style="color: #ec4899; font-size: 1.1rem; margin-bottom: 1rem;">
-                        <i class="fas fa-cube"></i> 3D Integration Map
-                    </h4>
-                    <div id="sroIntegration3D" style="width: 100%; height: 400px;"></div>
-                </div>
-            </div>
-
-            <button onclick="loadSROIntegrationAnalysis()" class="btn-primary" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem;">
-                <i class="fas fa-sync"></i> Load Integration Analysis
-            </button>
-        </div>
-
-        <!-- Variable Deep Dive -->
-        <div class="map-container" style="margin-bottom: 2rem;">
-            <h3 style="margin-bottom: 1rem; color: #10b981;">
-                <i class="fas fa-search-plus"></i> Variable Deep Dive
-            </h3>
-            <p style="color: #cbd5e1; margin-bottom: 1.5rem; line-height: 1.6;">
-                Detailed analysis of individual variables across countries and time.
-            </p>
-
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
-                <div>
-                    <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
-                        <i class="fas fa-layer-group"></i> Dimension
-                    </label>
-                    <select id="sroDeepDiveDimension" onchange="updateDeepDiveVariables()" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
-                        <option value="L1">D1 - Material Foundations</option>
-                        <option value="L2">D2 - Transformation Capacity</option>
-                        <option value="L3">D3 - Human Capital</option>
-                        <option value="L4">D4 - Social Cohesion</option>
-                        <option value="Sup">Supplementary</option>
-                    </select>
-                </div>
-                <div style="grid-column: span 2;">
-                    <label style="display: block; margin-bottom: 0.5rem; color: #10b981; font-weight: 600;">
-                        <i class="fas fa-chart-line"></i> Variable
-                    </label>
-                    <select id="sroDeepDiveVariable" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 2px solid rgba(16, 185, 129, 0.3); background: rgba(0, 0, 0, 0.3); color: white;">
-                        <option value="">Select dimension first...</option>
-                    </select>
-                </div>
-            </div>
-
-            <div id="sroDeepDiveCharts" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
-                <!-- Time series for selected variable -->
-                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
-                    <h4 style="color: #10b981; font-size: 1rem; margin-bottom: 1rem;">
-                        <i class="fas fa-chart-line"></i> Temporal Evolution
-                    </h4>
-                    <div id="sroVariableTimeSeries" style="width: 100%; height: 400px;">
-                        <div style="text-align: center; padding: 3rem; color: #64748b;">
-                            <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
-                            <p>Select a variable to view its evolution</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Statistics for selected variable -->
-                <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem;">
-                    <h4 style="color: #10b981; font-size: 1rem; margin-bottom: 1rem;">
-                        <i class="fas fa-calculator"></i> Descriptive Statistics
-                    </h4>
-                    <div id="sroVariableStats" style="width: 100%; height: 400px;">
-                        <div style="text-align: center; padding: 3rem; color: #64748b;">
-                            <i class="fas fa-calculator" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
-                            <p>Select a variable to view statistics</p>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -3419,7 +3970,7 @@
                                 <i class="fas fa-database"></i> Include Database Analysis
                             </label>
                             <select class="form-select" id="includeDatabase" name="includeDatabase">
-                                <option value="yes" selected>Yes - Use MACRODATABASE V9</option>
+                                <option value="yes" selected>Yes - Use MACRODATABASE V10</option>
                                 <option value="no">No - Theory Only</option>
                             </select>
                         </div>
@@ -3576,7 +4127,7 @@
                             </li>
                         </ul>
                         <p style="line-height: 1.8; color: #e5e7eb;">
-                            All indices are calculated using <strong>MACRODATABASE V9</strong> covering <strong>42 countries</strong> from <strong>1995-2023</strong>.
+                            All indices are calculated using <strong>MACRODATABASE V10</strong> covering <strong>42 countries</strong> from <strong>1995-2023</strong>.
                         </p>
                     </div>
 
@@ -3908,10 +4459,10 @@
 
                         <div style="padding: 1.5rem; background: rgba(239, 68, 68, 0.1); border-left: 3px solid #ef4444; border-radius: 8px; margin-bottom: 1rem;">
                             <h4 style="color: #ef4444; font-weight: 600; margin-bottom: 1rem;">
-                                <i class="fas fa-table"></i> MACRODATABASE V9
+                                <i class="fas fa-table"></i> MACRODATABASE V10
                             </h4>
                             <p style="color: #cbd5e1; line-height: 1.8;">
-                                All indices are calculated from <strong>MACRODATABASE V9</strong>, which consolidates:<br>
+                                All indices are calculated from <strong>MACRODATABASE V10</strong>, which consolidates:<br>
                                 • World Bank WDI (World Development Indicators)<br>
                                 • IMF databases (COFER, IFS, AREAER)<br>
                                 • OECD data (FDI regulation, GFCF)<br>
@@ -5088,6 +5639,15 @@
             // Initialize SMC tab when opened
             if (tabName === 'smc-analysis' && typeof initializeSMCTab === 'function') {
                 initializeSMCTab();
+            }
+
+            // Initialize SRO map when opened
+            if (tabName === 'sro-analysis' && typeof initializeSROMap === 'function') {
+                // Add small delay to ensure tab is fully visible
+                setTimeout(() => {
+                    console.log('[DEBUG] Initializing SRO map...');
+                    initializeSROMap();
+                }, 100);
             }
         }
 
@@ -14406,12 +14966,9 @@ ${typeof marked !== 'undefined' ? marked.parse(content) : content.replace(/\n/g,
     <!-- AI Reports Integration JavaScript -->
     <script src="ai-reports-integration.js"></script>
 
-<script>
-// ============================================================================
-// SRO (Social Reproduction Outcomes) JavaScript Functions
-// ============================================================================
-
-// Global variables for SRO
+        <script>
+        
+// Global SRO variables
 let currentSROCountry = null;
 let sroData = null;
 let sroTimeSeriesData = {};
@@ -14424,106 +14981,160 @@ const SRO_COUNTRIES = {
 };
 
 // SRO Dimensions - Evaluating quality of life and human development
-// Each dimension measures structural conditions for human flourishing
 const SRO_DIMENSIONS = {
-    'L1': {
+    'D1': {
         name: 'D1 - Material Foundations',
         shortName: 'D1',
         color: '#ec4899',
         icon: 'heart',
-        description: 'Health systems, food sovereignty, water & sanitation'
+        description: 'Health systems, food sovereignty, water & sanitation',
+        detailedDescription: 'Measures the basic material conditions necessary for life and social reproduction. Includes health system capacity, disease burden, nutritional security, access to clean water and sanitation, and food sovereignty indicators.'
     },
-    'L2': {
+    'D2': {
         name: 'D2 - Transformation Capacity',
         shortName: 'D2',
         color: '#f59e0b',
         icon: 'bolt',
-        description: 'Energy infrastructure, transport systems, digital connectivity'
+        description: 'Energy infrastructure, transport systems, digital connectivity',
+        detailedDescription: 'Measures the infrastructural capacity for economic transformation and development. Includes energy access and reliability, transport infrastructure quality, digital connectivity, and technological capabilities for productive transformation.'
     },
-    'L3': {
+    'D3': {
         name: 'D3 - Human Capital',
         shortName: 'D3',
         color: '#3b82f6',
         icon: 'graduation-cap',
-        description: 'Education, innovation, demographic structure'
+        description: 'Education, innovation, demographic structure',
+        detailedDescription: 'Measures the development of human capabilities and knowledge systems. Includes educational attainment, quality of education, innovation capacity, research and development, and demographic structure including age dependency ratios.'
     },
-    'L4': {
-        name: 'D4 - Social Cohesion',
+    'D4': {
+        name: 'D4 - Social Cohesion & Sustainability',
         shortName: 'D4',
         color: '#8b5cf6',
         icon: 'users',
-        description: 'Inequality, labor markets, urbanization'
+        description: 'Inequality, labor markets, urbanization, environmental sustainability, gender equality, migration',
+        detailedDescription: 'Measures the quality of social integration, distributional outcomes, and sustainability. Includes inequality metrics, labor market conditions, urbanization patterns, environmental sustainability, gender equality, and migration dynamics.'
     }
 };
 
-// Initialize SRO Map
-async function initializeSROMap() {
-    const mapDiv = document.getElementById('sroMap');
-    if (!mapDiv) return;
-
-    // Create separate trace for each country with its own color
-    const data = Object.keys(SRO_COUNTRIES).map(iso3 => {
-        const country = SRO_COUNTRIES[iso3];
-        return {
-            type: 'choropleth',
-            locationmode: 'ISO-3',
-            locations: [iso3],
-            z: [1],
-            text: [country.name],
-            hovertemplate: `<b>${country.flag} ${country.name}</b><br>Click to view SRO profile<extra></extra>`,
-            colorscale: [[0, country.color], [1, country.color]],
-            showscale: false,
-            marker: {
-                line: {
-                    color: country.color,
-                    width: 2
+// Wait for Plotly to be loaded
+function waitForPlotly() {
+    return new Promise((resolve) => {
+        if (typeof Plotly !== 'undefined') {
+            resolve();
+        } else {
+            const checkPlotly = setInterval(() => {
+                if (typeof Plotly !== 'undefined') {
+                    clearInterval(checkPlotly);
+                    resolve();
                 }
-            }
-        };
-    });
-
-    const layout = {
-        geo: {
-            projection: {
-                type: 'natural earth'
-            },
-            showframe: false,
-            showcoastlines: true,
-            coastlinecolor: 'rgba(255,255,255,0.2)',
-            showland: true,
-            landcolor: 'rgba(30, 41, 59, 0.5)',
-            showcountries: true,
-            countrycolor: 'rgba(255,255,255,0.1)',
-            bgcolor: 'rgba(0,0,0,0)',
-            center: {
-                lon: 110,
-                lat: 5
-            },
-            projection: {
-                scale: 2.5
-            }
-        },
-        margin: { t: 0, b: 0, l: 0, r: 0 },
-        paper_bgcolor: 'rgba(0,0,0,0)',
-        plot_bgcolor: 'rgba(0,0,0,0)',
-        height: 500
-    };
-
-    const config = {
-        responsive: true,
-        displayModeBar: false
-    };
-
-    Plotly.newPlot('sroMap', data, layout, config);
-
-    // Add click event
-    mapDiv.on('plotly_click', function(data) {
-        const point = data.points[0];
-        const iso3 = point.location;
-        if (SRO_COUNTRIES[iso3]) {
-            selectSROCountry(iso3);
+            }, 100);
         }
     });
+}
+
+// Initialize SRO Map
+async function initializeSROMap() {
+    console.log('[SRO] Initializing SRO map...');
+
+    // Wait for Plotly to be loaded
+    await waitForPlotly();
+    console.log('[SRO] Plotly library available');
+
+    const mapDiv = document.getElementById('sroMap');
+    if (!mapDiv) {
+        console.error('[SRO] Map div not found!');
+        return;
+    }
+    console.log('[SRO] Map div found:', mapDiv);
+
+    try {
+        // Create separate trace for each country with its own color
+        const data = Object.keys(SRO_COUNTRIES).map(iso3 => {
+            const country = SRO_COUNTRIES[iso3];
+            console.log(`[SRO] Creating trace for ${country.name} (${iso3})`);
+            return {
+                type: 'choropleth',
+                locationmode: 'ISO-3',
+                locations: [iso3],
+                z: [1],
+                text: [country.name],
+                hovertemplate: `<b>${country.flag} ${country.name}</b><br>Click to view SRO profile<extra></extra>`,
+                colorscale: [[0, country.color], [1, country.color]],
+                showscale: false,
+                marker: {
+                    line: {
+                        color: country.color,
+                        width: 2
+                    }
+                }
+            };
+        });
+
+        console.log('[SRO] Data traces created:', data.length);
+
+        const layout = {
+            geo: {
+                projection: {
+                    type: 'natural earth',
+                    scale: 2.5
+                },
+                showframe: false,
+                showcoastlines: true,
+                coastlinecolor: 'rgba(255,255,255,0.2)',
+                showland: true,
+                landcolor: 'rgba(30, 41, 59, 0.5)',
+                showcountries: true,
+                countrycolor: 'rgba(255,255,255,0.1)',
+                bgcolor: 'rgba(0,0,0,0)',
+                center: {
+                    lon: 110,
+                    lat: 5
+                }
+            },
+            margin: { t: 0, b: 0, l: 0, r: 0 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            height: 500
+        };
+
+        console.log('[SRO] Layout configured');
+
+        const config = {
+            responsive: true,
+            displayModeBar: false
+        };
+
+        console.log('[SRO] Creating Plotly map with newPlot...');
+        await Plotly.newPlot('sroMap', data, layout, config);
+        console.log('[SRO] ✅ Map created successfully!');
+
+        // Add click event
+        mapDiv.on('plotly_click', function(data) {
+            console.log('[SRO] Map clicked:', data.points[0]);
+            const point = data.points[0];
+            const iso3 = point.location;
+            if (SRO_COUNTRIES[iso3]) {
+                selectSROCountry(iso3);
+            }
+        });
+
+        console.log('[SRO] Click event handler attached');
+
+    } catch (error) {
+        console.error('[SRO] ❌ Error creating map:', error);
+        console.error('[SRO] Error stack:', error.stack);
+
+        // Show error message in the map div
+        mapDiv.innerHTML = `
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: rgba(239, 68, 68, 0.1); border: 2px solid #ef4444; border-radius: 12px;">
+                <div style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ef4444; margin-bottom: 1rem;"></i>
+                    <p style="color: #ef4444; font-weight: 600; margin-bottom: 0.5rem;">Error loading map</p>
+                    <p style="color: #94a3b8; font-size: 0.875rem;">${error.message}</p>
+                </div>
+            </div>
+        `;
+    }
 }
 
 // Fetch normalized dimension indices from API (pre-calculated via R script)
@@ -14537,14 +15148,14 @@ async function fetchSROIndices(year = 2023) {
 
         const data = await response.json();
 
-        // Convert API response to convenient format: { ISO3: { L1: value, L2: value, ... } }
+        // Convert API response to convenient format: { ISO3: { D1: value, D2: value, ... } }
         const dimensionIndices = {};
         data.Countries.forEach(country => {
             dimensionIndices[country.ISO3] = {
-                L1: country.L1_index,
-                L2: country.L2_index,
-                L3: country.L3_index,
-                L4: country.L4_index,
+                D1: country.L1_index,  // Map L1_index to D1
+                D2: country.L2_index,  // Map L2_index to D2
+                D3: country.L3_index,  // Map L3_index to D3
+                D4: country.L4_index,  // Map L4_index to D4
                 Sup: country.Sup_index,
                 SRO_composite: country.SRO_composite
             };
@@ -14593,8 +15204,8 @@ async function selectSROCountry(iso3) {
         // Render visualizations with pre-calculated normalized indices from API
         renderSRORadarChart(countryData, dimensionIndices[iso3]);
         renderSRODimensionCards(countryData, dimensionIndices[iso3]);
-        showSRODimension('L1'); // Show first dimension by default
-        updateSROTimelineVariables();
+        showSRODimension('D1'); // Show first dimension by default
+        updateSROTimelineCategories(); // Initialize categories for D1
 
         // Hide loading, show profile
         document.getElementById('sroLoading').style.display = 'none';
@@ -14623,51 +15234,44 @@ async function renderSRORadarChart(countryData, dimensionIndices) {
         const allCountriesIndices = {};
         data.Countries.forEach(c => {
             allCountriesIndices[c.ISO3] = {
-                L1: c.L1_index,
-                L2: c.L2_index,
-                L3: c.L3_index,
-                L4: c.L4_index,
+                D1: c.L1_index,   // Map L1_index to D1
+                D2: c.L2_index,   // Map L2_index to D2
+                D3: c.L3_index,   // Map L3_index to D3
+                D4: c.L4_index,   // Map L4_index to D4
                 Sup: c.Sup_index,
                 SRO: c.SRO_composite
             };
         });
 
-        // Include all 5 dimensions for comprehensive view
-        const dimensions = ['L1', 'L2', 'L3', 'L4', 'Sup'];
+        // Include only the 4 main dimensions (no Sup)
+        const dimensions = ['D1', 'D2', 'D3', 'D4'];
         const radarData = [];
 
-        // Create a trace for each country
-        for (const iso3 of ['VNM', 'IDN', 'MYS']) {
-            const country = SRO_COUNTRIES[iso3];
-            const indices = allCountriesIndices[iso3];
+        // Show ONLY the selected country
+        const selectedIso3 = countryData.ISO3;
+        const country = SRO_COUNTRIES[selectedIso3];
+        const indices = allCountriesIndices[selectedIso3];
 
-            if (!indices) continue;
-
+        if (indices) {
             const scores = dimensions.map(dim => (indices[dim] || 0) * 100); // Convert to 0-100 scale
-
-            // Highlight the selected country with stronger visuals
-            const isSelected = iso3 === countryData.ISO3;
-            const lineWidth = isSelected ? 4 : 2;
-            const markerSize = isSelected ? 10 : 6;
-            const opacity = isSelected ? '60' : '30';
 
             radarData.push({
                 type: 'scatterpolar',
                 r: scores,
                 theta: dimensions.map(d => SRO_DIMENSIONS[d].shortName + ': ' + SRO_DIMENSIONS[d].description),
                 fill: 'toself',
-                fillcolor: country.color + opacity,
+                fillcolor: country.color + '60',
                 line: {
                     color: country.color,
-                    width: lineWidth
+                    width: 4
                 },
                 marker: {
                     color: country.color,
-                    size: markerSize,
-                    symbol: isSelected ? 'diamond' : 'circle'
+                    size: 10,
+                    symbol: 'diamond'
                 },
-                name: `${country.flag} ${country.name}${isSelected ? ' (Selected)' : ''}`,
-                hovertemplate: `<b>${country.name}</b><br>%{theta}<br><b>Index: %{r:.1f}/100</b><br>(${((scores[dimensions.indexOf(dimensions.find((d, i) => scores[i] === '%{r}'))] || 0) / 100).toFixed(3)} normalized)<extra></extra>`,
+                name: `${country.flag} ${country.name}`,
+                hovertemplate: `<b>${country.name}</b><br>%{theta}<br><b>Index: %{r:.1f}/100</b><extra></extra>`,
                 hoverlabel: {
                     bgcolor: country.color,
                     bordercolor: '#fff',
@@ -14706,7 +15310,7 @@ async function renderSRORadarChart(countryData, dimensionIndices) {
 
         const layout = {
             title: {
-                text: 'SRO Dimension Profiles - Multi-Country Comparison (2023)',
+                text: `${country.flag} ${country.name} - SRO Dimension Profile (2023)`,
                 font: { color: '#10b981', size: 16 }
             },
             polar: {
@@ -14763,7 +15367,7 @@ async function renderSRORadarChart(countryData, dimensionIndices) {
 
 // Fallback function for single country radar
 function renderSingleCountryRadar(countryData, dimensionIndices) {
-    const dimensions = ['L1', 'L2', 'L3', 'L4', 'Sup'];
+    const dimensions = ['D1', 'D2', 'D3', 'D4'];
     const scores = dimensions.map(dim => (dimensionIndices[dim] || 0) * 100);
     const countryColor = SRO_COUNTRIES[countryData.ISO3]?.color || '#10b981';
 
@@ -14798,7 +15402,7 @@ function renderSRODimensionCards(countryData, dimensionIndices) {
     const container = document.getElementById('sroDimensionCards');
     container.innerHTML = '';
 
-    const dimensions = ['L1', 'L2', 'L3', 'L4'];  // 4 core dimensions
+    const dimensions = ['D1', 'D2', 'D3', 'D4'];  // 4 core dimensions
 
     dimensions.forEach(dim => {
         const dimMeta = SRO_DIMENSIONS[dim];
@@ -14850,58 +15454,479 @@ function showSRODimension(dimension) {
         }
     });
 
-    // TODO: Render dimension detail (top variables, mini charts, etc.)
     const container = document.getElementById('sroDimensionDetail');
     const dimMeta = SRO_DIMENSIONS[dimension];
 
+    // Build detailed content with definition and structure
     container.innerHTML = `
-        <div style="background: linear-gradient(135deg, ${dimMeta.color}15 0%, ${dimMeta.color}05 100%); border: 1px solid ${dimMeta.color}30; border-radius: 12px; padding: 2rem;">
-            <h4 style="color: ${dimMeta.color}; margin-bottom: 1rem;">
-                <i class="fas fa-${dimMeta.icon}"></i> ${dimMeta.name}
-            </h4>
-            <p style="color: #cbd5e1; margin-bottom: 1.5rem;">${dimMeta.description}</p>
-            <p style="color: #64748b; font-style: italic;">
-                <i class="fas fa-chart-bar"></i> Detailed indicators and charts will be displayed here.
-            </p>
+        <div style="background: linear-gradient(135deg, ${dimMeta.color}15 0%, ${dimMeta.color}05 100%); border: 1px solid ${dimMeta.color}30; border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, ${dimMeta.color} 0%, ${dimMeta.color}dd 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-${dimMeta.icon}" style="font-size: 2rem; color: white;"></i>
+                </div>
+                <div>
+                    <h4 style="color: ${dimMeta.color}; margin: 0; font-size: 1.5rem;">
+                        ${dimMeta.name}
+                    </h4>
+                    <p style="color: #94a3b8; margin: 0.25rem 0 0 0; font-size: 0.9rem;">
+                        ${dimMeta.description}
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: rgba(0, 0, 0, 0.2); border-left: 3px solid ${dimMeta.color}; padding: 1.25rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                <h5 style="color: ${dimMeta.color}; margin: 0 0 0.75rem 0; font-size: 1.1rem;">
+                    <i class="fas fa-info-circle"></i> What This Dimension Measures
+                </h5>
+                <p style="color: #cbd5e1; margin: 0; line-height: 1.7; font-size: 0.95rem;">
+                    ${dimMeta.detailedDescription}
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div style="background: rgba(0, 0, 0, 0.2); padding: 1rem; border-radius: 8px; border: 1px solid ${dimMeta.color}20;">
+                    <h6 style="color: ${dimMeta.color}; margin: 0 0 0.5rem 0; font-size: 0.9rem;">
+                        <i class="fas fa-chart-bar"></i> Key Indicator Areas
+                    </h6>
+                    <p style="color: #94a3b8; margin: 0; font-size: 0.85rem; line-height: 1.6;">
+                        Click a country on the map to view specific indicators and time series data for this dimension.
+                    </p>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.2); padding: 1rem; border-radius: 8px; border: 1px solid ${dimMeta.color}20;">
+                    <h6 style="color: ${dimMeta.color}; margin: 0 0 0.5rem 0; font-size: 0.9rem;">
+                        <i class="fas fa-database"></i> Data Coverage
+                    </h6>
+                    <p style="color: #94a3b8; margin: 0; font-size: 0.85rem; line-height: 1.6;">
+                        Available for Vietnam, Indonesia, and Malaysia (1960-2024) from MACRODATABASE V10.
+                    </p>
+                </div>
+            </div>
         </div>
     `;
 }
 
-// Update timeline variables based on selected dimension
+// Helper function to convert category codes to readable names
+function getCategoryReadableName(category) {
+    const categoryMap = {
+        'FoodSov': 'Food Sovereignty',
+        'Health': 'Health',
+        'Water': 'Water & Sanitation',
+        'Digital': 'Digital Infrastructure',
+        'Energy': 'Energy Access',
+        'Transport': 'Transport & Logistics',
+        'Demo': 'Demographics',
+        'Edu': 'Education',
+        'Innov': 'Innovation',
+        'Labor': 'Labor Market',
+        'Urban': 'Urbanization',
+        'Inequality': 'Inequality',
+        'Environment': 'Environment',
+        'Gender': 'Gender Equality',
+        'Migration': 'Migration'
+    };
+    return categoryMap[category] || category;
+}
+
+// Update categories when dimension changes
+async function updateSROTimelineCategories() {
+    const dimension = document.getElementById('sroTimelineDimension').value;
+    const categorySelect = document.getElementById('sroTimelineCategory');
+    const variablesSelect = document.getElementById('sroTimelineVariables');
+
+    // Check if we have country data
+    if (!currentSROCountry || !sroData) {
+        categorySelect.innerHTML = '<option value="">Select a country first</option>';
+        variablesSelect.innerHTML = '';
+        return;
+    }
+
+    try {
+        // Map D1/D2/D3/D4 to L1/L2/L3/L4
+        const levelMap = {'D1':'L1', 'D2':'L2', 'D3':'L3', 'D4':'L4'};
+        const level = levelMap[dimension];
+
+        if (!level) {
+            categorySelect.innerHTML = '<option value="">Invalid dimension</option>';
+            return;
+        }
+
+        // Get all variables for this dimension
+        const countryData = sroData.Countries[0];
+        const dimensionData = countryData[level] || {};
+        const variables = Object.keys(dimensionData);
+
+        // Extract unique categories
+        const categoriesSet = new Set();
+        variables.forEach(variable => {
+            const parts = variable.split('_');
+            const category = parts[0]; // FoodSov, Health, etc.
+            categoriesSet.add(category);
+        });
+
+        const categories = Array.from(categoriesSet).sort();
+
+        // Populate category dropdown
+        categorySelect.innerHTML = '<option value="">All Categories</option>' +
+            categories.map(cat => {
+                const readable = getCategoryReadableName(cat);
+                return `<option value="${cat}">${readable}</option>`;
+            }).join('');
+
+        // Clear variables initially
+        variablesSelect.innerHTML = '<option value="">Select a category...</option>';
+
+    } catch (error) {
+        console.error('Error loading categories:', error);
+        categorySelect.innerHTML = '<option value="">Error loading categories</option>';
+    }
+}
+
+// Update variables when dimension or category changes
 async function updateSROTimelineVariables() {
     const dimension = document.getElementById('sroTimelineDimension').value;
+    const selectedCategory = document.getElementById('sroTimelineCategory').value;
     const select = document.getElementById('sroTimelineVariables');
+
+    // Check if we have country data
+    if (!currentSROCountry || !sroData) {
+        select.innerHTML = '<option value="">Select a country first</option>';
+        return;
+    }
 
     select.innerHTML = '<option value="">Loading variables...</option>';
 
     try {
-        // Fetch data to get available variables for this dimension
-        const response = await fetch(`http://localhost:6001/api/sro/data?year=2023&countries=VNM`);
-        if (!response.ok) throw new Error('Failed to fetch data');
+        // Map D1/D2/D3/D4 to L1/L2/L3/L4
+        const levelMap = {'D1':'L1', 'D2':'L2', 'D3':'L3', 'D4':'L4'};
+        const level = levelMap[dimension];
 
-        const data = await response.json();
-        const countryData = data.Countries[0];
-
-        // Get variables for selected dimension
-        const dimensionData = countryData[dimension] || {};
-        const variables = Object.keys(dimensionData).sort();
-
-        if (variables.length === 0) {
-            select.innerHTML = '<option value="">No variables available</option>';
+        if (!level) {
+            select.innerHTML = '<option value="">Invalid dimension</option>';
             return;
         }
 
-        // Populate dropdown with actual variables
-        select.innerHTML = variables.map(variable => {
-            // Clean up variable name for display
-            const displayName = variable.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1').trim();
-            return `<option value="${variable}">${displayName}</option>`;
+        // Use the already loaded country data
+        const countryData = sroData.Countries[0];
+        const dimensionData = countryData[level] || {};
+        let variables = Object.keys(dimensionData).sort();
+
+        // Filter by category if one is selected
+        if (selectedCategory) {
+            variables = variables.filter(v => v.startsWith(selectedCategory + '_'));
+        }
+
+        if (variables.length === 0) {
+            select.innerHTML = '<option value="">No variables available for this category</option>';
+            return;
+        }
+
+        // Remove duplicates based on sheetCode (the unique identifier)
+        const uniqueVariables = new Map();
+        variables.forEach(variable => {
+            const parts = variable.split('_');
+            const sheetCode = parts[parts.length - 1]; // Last part: SL.AGR.EMPL.ZS
+
+            // Only add if we haven't seen this sheetCode before
+            if (!uniqueVariables.has(sheetCode)) {
+                uniqueVariables.set(sheetCode, variable);
+            }
+        });
+
+        console.log('[SRO Variables] Total variables:', variables.length, 'Unique:', uniqueVariables.size);
+
+        // Populate dropdown with unique variables
+        select.innerHTML = Array.from(uniqueVariables.entries()).map(([sheetCode, variable]) => {
+            // Variable format: Category_SubCategory_SHEET.CODE
+            // Example: FoodSov_AgriEmployment_SL.AGR.EMPL.ZS
+            const parts = variable.split('_');
+            const category = parts[0]; // FoodSov
+            const subcategory = parts.slice(1, -1).join(' '); // AgriEmployment
+
+            // Convert camelCase to readable: "AgriEmployment" -> "Agri Employment"
+            const readableSubcategory = subcategory.replace(/([A-Z])/g, ' $1').trim();
+
+            // If category is selected, show only variable name, otherwise show category + variable
+            let displayLabel;
+            if (selectedCategory) {
+                // Just show variable name when category is already selected
+                displayLabel = readableSubcategory || sheetCode;
+            } else {
+                // Show category + variable when showing all
+                const categoryReadable = getCategoryReadableName(category);
+                displayLabel = `${categoryReadable} - ${readableSubcategory}`;
+            }
+
+            return `<option value="${sheetCode}" title="${variable}">${displayLabel}</option>`;
         }).join('');
 
     } catch (error) {
         console.error('Error loading variables:', error);
         select.innerHTML = '<option value="">Error loading variables</option>';
     }
+}
+
+// Load and display variable metadata
+async function displayVariableMetadata(variableCodes) {
+    console.log('[SRO Metadata] Called with:', variableCodes);
+    const metadataDiv = document.getElementById('sroVariableMetadata');
+
+    if (!metadataDiv) {
+        console.error('[SRO Metadata] Metadata div not found!');
+        return;
+    }
+
+    if (!variableCodes || variableCodes.length === 0) {
+        console.log('[SRO Metadata] No variables, hiding panel');
+        metadataDiv.style.display = 'none';
+        return;
+    }
+
+    console.log('[SRO Metadata] Showing panel and loading data');
+    metadataDiv.style.display = 'block';
+    metadataDiv.innerHTML = `
+        <div style="text-align: center; color: #3b82f6;">
+            <i class="fas fa-spinner fa-spin"></i> Loading variable metadata...
+        </div>
+    `;
+
+    try {
+        // Fetch metadata for all selected variables (limit to first 3 for display)
+        const codesToFetch = variableCodes.slice(0, 3);
+        console.log('[SRO Metadata] Fetching metadata for codes:', codesToFetch);
+
+        const metadataPromises = codesToFetch.map(code => {
+            const url = `http://localhost:6001/api/sro/metadata/${encodeURIComponent(code)}`;
+            console.log(`[SRO Metadata] Fetching URL:`, url);
+
+            return fetch(url)
+                .then(res => {
+                    console.log(`[SRO Metadata] Response for ${code}:`, res.status, res.ok);
+                    if (res.ok) {
+                        return res.json();
+                    } else {
+                        console.error(`[SRO Metadata] Non-OK response for ${code}:`, res.status);
+                        return null;
+                    }
+                })
+                .catch(err => {
+                    console.error(`[SRO Metadata] Network error fetching ${code}:`, err);
+                    return null;
+                });
+        });
+
+        const metadataResults = await Promise.all(metadataPromises);
+
+        // For variables without metadata in dictionary, create basic info from code
+        const enrichedMetadata = metadataResults.map((meta, idx) => {
+            const code = codesToFetch[idx];
+
+            if (meta !== null) {
+                // Metadata found in dictionary
+                return meta;
+            } else {
+                // Create basic metadata from variable code
+                console.log(`[SRO Metadata] Creating basic metadata for ${code}`);
+                const parts = code.split('.');
+                const readableName = parts.join(' ').replace(/_/g, ' ');
+
+                return {
+                    Code: code,
+                    Name: readableName,
+                    Category: 'Not categorized',
+                    Dimension: 'Unknown',
+                    Unit: 'Check data source',
+                    Description: `Variable code: ${code}. This variable is available in the database but not yet documented in the main dictionary.`,
+                    Interpretation: 'Refer to World Bank or source documentation for interpretation guidance.',
+                    Source: 'World Development Indicators',
+                    Direction: 'neutral'
+                };
+            }
+        });
+
+        const validMetadata = enrichedMetadata.filter(m => m !== null);
+        console.log('[SRO Metadata] Total metadata (including generated):', validMetadata.length);
+
+        // Display metadata cards
+        metadataDiv.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-info-circle" style="color: white; font-size: 1.2rem;"></i>
+                </div>
+                <h4 style="margin: 0; color: #3b82f6; font-size: 1.1rem;">
+                    Variable Information
+                </h4>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                ${validMetadata.map(meta => `
+                    <div style="background: rgba(0, 0, 0, 0.3); padding: 1.25rem; border-radius: 10px; border-left: 3px solid ${getDirectionColor(meta.Direction)};">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+                            <h5 style="margin: 0; color: ${getDirectionColor(meta.Direction)}; font-size: 1rem;">
+                                ${meta.Name}
+                            </h5>
+                            <span style="background: ${getDirectionColor(meta.Direction)}33; color: ${getDirectionColor(meta.Direction)}; padding: 0.25rem 0.5rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">
+                                ${meta.Code}
+                            </span>
+                        </div>
+                        <div style="margin-bottom: 0.75rem;">
+                            <div style="display: inline-block; background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.8rem; margin-right: 0.5rem;">
+                                <i class="fas fa-ruler"></i> ${meta.Unit}
+                            </div>
+                            <div style="display: inline-block; background: ${getDirectionColor(meta.Direction)}22; color: ${getDirectionColor(meta.Direction)}; padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.8rem;">
+                                ${getDirectionIcon(meta.Direction)} ${meta.Direction}
+                            </div>
+                        </div>
+                        <p style="margin: 0 0 0.5rem 0; color: #cbd5e1; font-size: 0.85rem; line-height: 1.5;">
+                            ${meta.Description}
+                        </p>
+                        <p style="margin: 0; color: #94a3b8; font-size: 0.8rem; font-style: italic; line-height: 1.5;">
+                            <i class="fas fa-chart-line" style="color: ${getDirectionColor(meta.Direction)};"></i> ${meta.Interpretation}
+                        </p>
+                        <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem; color: #64748b;">
+                            <i class="fas fa-database"></i> Source: ${meta.Source}
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+            ${variableCodes.length > 3 ? `
+                <p style="margin: 1rem 0 0 0; text-align: center; color: #64748b; font-size: 0.85rem;">
+                    <i class="fas fa-info-circle"></i> Showing metadata for first 3 variables
+                </p>
+            ` : ''}
+        `;
+
+        console.log('[SRO Metadata] ✅ Metadata panel displayed successfully');
+
+    } catch (error) {
+        console.error('[SRO Metadata] ❌ Error loading metadata:', error);
+        metadataDiv.innerHTML = `
+            <div style="text-align: center; color: #ef4444;">
+                <i class="fas fa-exclamation-circle"></i> Error loading variable metadata
+                <p style="font-size: 0.875rem; margin-top: 0.5rem;">${error.message}</p>
+            </div>
+        `;
+    }
+}
+
+// Helper function to get color based on direction
+function getDirectionColor(direction) {
+    switch (direction?.toLowerCase()) {
+        case 'direct': return '#10b981'; // Green - higher is better
+        case 'inverse': return '#ef4444'; // Red - lower is better
+        case 'neutral': return '#f59e0b'; // Orange - context dependent
+        default: return '#64748b'; // Gray - unknown
+    }
+}
+
+// Helper function to get icon based on direction
+function getDirectionIcon(direction) {
+    switch (direction?.toLowerCase()) {
+        case 'direct': return '<i class="fas fa-arrow-up"></i>';
+        case 'inverse': return '<i class="fas fa-arrow-down"></i>';
+        case 'neutral': return '<i class="fas fa-arrows-alt-h"></i>';
+        default: return '<i class="fas fa-question"></i>';
+    }
+}
+
+// Display timeline statistics
+function displayTimelineStatistics(statistics) {
+    const statsDiv = document.getElementById('sroTimelineStats');
+
+    if (!statistics || Object.keys(statistics).length === 0) {
+        statsDiv.style.display = 'none';
+        return;
+    }
+
+    statsDiv.style.display = 'block';
+
+    const statsArray = Object.values(statistics);
+
+    // Group by country
+    const statsByCountry = {};
+    statsArray.forEach(stat => {
+        if (!statsByCountry[stat.country]) {
+            statsByCountry[stat.country] = [];
+        }
+        statsByCountry[stat.country].push(stat);
+    });
+
+    statsDiv.innerHTML = `
+        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.05) 100%); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.3);">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-chart-bar" style="color: white; font-size: 1.2rem;"></i>
+                </div>
+                <h4 style="margin: 0; color: #10b981; font-size: 1.1rem;">
+                    Statistical Summary
+                </h4>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;">
+                ${Object.keys(statsByCountry).map(countryName => {
+                    const countryStats = statsByCountry[countryName];
+                    const firstStat = countryStats[0];
+
+                    return `
+                        <div style="background: rgba(0, 0, 0, 0.3); padding: 1.25rem; border-radius: 12px; border-left: 4px solid ${firstStat.countryColor};">
+                            <h5 style="margin: 0 0 1rem 0; color: ${firstStat.countryColor}; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="font-size: 1.5rem;">${firstStat.countryFlag}</span>
+                                ${countryName}
+                            </h5>
+
+                            ${countryStats.map(stat => `
+                                <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem; border-left: 2px solid ${firstStat.countryColor};">
+                                    <div style="color: #cbd5e1; font-size: 0.85rem; margin-bottom: 0.75rem; font-weight: 600;">
+                                        ${stat.variable}
+                                    </div>
+
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                                        <div>
+                                            <div style="color: #64748b; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">
+                                                <i class="fas fa-chart-line"></i> Avg
+                                            </div>
+                                            <div style="color: #10b981; font-size: 1rem; font-weight: 600;">
+                                                ${stat.mean.toFixed(2)}
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div style="color: #64748b; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">
+                                                <i class="fas fa-calendar"></i> Latest (${stat.latestYear})
+                                            </div>
+                                            <div style="color: #3b82f6; font-size: 1rem; font-weight: 600;">
+                                                ${stat.latest.toFixed(2)}
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div style="color: #64748b; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">
+                                                <i class="fas fa-wave-square"></i> Std Dev
+                                            </div>
+                                            <div style="color: #f59e0b; font-size: 1rem; font-weight: 600;">
+                                                ${stat.stdDev.toFixed(2)}
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div style="color: #64748b; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">
+                                                <i class="fas fa-trending-${stat.trend === 'increasing' ? 'up' : stat.trend === 'decreasing' ? 'down' : 'flat'}"></i> Trend
+                                            </div>
+                                            <div style="color: ${stat.trend === 'increasing' ? '#10b981' : stat.trend === 'decreasing' ? '#ef4444' : '#64748b'}; font-size: 0.85rem; font-weight: 600; text-transform: capitalize;">
+                                                ${stat.trend}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.7rem; color: #64748b;">
+                                        <i class="fas fa-database"></i> ${stat.dataPoints} observations
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        </div>
+    `;
 }
 
 // Load SRO timeline
@@ -14916,10 +15941,13 @@ async function loadSROTimeline() {
                 <p>Select variables above to view time series data</p>
             </div>
         `;
+        // Hide metadata and statistics panels
+        document.getElementById('sroVariableMetadata').style.display = 'none';
+        document.getElementById('sroTimelineStats').style.display = 'none';
         return;
     }
 
-    // Show loading
+    // Show loading first
     document.getElementById('sroTimelineChart').innerHTML = `
         <div style="text-align: center; padding: 3rem; color: #10b981;">
             <i class="fas fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 1rem;"></i>
@@ -14927,46 +15955,116 @@ async function loadSROTimeline() {
         </div>
     `;
 
+    // Load and display metadata for selected variables (this should not block)
+    console.log('[SRO Timeline] Loading metadata for:', selectedKeys);
+    displayVariableMetadata(selectedKeys).catch(err => {
+        console.error('[SRO Timeline] Metadata error:', err);
+    });
+
     try {
-        // Fetch time series data for all years for all countries
+        // Map D1/D2/D3/D4 to L1/L2/L3/L4
+        const levelMap = {'D1':'L1', 'D2':'L2', 'D3':'L3', 'D4':'L4'};
+        const level = levelMap[dimension];
+
+        // Get countries to display: selected country + any checked for comparison
+        const countries = [currentSROCountry]; // Start with selected country
+
+        // Add comparison countries if checked
+        if (document.getElementById('compareVNM')?.checked && currentSROCountry !== 'VNM') {
+            countries.push('VNM');
+        }
+        if (document.getElementById('compareIDN')?.checked && currentSROCountry !== 'IDN') {
+            countries.push('IDN');
+        }
+        if (document.getElementById('compareMYS')?.checked && currentSROCountry !== 'MYS') {
+            countries.push('MYS');
+        }
+
+        console.log('[SRO Timeline] Loading for countries:', countries);
+
+        // Fetch time series data for selected variables and countries
         const traces = [];
-        const countries = ['VNM', 'IDN', 'MYS'];
+        const statistics = {}; // Store statistics for each country-variable combination
 
         for (const key of selectedKeys.slice(0, 5)) { // Limit to 5 variables
-            // Parse the variable key (format: Category_Variable_Sheet)
-            const parts = key.split('_');
-            const variable = parts[1] || parts[0]; // Get Variable part or use full key
-
             for (const iso3 of countries) {
                 try {
-                    // Fetch historical data for this country
-                    const response = await fetch(`http://localhost:6001/api/sro/data?countries=${iso3}`);
+                    // Use API timeseries endpoint
+                    const response = await fetch(`http://localhost:6001/api/sro/timeseries/${iso3}/${key}`);
                     if (!response.ok) continue;
 
-                    const data = await response.json();
+                    const timeseriesData = await response.json();
 
-                    // Extract time series for this variable
-                    const timeSeries = [];
-                    data.Countries.forEach(countryYear => {
-                        const value = countryYear[dimension]?.[key];
-                        if (value != null) {
-                            timeSeries.push({
-                                year: countryYear.Year,
-                                value: value
-                            });
-                        }
-                    });
-
-                    if (timeSeries.length > 0) {
-                        // Sort by year
-                        timeSeries.sort((a, b) => a.year - b.year);
-
+                    if (timeseriesData.Data && timeseriesData.Data.length > 0) {
                         const country = SRO_COUNTRIES[iso3];
-                        const displayName = key.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1').trim();
+
+                        // Create readable variable name from timeseriesData
+                        const category = timeseriesData.Category || '';
+                        const variable = timeseriesData.Variable || key;
+
+                        // Convert to readable format
+                        const readableCategory = category
+                            .replace('FoodSov', 'Food Sovereignty')
+                            .replace('Demo', 'Demographics')
+                            .replace('Edu', 'Education')
+                            .replace('Innov', 'Innovation')
+                            .replace('Labor', 'Labor Market')
+                            .replace('Urban', 'Urbanization')
+                            .replace('Digital', 'Digital Infrastructure')
+                            .replace('Energy', 'Energy Access')
+                            .replace('Transport', 'Transport');
+
+                        const readableVar = variable.replace(/([A-Z])/g, ' $1').trim();
+                        const displayName = `${readableCategory} - ${readableVar}`;
+
+                        // Extract years and values from API response
+                        const years = timeseriesData.Data.map(d => d.Year);
+                        const values = timeseriesData.Data.map(d => d.Value).filter(v => v !== null && !isNaN(v));
+
+                        // Calculate statistics
+                        if (values.length > 0) {
+                            const mean = values.reduce((a, b) => a + b, 0) / values.length;
+                            const variance = values.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / values.length;
+                            const stdDev = Math.sqrt(variance);
+
+                            // Calculate trend (simple linear regression slope)
+                            const validData = timeseriesData.Data.filter(d => d.Value !== null && !isNaN(d.Value));
+                            const n = validData.length;
+                            let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+                            validData.forEach((d, i) => {
+                                const x = i; // Use index as x
+                                const y = d.Value;
+                                sumX += x;
+                                sumY += y;
+                                sumXY += x * y;
+                                sumX2 += x * x;
+                            });
+                            const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+                            const trend = slope > 0.01 ? 'increasing' : slope < -0.01 ? 'decreasing' : 'stable';
+
+                            const latestValue = validData[validData.length - 1].Value;
+                            const latestYear = validData[validData.length - 1].Year;
+
+                            // Store statistics
+                            const statsKey = `${iso3}_${key}`;
+                            statistics[statsKey] = {
+                                country: country.name,
+                                countryFlag: country.flag,
+                                countryColor: country.color,
+                                variable: displayName,
+                                mean: mean,
+                                stdDev: stdDev,
+                                trend: trend,
+                                trendSlope: slope,
+                                latest: latestValue,
+                                latestYear: latestYear,
+                                dataPoints: values.length
+                            };
+                        }
 
                         traces.push({
-                            x: timeSeries.map(d => d.year),
-                            y: timeSeries.map(d => d.value),
+                            x: years,
+                            y: timeseriesData.Data.map(d => d.Value),
                             name: `${country.flag} ${country.name} - ${displayName}`,
                             type: 'scatter',
                             mode: 'lines+markers',
@@ -14987,13 +16085,21 @@ async function loadSROTimeline() {
             }
         }
 
+        console.log('[SRO Timeline] Traces loaded:', traces.length);
+
         if (traces.length === 0) {
+            console.warn('[SRO Timeline] No traces found for selected variables');
             document.getElementById('sroTimelineChart').innerHTML = `
                 <div style="text-align: center; padding: 3rem; color: #f59e0b;">
                     <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
                     <p>No time series data available for selected variables</p>
+                    <p style="font-size: 0.875rem; margin-top: 0.5rem; color: #64748b;">
+                        Countries checked: ${countries.join(', ')}<br>
+                        Variables: ${selectedKeys.join(', ')}
+                    </p>
                 </div>
             `;
+            document.getElementById('sroTimelineStats').style.display = 'none';
             return;
         }
 
@@ -15035,7 +16141,14 @@ async function loadSROTimeline() {
             modeBarButtonsToRemove: ['lasso2d', 'select2d']
         };
 
-        Plotly.newPlot('sroTimelineChart', traces, layout, config);
+        console.log('[SRO Timeline] Creating Plotly chart with', traces.length, 'traces');
+        await Plotly.newPlot('sroTimelineChart', traces, layout, config);
+        console.log('[SRO Timeline] ✅ Chart created successfully');
+
+        // Display statistics
+        console.log('[SRO Timeline] Displaying statistics for', Object.keys(statistics).length, 'entries');
+        displayTimelineStatistics(statistics);
+        console.log('[SRO Timeline] ✅ Timeline complete');
 
     } catch (error) {
         console.error('Error loading time series:', error);
@@ -15077,13 +16190,12 @@ async function loadSROComparison() {
 
                 const country = SRO_COUNTRIES[iso3];
                 traces.push({
-                    x: ['D1: Material<br>Foundations', 'D2: Transformation<br>Capacity', 'D3: Human<br>Capital', 'D4: Social<br>Cohesion', 'Supplementary'],
+                    x: ['D1: Material<br>Foundations', 'D2: Transformation<br>Capacity', 'D3: Human<br>Capital', 'D4: Social<br>Cohesion'],
                     y: [
                         countryData.L1_index || 0,
                         countryData.L2_index || 0,
                         countryData.L3_index || 0,
-                        countryData.L4_index || 0,
-                        countryData.Sup_index || 0
+                        countryData.L4_index || 0
                     ],
                     name: `${country.flag} ${country.name}`,
                     type: 'bar',
@@ -15140,80 +16252,86 @@ async function loadSROComparison() {
             Plotly.newPlot('sroComparisonChart', traces, layout, config);
 
         } else {
-            // Show detailed variable comparison for selected dimension
-            const response = await fetch(`http://localhost:6001/api/sro/data?year=${year}`);
-            if (!response.ok) throw new Error('Failed to fetch data');
+            // Show dimension index comparison for selected dimension
+            const indicesResponse = await fetch(`http://localhost:6001/api/sro/indices?year=${year}`);
+            if (!indicesResponse.ok) throw new Error('Failed to fetch indices');
 
-            const data = await response.json();
+            const indicesData = await indicesResponse.json();
 
-            // Get all variables for this dimension from all countries
-            const variableMap = new Map();
-            data.Countries.forEach(country => {
-                const dimensionData = country[dimension] || {};
-                Object.keys(dimensionData).forEach(key => {
-                    if (!variableMap.has(key)) {
-                        variableMap.set(key, {
-                            VNM: null,
-                            IDN: null,
-                            MYS: null
-                        });
-                    }
-                    variableMap.get(key)[country.ISO3] = dimensionData[key];
-                });
-            });
+            // Map D1/D2/D3/D4 to L1/L2/L3/L4
+            const levelMap = {'D1':'L1_index', 'D2':'L2_index', 'D3':'L3_index', 'D4':'L4_index'};
+            const indexField = levelMap[dimension];
 
-            // Create traces for each country
+            if (!indexField) {
+                throw new Error('Invalid dimension selected');
+            }
+
+            // Create bar chart showing only the index for this dimension
             const traces = [];
-            const variableNames = Array.from(variableMap.keys()).slice(0, 15); // Limit to 15 variables
 
             for (const iso3 of ['VNM', 'IDN', 'MYS']) {
+                const countryData = indicesData.Countries.find(c => c.ISO3 === iso3);
+                if (!countryData) continue;
+
                 const country = SRO_COUNTRIES[iso3];
-                const values = variableNames.map(key => variableMap.get(key)[iso3] || 0);
+                const indexValue = countryData[indexField] || 0;
 
                 traces.push({
-                    x: variableNames.map(v => v.replace(/_/g, ' ').substring(0, 30)),
-                    y: values,
+                    x: [country.name],
+                    y: [indexValue],
                     name: `${country.flag} ${country.name}`,
                     type: 'bar',
                     marker: {
-                        color: country.color
+                        color: country.color,
+                        line: {
+                            color: country.color,
+                            width: 1.5
+                        }
                     },
-                    hovertemplate: `<b>${country.name}</b><br>%{x}<br>Value: %{y:.2f}<extra></extra>`
+                    text: [(indexValue * 100).toFixed(1) + '%'],
+                    textposition: 'outside',
+                    hovertemplate: `<b>${country.name}</b><br>Index: ${(indexValue * 100).toFixed(1)}%<extra></extra>`
                 });
             }
 
             const dimName = SRO_DIMENSIONS[dimension]?.name || dimension;
             const layout = {
                 title: {
-                    text: `${dimName} - Variable Comparison (${year})`,
+                    text: `${dimName} - Index Comparison (${year})`,
                     font: { color: '#10b981', size: 18 }
                 },
                 barmode: 'group',
                 paper_bgcolor: 'rgba(0,0,0,0.2)',
                 plot_bgcolor: 'rgba(0,0,0,0.1)',
-                font: { color: '#cbd5e1', size: 10 },
+                font: { color: '#cbd5e1' },
                 xaxis: {
-                    title: 'Variables',
-                    gridcolor: 'rgba(255,255,255,0.1)',
-                    color: '#cbd5e1',
-                    tickangle: -45
-                },
-                yaxis: {
-                    title: 'Value',
+                    title: 'Country',
                     gridcolor: 'rgba(255,255,255,0.1)',
                     color: '#cbd5e1'
                 },
-                showlegend: true,
-                legend: {
-                    orientation: 'h',
-                    y: -0.35,
-                    x: 0.5,
-                    xanchor: 'center',
-                    bgcolor: 'rgba(0,0,0,0.5)',
-                    bordercolor: 'rgba(16, 185, 129, 0.3)',
-                    borderwidth: 1
+                yaxis: {
+                    title: 'Normalized Index (0-1 scale)',
+                    gridcolor: 'rgba(255,255,255,0.1)',
+                    color: '#cbd5e1',
+                    range: [0, 1.1]
                 },
-                margin: { t: 60, b: 150, l: 60, r: 40 }
+                showlegend: false,
+                margin: { t: 60, b: 100, l: 80, r: 40 },
+                annotations: [{
+                    text: 'Higher values indicate better performance on this dimension',
+                    xref: 'paper',
+                    yref: 'paper',
+                    x: 0.5,
+                    y: -0.12,
+                    xanchor: 'center',
+                    yanchor: 'top',
+                    showarrow: false,
+                    font: {
+                        size: 11,
+                        color: '#94a3b8',
+                        family: 'monospace'
+                    }
+                }]
             };
 
             const config = {
@@ -15417,8 +16535,8 @@ async function loadSROIntegrationAnalysis() {
         // Fetch data from all three systems (2023)
         const [sroRes, smcRes, sdiRes] = await Promise.all([
             fetch('http://localhost:6001/api/sro/indices?year=2023'),
-            fetch('http://localhost:6001/api/SMC/components?year=2023'),
-            fetch('http://localhost:6001/api/SDI/components?year=2023')
+            fetch('http://localhost:6001/api/smc/data?year=2023'),
+            fetch('http://localhost:6001/api/sdi/data?year=2023')
         ]);
 
         if (!sroRes.ok || !smcRes.ok || !sdiRes.ok) {
@@ -15932,11 +17050,15 @@ function createVariableStatistics(data, variableKey) {
 
 // Initialize SRO tab when activated
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('[SRO] DOMContentLoaded - Setting up SRO tab observer');
+
     // Initialize map when tab is first opened
     const observer = new MutationObserver(function(mutations) {
         mutations.forEach(function(mutation) {
+            console.log('[SRO] Tab mutation detected:', mutation.target.id, mutation.target.classList.contains('active'));
             if (mutation.target.id === 'sro-analysis-tab' &&
                 mutation.target.classList.contains('active')) {
+                console.log('[SRO] SRO tab activated! Calling initializeSROMap()');
                 initializeSROMap();
                 observer.disconnect();
             }
@@ -15945,7 +17067,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const sroTab = document.getElementById('sro-analysis-tab');
     if (sroTab) {
+        console.log('[SRO] SRO tab element found, setting up observer');
         observer.observe(sroTab, { attributes: true, attributeFilter: ['class'] });
+    } else {
+        console.error('[SRO] SRO tab element not found!');
     }
 });
 

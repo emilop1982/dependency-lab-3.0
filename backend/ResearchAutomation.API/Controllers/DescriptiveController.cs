@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ResearchAutomation.API.Models.DTOs.Common;
 using ResearchAutomation.API.Models.DTOs.Descriptive;
+using ResearchAutomation.API.Services;
 using System.Globalization;
 using CsvHelper;
 using CsvHelper.Configuration;
@@ -9,6 +10,7 @@ namespace ResearchAutomation.API.Controllers;
 
 /// <summary>
 /// Controller for descriptive statistics and data analysis operations
+/// PERFORMANCE: Uses MacroDatabaseCache singleton to avoid repeated 740MB CSV loads
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
@@ -16,7 +18,7 @@ namespace ResearchAutomation.API.Controllers;
 public class DescriptiveController : ControllerBase
 {
     private readonly ILogger<DescriptiveController> _logger;
-    private readonly string _databasePath;
+    private readonly MacroDatabaseCache _cache;
 
     // Region mappings
     private static readonly HashSet<string> LatamCountries = new()
@@ -38,13 +40,10 @@ public class DescriptiveController : ControllerBase
 
     public DescriptiveController(
         ILogger<DescriptiveController> logger,
-        IConfiguration configuration)
+        MacroDatabaseCache cache)
     {
         _logger = logger;
-
-        // Get database path from configuration or use default (V10 with SRO integration)
-        _databasePath = configuration["DatabasePath"]
-            ?? Path.Combine(Directory.GetCurrentDirectory(), "..", "..", "data", "processed", "MACRODATABASE_V10", "MACRODATABASE_V10_with_SRO.csv");
+        _cache = cache;
     }
 
     /// <summary>
@@ -77,68 +76,39 @@ public class DescriptiveController : ControllerBase
                 ));
             }
 
-            // Check if database file exists
-            if (!System.IO.File.Exists(_databasePath))
+            // Check if cache is loaded
+            if (!_cache.IsLoaded)
             {
-                _logger.LogError("Database file not found at: {Path}", _databasePath);
-                return NotFound(new ErrorResponse(
-                    "DatabaseNotFound",
-                    $"Database file not found at: {_databasePath}"
+                return StatusCode(503, new ErrorResponse(
+                    "CacheNotReady",
+                    "Database cache is still loading. Please try again in a moment."
                 ));
             }
 
-            // Read CSV and extract SDI data
+            // Get all data for the requested year from cache
+            var allData = _cache.GetAllData(request.Year, request.Year);
             var countrySDI = new Dictionary<string, double>();
 
-            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+            // Extract SDI data
+            foreach (var row in allData)
             {
-                HasHeaderRecord = true,
-                MissingFieldFound = null,
-                BadDataFound = null
-            };
+                if (row.Year != request.Year) continue;
 
-            using (var reader = new StreamReader(_databasePath))
-            using (var csv = new CsvReader(reader, config))
-            {
-                // Read all records
-                var records = csv.GetRecords<dynamic>().ToList();
-
-                foreach (var record in records)
+                var sdiValue = row.GetNumeric("SDI_v2.0");
+                if (sdiValue.HasValue)
                 {
-                    var recordDict = record as IDictionary<string, object>;
-
-                    // Check if this record matches the requested year
-                    if (recordDict != null &&
-                        recordDict.ContainsKey("year") &&
-                        int.TryParse(recordDict["year"]?.ToString(), out int year) &&
-                        year == request.Year)
+                    // Apply region filter
+                    bool includeCountry = request.Region.ToLower() switch
                     {
-                        // Get ISO3 code and SDI value (using SDI_v2.0 column)
-                        if (recordDict.ContainsKey("iso3") &&
-                            recordDict.ContainsKey("SDI_v2.0"))
-                        {
-                            string? iso3 = recordDict["iso3"]?.ToString();
-                            string? sdiStr = recordDict["SDI_v2.0"]?.ToString();
+                        "latam" => LatamCountries.Contains(row.ISO3),
+                        "asia" => AsiaCountries.Contains(row.ISO3),
+                        "developed" => DevelopedCountries.Contains(row.ISO3),
+                        _ => true // "all" or default
+                    };
 
-                            if (!string.IsNullOrEmpty(iso3) &&
-                                !string.IsNullOrEmpty(sdiStr) &&
-                                double.TryParse(sdiStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double sdi))
-                            {
-                                // Apply region filter
-                                bool includeCountry = request.Region.ToLower() switch
-                                {
-                                    "latam" => LatamCountries.Contains(iso3),
-                                    "asia" => AsiaCountries.Contains(iso3),
-                                    "developed" => DevelopedCountries.Contains(iso3),
-                                    _ => true // "all" or default
-                                };
-
-                                if (includeCountry)
-                                {
-                                    countrySDI[iso3] = sdi;
-                                }
-                            }
-                        }
+                    if (includeCountry)
+                    {
+                        countrySDI[row.ISO3] = sdiValue.Value;
                     }
                 }
             }
@@ -213,17 +183,16 @@ public class DescriptiveController : ControllerBase
                 ));
             }
 
-            // Check if database file exists
-            if (!System.IO.File.Exists(_databasePath))
+            // Check if cache is loaded
+            if (!_cache.IsLoaded)
             {
-                _logger.LogError("Database file not found at: {Path}", _databasePath);
-                return NotFound(new ErrorResponse(
-                    "DatabaseNotFound",
-                    $"Database file not found at: {_databasePath}"
+                return StatusCode(503, new ErrorResponse(
+                    "CacheNotReady",
+                    "Database cache is still loading. Please try again in a moment."
                 ));
             }
 
-            // Read CSV and extract temporal SDI data
+            // Get temporal SDI data from cache
             var temporalData = new Dictionary<string, List<SDITemporalPoint>>();
 
             // Initialize dictionary for requested countries
@@ -232,46 +201,20 @@ public class DescriptiveController : ControllerBase
                 temporalData[code] = new List<SDITemporalPoint>();
             }
 
-            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
-            {
-                HasHeaderRecord = true,
-                MissingFieldFound = null,
-                BadDataFound = null
-            };
+            // Get data for all requested countries from cache
+            var countryList = request.CountryCodes.Select(c => c.ToUpper()).ToList();
+            var allData = _cache.GetData(countryList);
 
-            using (var reader = new StreamReader(_databasePath))
-            using (var csv = new CsvReader(reader, config))
+            foreach (var row in allData)
             {
-                // Read all records
-                var records = csv.GetRecords<dynamic>().ToList();
-
-                foreach (var record in records)
+                var sdiValue = row.GetNumeric("SDI_v2.0");
+                if (sdiValue.HasValue && sdiValue.Value > 0) // Filter out 0 and negative values
                 {
-                    var recordDict = record as IDictionary<string, object>;
-
-                    if (recordDict != null &&
-                        recordDict.ContainsKey("iso3") &&
-                        recordDict.ContainsKey("year") &&
-                        recordDict.ContainsKey("SDI_v2.0"))
+                    temporalData[row.ISO3].Add(new SDITemporalPoint
                     {
-                        string? iso3 = recordDict["iso3"]?.ToString();
-                        string? yearStr = recordDict["year"]?.ToString();
-                        string? sdiStr = recordDict["SDI_v2.0"]?.ToString();
-
-                        if (!string.IsNullOrEmpty(iso3) &&
-                            request.CountryCodes.Contains(iso3) &&
-                            int.TryParse(yearStr, out int year) &&
-                            !string.IsNullOrEmpty(sdiStr) &&
-                            double.TryParse(sdiStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double sdi) &&
-                            sdi > 0) // Filter out 0 and negative values
-                        {
-                            temporalData[iso3].Add(new SDITemporalPoint
-                            {
-                                Year = year,
-                                SDI = Math.Round(sdi, 4)
-                            });
-                        }
-                    }
+                        Year = row.Year,
+                        SDI = Math.Round(sdiValue.Value, 4)
+                    });
                 }
             }
 
@@ -380,34 +323,30 @@ public class DescriptiveController : ControllerBase
                 ));
             }
 
-            // Check if database file exists
-            if (!System.IO.File.Exists(_databasePath))
+            // Check if cache is loaded
+            if (!_cache.IsLoaded)
             {
-                _logger.LogError("Database file not found at: {Path}", _databasePath);
-                return NotFound(new ErrorResponse(
-                    "DatabaseNotFound",
-                    $"Database file not found at: {_databasePath}"
+                return StatusCode(503, new ErrorResponse(
+                    "CacheNotReady",
+                    "Database cache is still loading. Please try again in a moment."
                 ));
             }
 
-            // Read and filter CSV data
-            var timeSeriesData = new Dictionary<string, List<YearValue>>();
+            // Get data from cache
+            var countryList = request.Countries.Select(c => c.ToUpper()).ToList();
+            var allData = _cache.GetData(countryList, request.StartYear, request.EndYear);
+
+            // Use Dictionary to avoid duplicates: key is (country, year), value is the data point
+            var timeSeriesDataUnique = new Dictionary<string, Dictionary<int, double>>();
             var distributionData = new Dictionary<string, List<double>>();
             var allValues = new List<double>();
             var correlationData = new Dictionary<string, List<(double mainValue, double corrValue)>>();
 
-            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
-            {
-                HasHeaderRecord = true,
-                MissingFieldFound = null,
-                BadDataFound = null
-            };
-
             // Initialize data structures for requested countries
             foreach (var country in request.Countries)
             {
-                timeSeriesData[country] = new List<YearValue>();
-                distributionData[country] = new List<double>();
+                timeSeriesDataUnique[country.ToUpper()] = new Dictionary<int, double>();
+                distributionData[country.ToUpper()] = new List<double>();
             }
 
             // Initialize correlation data structures if needed
@@ -421,91 +360,35 @@ public class DescriptiveController : ControllerBase
 
             var foundCountries = new HashSet<string>();
 
-            using (var reader = new StreamReader(_databasePath))
-            using (var csv = new CsvReader(reader, config))
+            // Process cached data
+            foreach (var row in allData)
             {
-                // Read header to check if variable exists
-                csv.Read();
-                csv.ReadHeader();
-                var headers = csv.HeaderRecord;
+                var value = row.GetNumeric(request.Variable);
+                if (!value.HasValue) continue;
 
-                if (headers == null || !headers.Contains(request.Variable))
+                var iso3 = row.ISO3;
+                var year = row.Year;
+
+                // Store data (avoid duplicates by using year as key)
+                foundCountries.Add(iso3);
+
+                // Only add if this year-country combination hasn't been added yet
+                if (!timeSeriesDataUnique[iso3].ContainsKey(year))
                 {
-                    return NotFound(new ErrorResponse(
-                        "VariableNotFound",
-                        $"Variable '{request.Variable}' not found in database"
-                    ));
+                    timeSeriesDataUnique[iso3][year] = value.Value;
+                    distributionData[iso3].Add(value.Value);
+                    allValues.Add(value.Value);
                 }
 
-                // Validate correlation variables if requested
+                // Store correlation data if needed
                 if (request.CalculateCorrelations && request.CorrelationVariables != null)
                 {
                     foreach (var corrVar in request.CorrelationVariables)
                     {
-                        if (!headers.Contains(corrVar))
+                        var corrValue = row.GetNumeric(corrVar);
+                        if (corrValue.HasValue)
                         {
-                            return NotFound(new ErrorResponse(
-                                "VariableNotFound",
-                                $"Correlation variable '{corrVar}' not found in database"
-                            ));
-                        }
-                    }
-                }
-
-                // Read all records
-                var records = csv.GetRecords<dynamic>().ToList();
-
-                foreach (var record in records)
-                {
-                    var recordDict = record as IDictionary<string, object>;
-
-                    if (recordDict == null) continue;
-
-                    // Get year, country, and variable value
-                    if (!recordDict.ContainsKey("year") || !recordDict.ContainsKey("iso3"))
-                        continue;
-
-                    if (!int.TryParse(recordDict["year"]?.ToString(), out int year))
-                        continue;
-
-                    string? iso3 = recordDict["iso3"]?.ToString();
-
-                    // Filter by year range and country
-                    if (year < request.StartYear || year > request.EndYear ||
-                        string.IsNullOrEmpty(iso3) ||
-                        !request.Countries.Contains(iso3))
-                        continue;
-
-                    // Get variable value
-                    if (!recordDict.ContainsKey(request.Variable))
-                        continue;
-
-                    string? valueStr = recordDict[request.Variable]?.ToString();
-
-                    if (string.IsNullOrEmpty(valueStr) ||
-                        !double.TryParse(valueStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double value))
-                        continue;
-
-                    // Store data
-                    foundCountries.Add(iso3);
-                    timeSeriesData[iso3].Add(new YearValue { Year = year, Value = value });
-                    distributionData[iso3].Add(value);
-                    allValues.Add(value);
-
-                    // Store correlation data if needed
-                    if (request.CalculateCorrelations && request.CorrelationVariables != null)
-                    {
-                        foreach (var corrVar in request.CorrelationVariables)
-                        {
-                            if (recordDict.ContainsKey(corrVar))
-                            {
-                                string? corrValueStr = recordDict[corrVar]?.ToString();
-                                if (!string.IsNullOrEmpty(corrValueStr) &&
-                                    double.TryParse(corrValueStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double corrValue))
-                                {
-                                    correlationData[corrVar].Add((value, corrValue));
-                                }
-                            }
+                            correlationData[corrVar].Add((value.Value, corrValue.Value));
                         }
                     }
                 }
@@ -527,10 +410,14 @@ public class DescriptiveController : ControllerBase
                 _logger.LogWarning("Countries not found in data: {Countries}", string.Join(", ", missingCountries));
             }
 
-            // Sort time series data by year for each country
-            foreach (var country in timeSeriesData.Keys)
+            // Convert unique time series data to List and sort by year
+            var timeSeriesData = new Dictionary<string, List<YearValue>>();
+            foreach (var country in timeSeriesDataUnique.Keys)
             {
-                timeSeriesData[country] = timeSeriesData[country].OrderBy(yv => yv.Year).ToList();
+                timeSeriesData[country] = timeSeriesDataUnique[country]
+                    .Select(kvp => new YearValue { Year = kvp.Key, Value = kvp.Value })
+                    .OrderBy(yv => yv.Year)
+                    .ToList();
             }
 
             // Calculate descriptive statistics
@@ -708,30 +595,26 @@ public class DescriptiveController : ControllerBase
                 ));
             }
 
-            // Check database path - use V5 if available
-            var dbPath = _databasePath.Replace("V4_con_EWN", "V5_FULL");
-            if (!System.IO.File.Exists(dbPath))
+            // Check if cache is loaded
+            if (!_cache.IsLoaded)
             {
-                dbPath = _databasePath; // Fall back to configured path
-            }
-
-            if (!System.IO.File.Exists(dbPath))
-            {
-                return NotFound(new ErrorResponse(
-                    "DatabaseNotFound",
-                    $"Database file not found"
+                return StatusCode(503, new ErrorResponse(
+                    "CacheNotReady",
+                    "Database cache is still loading. Please try again in a moment."
                 ));
             }
 
-            _logger.LogInformation("Using database: {Path}", dbPath);
-
-            // Read CSV data
-            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+            // Get data from cache
+            List<MacroDataRow> allData;
+            if (request.Countries != null && request.Countries.Count > 0)
             {
-                HasHeaderRecord = true,
-                MissingFieldFound = null,
-                BadDataFound = null
-            };
+                var countryList = request.Countries.Select(c => c.ToUpper()).ToList();
+                allData = _cache.GetData(countryList, request.StartYear, request.EndYear);
+            }
+            else
+            {
+                allData = _cache.GetAllData(request.StartYear, request.EndYear);
+            }
 
             // Dictionary to store data for each variable
             var variableData = new Dictionary<string, List<double>>();
@@ -743,86 +626,33 @@ public class DescriptiveController : ControllerBase
             var countriesUsed = new HashSet<string>();
             int validObservations = 0;
 
-            using (var reader = new StreamReader(dbPath))
-            using (var csv = new CsvReader(reader, config))
+            // Process cached data
+            foreach (var row in allData)
             {
-                csv.Read();
-                csv.ReadHeader();
-                var headers = csv.HeaderRecord;
+                // Try to read all variables for this observation
+                var values = new Dictionary<string, double>();
+                bool hasAllVariables = true;
 
-                // Validate all variables exist
                 foreach (var variable in request.Variables)
                 {
-                    if (headers == null || !headers.Contains(variable))
+                    var value = row.GetNumeric(variable);
+                    if (!value.HasValue)
                     {
-                        return NotFound(new ErrorResponse(
-                            "VariableNotFound",
-                            $"Variable '{variable}' not found in database. Available columns include: {string.Join(", ", headers?.Take(20) ?? Array.Empty<string>())}"
-                        ));
+                        hasAllVariables = false;
+                        break;
                     }
+                    values[variable] = value.Value;
                 }
 
-                // Read all records
-                var records = csv.GetRecords<dynamic>().ToList();
-
-                foreach (var record in records)
+                // Only add if all variables have valid values
+                if (hasAllVariables)
                 {
-                    var recordDict = record as IDictionary<string, object>;
-                    if (recordDict == null) continue;
-
-                    // Check year filter
-                    if (!recordDict.ContainsKey("year") ||
-                        !int.TryParse(recordDict["year"]?.ToString(), out int year))
-                        continue;
-
-                    if (year < request.StartYear || year > request.EndYear)
-                        continue;
-
-                    // Check country filter if specified
-                    string? iso3 = recordDict.ContainsKey("iso3") ? recordDict["iso3"]?.ToString() : null;
-                    if (request.Countries != null && request.Countries.Count > 0)
-                    {
-                        if (string.IsNullOrEmpty(iso3) || !request.Countries.Contains(iso3))
-                            continue;
-                    }
-
-                    // Try to read all variables for this observation
-                    var values = new Dictionary<string, double>();
-                    bool hasAllVariables = true;
-
                     foreach (var variable in request.Variables)
                     {
-                        if (!recordDict.ContainsKey(variable))
-                        {
-                            hasAllVariables = false;
-                            break;
-                        }
-
-                        string? valueStr = recordDict[variable]?.ToString();
-                        if (string.IsNullOrEmpty(valueStr) ||
-                            !double.TryParse(valueStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double value) ||
-                            double.IsNaN(value) || double.IsInfinity(value))
-                        {
-                            hasAllVariables = false;
-                            break;
-                        }
-
-                        values[variable] = value;
+                        variableData[variable].Add(values[variable]);
                     }
-
-                    // Only add if all variables have valid values
-                    if (hasAllVariables)
-                    {
-                        foreach (var variable in request.Variables)
-                        {
-                            variableData[variable].Add(values[variable]);
-                        }
-                        validObservations++;
-                        if (!string.IsNullOrEmpty(iso3))
-                        {
-                            countriesUsed.Add(iso3);
-                        }
-                    }
+                    validObservations++;
+                    countriesUsed.Add(row.ISO3);
                 }
             }
 
@@ -1010,24 +840,24 @@ public class DescriptiveController : ControllerBase
         {
             _logger.LogInformation("Getting available variables from database");
 
+            // Check if cache is loaded
+            if (!_cache.IsLoaded)
+            {
+                return StatusCode(503, new { error = "Database cache is still loading. Please try again in a moment." });
+            }
+
             var variables = new List<VariableInfo>();
 
-            // Read header from CSV
-            using (var reader = new StreamReader(_databasePath))
-            using (var csv = new CsvReader(reader, new CsvConfiguration(CultureInfo.InvariantCulture)
+            // Get column names from cache by reading a sample row
+            var sampleData = _cache.GetAllData(2020, 2020);
+            if (sampleData.Count > 0)
             {
-                Delimiter = ",",
-                MissingFieldFound = null
-            }))
-            {
-                await csv.ReadAsync();
-                csv.ReadHeader();
-                var headers = csv.HeaderRecord;
+                var headers = sampleData[0].Data.Keys;
 
                 // Skip non-variable columns
                 var skipColumns = new HashSet<string> { "iso3", "year", "pais", "id", "id_orig", "id_r", "codigo_baci" };
 
-                foreach (var header in headers!)
+                foreach (var header in headers)
                 {
                     if (!skipColumns.Contains(header))
                     {

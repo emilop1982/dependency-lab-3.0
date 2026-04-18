@@ -14,6 +14,7 @@ async function loadAvailableAnalyses() {
     `;
 
     try {
+        // Always load from backend (for literature and saved analyses)
         const response = await fetch(`${API_URL}/Report/sources`, {
             method: 'GET',
             headers: {'Content-Type': 'application/json'}
@@ -23,20 +24,152 @@ async function loadAvailableAnalyses() {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
 
-        const sources = await response.json();
-        displaySourcesTable(sources);
+        let backendSources = await response.json();
+        console.log('📚 Backend sources loaded:', backendSources.TotalSources, 'total (Literature:', backendSources.LiteraturePapers?.length || 0, ')');
+
+        // Also load from localStorage (for current session analyses)
+        let sessionSources = null;
+        if (typeof analysisSession !== 'undefined') {
+            try {
+                sessionSources = loadSourcesFromLocalStorage();
+                console.log('💾 Session sources loaded:', sessionSources.TotalSources, 'total');
+            } catch (e) {
+                console.warn('Could not load session sources:', e);
+            }
+        }
+
+        // Merge both sources (backend literature + session analyses)
+        const mergedSources = mergeSources(backendSources, sessionSources);
+        console.log('🔀 Total merged sources:', mergedSources.TotalSources);
+
+        displaySourcesTable(mergedSources);
     } catch (error) {
-        console.error('Error loading sources:', error);
-        container.innerHTML = `
-            <div class="empty-state">
-                <i class="fas fa-exclamation-triangle"></i>
-                <p>Error loading sources: ${error.message}</p>
-                <button class="btn btn-secondary btn-small" onclick="loadAvailableAnalyses()" style="margin-top: 1rem;">
-                    <i class="fas fa-sync"></i> Retry
-                </button>
-            </div>
-        `;
+        console.error('Error loading sources from backend:', error);
+
+        // Fallback: try to load from localStorage only
+        if (typeof analysisSession !== 'undefined') {
+            console.log('📦 Backend failed, falling back to localStorage session...');
+            try {
+                const sources = loadSourcesFromLocalStorage();
+                displaySourcesTable(sources);
+            } catch (localError) {
+                console.error('Error loading from localStorage:', localError);
+                showErrorState(container, error.message);
+            }
+        } else {
+            showErrorState(container, error.message);
+        }
     }
+}
+
+function showErrorState(container, message) {
+    container.innerHTML = `
+        <div class="empty-state">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Error loading sources: ${message}</p>
+            <button class="btn btn-secondary btn-small" onclick="loadAvailableAnalyses()" style="margin-top: 1rem;">
+                <i class="fas fa-sync"></i> Retry
+            </button>
+        </div>
+    `;
+}
+
+// Load sources from localStorage (AnalysisSession)
+function loadSourcesFromLocalStorage() {
+    const session = analysisSession.getSessionData();
+
+    // Convert session data to backend API format
+    const networkAnalyses = session.network.map((net, idx) => ({
+        Id: `session_network_${idx}`,
+        Name: `Network Analysis ${net.year} - ${net.techCategory}`,
+        Year: net.year,
+        TechCategory: net.techCategory,
+        NodeCount: net.stats?.nodes || 0,
+        EdgeCount: net.stats?.edges || 0,
+        Description: `${net.stats?.nodes || 0} nodes, ${net.stats?.edges || 0} edges`,
+        CreatedAt: new Date(net.timestamp).toISOString(),
+        Source: 'session'
+    }));
+
+    const sdiAnalyses = session.sdi.map((sdi, idx) => ({
+        Id: `session_sdi_${idx}`,
+        Name: `SDI Analysis - ${sdi.country} (${sdi.year})`,
+        Country: sdi.country,
+        Year: sdi.year,
+        SDIScore: sdi.sdiScore,
+        Components: sdi.components,
+        Description: `SDI: ${sdi.sdiScore?.toFixed(3) || 'N/A'}`,
+        CreatedAt: new Date(sdi.timestamp).toISOString(),
+        Source: 'session'
+    }));
+
+    const econometricModels = session.econometric.map((model, idx) => ({
+        Id: `session_econometric_${idx}`,
+        Name: `${model.modelType} - ${model.dependentVariable}`,
+        ModelType: model.modelType,
+        DependentVariable: model.dependentVariable,
+        IndependentVariables: model.independentVariables,
+        RSquared: model.results?.rSquared || null,
+        Description: `${model.dependentVariable} ~ ${model.independentVariables?.join(' + ') || ''}`,
+        CreatedAt: new Date(model.timestamp).toISOString(),
+        Source: 'session'
+    }));
+
+    const totalSources = networkAnalyses.length + sdiAnalyses.length + econometricModels.length;
+
+    console.log(`📊 Loaded from session: ${totalSources} sources (${networkAnalyses.length} network, ${sdiAnalyses.length} SDI, ${econometricModels.length} econometric)`);
+
+    return {
+        NetworkAnalyses: networkAnalyses,
+        SDIAnalyses: sdiAnalyses,
+        EconometricModels: econometricModels,
+        LiteraturePapers: [],
+        TotalSources: totalSources,
+        ScannedAt: new Date().toISOString(),
+        Message: `Found ${totalSources} analyses from current session (${networkAnalyses.length} network, ${sdiAnalyses.length} SDI, ${econometricModels.length} econometric)`,
+        Source: 'localStorage'
+    };
+}
+
+// Merge backend sources (literature, saved analyses) with localStorage sources (session analyses)
+function mergeSources(backendSources, sessionSources) {
+    if (!sessionSources) {
+        // No session data, return backend only
+        return backendSources;
+    }
+
+    // Combine arrays from both sources
+    const mergedNetworkAnalyses = [
+        ...(backendSources.NetworkAnalyses || []),
+        ...(sessionSources.NetworkAnalyses || [])
+    ];
+
+    const mergedSDIAnalyses = [
+        ...(backendSources.SDIAnalyses || []),
+        ...(sessionSources.SDIAnalyses || [])
+    ];
+
+    const mergedEconometricModels = [
+        ...(backendSources.EconometricModels || []),
+        ...(sessionSources.EconometricModels || [])
+    ];
+
+    // Literature comes only from backend (RAG service)
+    const literaturePapers = backendSources.LiteraturePapers || [];
+
+    const totalSources = mergedNetworkAnalyses.length + mergedSDIAnalyses.length +
+                        mergedEconometricModels.length + literaturePapers.length;
+
+    return {
+        NetworkAnalyses: mergedNetworkAnalyses,
+        SDIAnalyses: mergedSDIAnalyses,
+        EconometricModels: mergedEconometricModels,
+        LiteraturePapers: literaturePapers,
+        TotalSources: totalSources,
+        ScannedAt: new Date().toISOString(),
+        Message: `Found ${totalSources} total sources: ${mergedNetworkAnalyses.length} network, ${mergedSDIAnalyses.length} SDI, ${mergedEconometricModels.length} econometric, ${literaturePapers.length} literature (backend + session combined)`,
+        Source: 'merged'
+    };
 }
 
 function displaySourcesTable(sources) {
